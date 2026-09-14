@@ -1,0 +1,10 @@
+[28744:15412:0914/114653.812:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: O sistema não pode encontrar o arquivo especificado. (0x2)
+[28744:7676:0914/114653.859:ERROR:chrome\installer\util\google_update_settings_win.cc:270] Failed opening key Software\Chrome for Testing to set usagestats; result: 5
+
+DevTools listening on ws://127.0.0.1:62439/devtools/browser/91d9119b-f556-48f1-bbd0-2d4d04948ca9
+[28744:25596:0914/114653.998:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:99] Encryption is not available.
+[28744:35100:0914/114654.000:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:99] Encryption is not available.
+[28744:15412:0914/114657.285:ERROR:chrome\browser\component_updater\soda_component_installer.cc:96] On demand update of the SODA component failed with error: 5
+[28744:15412:0914/114657.286:ERROR:chrome\browser\component_updater\soda_language_pack_component_installer.cc:85] On demand update of the SODA language component failed with error: 5
+[28744:15412:0914/114657.286:ERROR:chrome\browser\component_updater\soda_language_pack_component_installer.cc:85] On demand update of the SODA language component failed with error: 5
+[28744:21672:0914/114702.328:ERROR:services\device\public\cpp\geolocation\system_geolocation_source_win.cc:251] Failed to get location access status: Parâmetro incorreto. (0x80070057)

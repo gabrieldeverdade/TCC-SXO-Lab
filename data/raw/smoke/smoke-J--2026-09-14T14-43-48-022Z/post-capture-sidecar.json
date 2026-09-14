@@ -1,0 +1,16 @@
+{
+  "appReady": true,
+  "scriptInitCount": 1,
+  "finalDomCheck": "pass",
+  "error": "Página auditada não encontrada",
+  "source": "post-capture Lighthouse trace, DevTools log and LHR",
+  "servedPaths": [
+    "/J.html",
+    "/assets/product.css",
+    "/assets/product.js",
+    "/assets/hero-front.jpg",
+    "/assets/side.jpg",
+    "/assets/back.jpg",
+    "/assets/compartments.jpg"
+  ]
+}

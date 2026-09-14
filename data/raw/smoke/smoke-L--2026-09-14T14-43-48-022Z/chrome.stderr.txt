@@ -1,0 +1,23 @@
+[19448:14748:0914/114503.672:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: O sistema não pode encontrar o arquivo especificado. (0x2)
+[19448:22868:0914/114503.718:ERROR:chrome\installer\util\google_update_settings_win.cc:270] Failed opening key Software\Chrome for Testing to set usagestats; result: 5
+
+DevTools listening on ws://127.0.0.1:53161/devtools/browser/017a433d-94a1-4765-9546-5a65eba7a45f
+[19448:27688:0914/114503.864:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:99] Encryption is not available.
+[19448:12168:0914/114503.865:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:99] Encryption is not available.
+[19448:14748:0914/114507.146:ERROR:chrome\browser\component_updater\soda_component_installer.cc:96] On demand update of the SODA component failed with error: 5
+[19448:14748:0914/114507.147:ERROR:chrome\browser\component_updater\soda_language_pack_component_installer.cc:85] On demand update of the SODA language component failed with error: 5
+[19448:14748:0914/114507.147:ERROR:chrome\browser\component_updater\soda_language_pack_component_installer.cc:85] On demand update of the SODA language component failed with error: 5
+[19448:14748:0914/114509.376:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114509.484:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114509.628:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114509.995:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114510.122:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114510.243:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114510.378:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114510.585:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:7756:0914/114512.194:ERROR:services\device\public\cpp\geolocation\system_geolocation_source_win.cc:251] Failed to get location access status: Parâmetro incorreto. (0x80070057)
+[19448:14748:0914/114516.003:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114522.269:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114522.972:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114523.114:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
+[19448:14748:0914/114523.228:ERROR:components\page_load_metrics\browser\page_load_metrics_update_dispatcher.cc:179] Invalid first_paint 1.46 s for first_image_paint 1.433 s
