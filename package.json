@@ -1,0 +1,28 @@
+{
+  "name": "sxo-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.19.0"
+  },
+  "scripts": {
+    "setup": "powershell -ExecutionPolicy Bypass -File tools/setup-toolchain.ps1",
+    "prepare:images": "node app/build/prepare-images.mjs",
+    "build": "node app/build/build-variants.mjs",
+    "validate": "node experiment/validation/validate-all.mjs",
+    "serve": "node app/server/server.mjs",
+    "randomize": ".tools/python/python.exe experiment/randomization/generate.py",
+    "qa": "node experiment/runner/run-phase.mjs --phase=qa",
+    "smoke": "node experiment/runner/run-phase.mjs --phase=smoke",
+    "pilot": "node experiment/runner/run-phase.mjs --phase=pilot",
+    "main": "node experiment/runner/run-phase.mjs --phase=main",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "lighthouse": "13.4.1",
+    "parse5": "8.0.0",
+    "puppeteer-core": "25.3.0",
+    "sharp": "0.34.5"
+  }
+}
