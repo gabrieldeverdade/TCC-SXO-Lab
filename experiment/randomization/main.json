@@ -1,0 +1,5411 @@
+{
+  "schema_version": "1.0",
+  "phase": "main",
+  "rng_algorithm": "PCG64",
+  "randomization_seed": 2026091302,
+  "labels_lexicographic_base_order": [
+    "R",
+    "L",
+    "D",
+    "J"
+  ],
+  "permutations": [
+    [
+      "R",
+      "L",
+      "D",
+      "J"
+    ],
+    [
+      "R",
+      "L",
+      "J",
+      "D"
+    ],
+    [
+      "R",
+      "D",
+      "L",
+      "J"
+    ],
+    [
+      "R",
+      "D",
+      "J",
+      "L"
+    ],
+    [
+      "R",
+      "J",
+      "L",
+      "D"
+    ],
+    [
+      "R",
+      "J",
+      "D",
+      "L"
+    ],
+    [
+      "L",
+      "R",
+      "D",
+      "J"
+    ],
+    [
+      "L",
+      "R",
+      "J",
+      "D"
+    ],
+    [
+      "L",
+      "D",
+      "R",
+      "J"
+    ],
+    [
+      "L",
+      "D",
+      "J",
+      "R"
+    ],
+    [
+      "L",
+      "J",
+      "R",
+      "D"
+    ],
+    [
+      "L",
+      "J",
+      "D",
+      "R"
+    ],
+    [
+      "D",
+      "R",
+      "L",
+      "J"
+    ],
+    [
+      "D",
+      "R",
+      "J",
+      "L"
+    ],
+    [
+      "D",
+      "L",
+      "R",
+      "J"
+    ],
+    [
+      "D",
+      "L",
+      "J",
+      "R"
+    ],
+    [
+      "D",
+      "J",
+      "R",
+      "L"
+    ],
+    [
+      "D",
+      "J",
+      "L",
+      "R"
+    ],
+    [
+      "J",
+      "R",
+      "L",
+      "D"
+    ],
+    [
+      "J",
+      "R",
+      "D",
+      "L"
+    ],
+    [
+      "J",
+      "L",
+      "R",
+      "D"
+    ],
+    [
+      "J",
+      "L",
+      "D",
+      "R"
+    ],
+    [
+      "J",
+      "D",
+      "R",
+      "L"
+    ],
+    [
+      "J",
+      "D",
+      "L",
+      "R"
+    ]
+  ],
+  "attempt_count": 125,
+  "blocks": [
+    {
+      "planned_block_id": "main-b001",
+      "attempt_block_id": "main-a001",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a001-p1",
+          "chronological_index": 1,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a001-p2",
+          "chronological_index": 2,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a001-p3",
+          "chronological_index": 3,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a001-p4",
+          "chronological_index": 4,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b002",
+      "attempt_block_id": "main-a002",
+      "replacement_of": null,
+      "permutation_index": 22,
+      "sequence": [
+        "J",
+        "D",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a002-p1",
+          "chronological_index": 5,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a002-p2",
+          "chronological_index": 6,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a002-p3",
+          "chronological_index": 7,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a002-p4",
+          "chronological_index": 8,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b003",
+      "attempt_block_id": "main-a003",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a003-p1",
+          "chronological_index": 9,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a003-p2",
+          "chronological_index": 10,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a003-p3",
+          "chronological_index": 11,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a003-p4",
+          "chronological_index": 12,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b004",
+      "attempt_block_id": "main-a004",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a004-p1",
+          "chronological_index": 13,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a004-p2",
+          "chronological_index": 14,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a004-p3",
+          "chronological_index": 15,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a004-p4",
+          "chronological_index": 16,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b005",
+      "attempt_block_id": "main-a005",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a005-p1",
+          "chronological_index": 17,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a005-p2",
+          "chronological_index": 18,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a005-p3",
+          "chronological_index": 19,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a005-p4",
+          "chronological_index": 20,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b006",
+      "attempt_block_id": "main-a006",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a006-p1",
+          "chronological_index": 21,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a006-p2",
+          "chronological_index": 22,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a006-p3",
+          "chronological_index": 23,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a006-p4",
+          "chronological_index": 24,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b007",
+      "attempt_block_id": "main-a007",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a007-p1",
+          "chronological_index": 25,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a007-p2",
+          "chronological_index": 26,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a007-p3",
+          "chronological_index": 27,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a007-p4",
+          "chronological_index": 28,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b008",
+      "attempt_block_id": "main-a008",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a008-p1",
+          "chronological_index": 29,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a008-p2",
+          "chronological_index": 30,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a008-p3",
+          "chronological_index": 31,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a008-p4",
+          "chronological_index": 32,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b009",
+      "attempt_block_id": "main-a009",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a009-p1",
+          "chronological_index": 33,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a009-p2",
+          "chronological_index": 34,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a009-p3",
+          "chronological_index": 35,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a009-p4",
+          "chronological_index": 36,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b010",
+      "attempt_block_id": "main-a010",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a010-p1",
+          "chronological_index": 37,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a010-p2",
+          "chronological_index": 38,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a010-p3",
+          "chronological_index": 39,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a010-p4",
+          "chronological_index": 40,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b011",
+      "attempt_block_id": "main-a011",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a011-p1",
+          "chronological_index": 41,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a011-p2",
+          "chronological_index": 42,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a011-p3",
+          "chronological_index": 43,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a011-p4",
+          "chronological_index": 44,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b012",
+      "attempt_block_id": "main-a012",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a012-p1",
+          "chronological_index": 45,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a012-p2",
+          "chronological_index": 46,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a012-p3",
+          "chronological_index": 47,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a012-p4",
+          "chronological_index": 48,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b013",
+      "attempt_block_id": "main-a013",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a013-p1",
+          "chronological_index": 49,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a013-p2",
+          "chronological_index": 50,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a013-p3",
+          "chronological_index": 51,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a013-p4",
+          "chronological_index": 52,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b014",
+      "attempt_block_id": "main-a014",
+      "replacement_of": null,
+      "permutation_index": 22,
+      "sequence": [
+        "J",
+        "D",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a014-p1",
+          "chronological_index": 53,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a014-p2",
+          "chronological_index": 54,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a014-p3",
+          "chronological_index": 55,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a014-p4",
+          "chronological_index": 56,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b015",
+      "attempt_block_id": "main-a015",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a015-p1",
+          "chronological_index": 57,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a015-p2",
+          "chronological_index": 58,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a015-p3",
+          "chronological_index": 59,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a015-p4",
+          "chronological_index": 60,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b016",
+      "attempt_block_id": "main-a016",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a016-p1",
+          "chronological_index": 61,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a016-p2",
+          "chronological_index": 62,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a016-p3",
+          "chronological_index": 63,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a016-p4",
+          "chronological_index": 64,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b017",
+      "attempt_block_id": "main-a017",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a017-p1",
+          "chronological_index": 65,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a017-p2",
+          "chronological_index": 66,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a017-p3",
+          "chronological_index": 67,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a017-p4",
+          "chronological_index": 68,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b018",
+      "attempt_block_id": "main-a018",
+      "replacement_of": null,
+      "permutation_index": 11,
+      "sequence": [
+        "L",
+        "J",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a018-p1",
+          "chronological_index": 69,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a018-p2",
+          "chronological_index": 70,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a018-p3",
+          "chronological_index": 71,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a018-p4",
+          "chronological_index": 72,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b019",
+      "attempt_block_id": "main-a019",
+      "replacement_of": null,
+      "permutation_index": 3,
+      "sequence": [
+        "R",
+        "D",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a019-p1",
+          "chronological_index": 73,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a019-p2",
+          "chronological_index": 74,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a019-p3",
+          "chronological_index": 75,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a019-p4",
+          "chronological_index": 76,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b020",
+      "attempt_block_id": "main-a020",
+      "replacement_of": null,
+      "permutation_index": 9,
+      "sequence": [
+        "L",
+        "D",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a020-p1",
+          "chronological_index": 77,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a020-p2",
+          "chronological_index": 78,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a020-p3",
+          "chronological_index": 79,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a020-p4",
+          "chronological_index": 80,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b021",
+      "attempt_block_id": "main-a021",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a021-p1",
+          "chronological_index": 81,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a021-p2",
+          "chronological_index": 82,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a021-p3",
+          "chronological_index": 83,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a021-p4",
+          "chronological_index": 84,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b022",
+      "attempt_block_id": "main-a022",
+      "replacement_of": null,
+      "permutation_index": 16,
+      "sequence": [
+        "D",
+        "J",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a022-p1",
+          "chronological_index": 85,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a022-p2",
+          "chronological_index": 86,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a022-p3",
+          "chronological_index": 87,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a022-p4",
+          "chronological_index": 88,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b023",
+      "attempt_block_id": "main-a023",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a023-p1",
+          "chronological_index": 89,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a023-p2",
+          "chronological_index": 90,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a023-p3",
+          "chronological_index": 91,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a023-p4",
+          "chronological_index": 92,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b024",
+      "attempt_block_id": "main-a024",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a024-p1",
+          "chronological_index": 93,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a024-p2",
+          "chronological_index": 94,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a024-p3",
+          "chronological_index": 95,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a024-p4",
+          "chronological_index": 96,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b025",
+      "attempt_block_id": "main-a025",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a025-p1",
+          "chronological_index": 97,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a025-p2",
+          "chronological_index": 98,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a025-p3",
+          "chronological_index": 99,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a025-p4",
+          "chronological_index": 100,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b026",
+      "attempt_block_id": "main-a026",
+      "replacement_of": null,
+      "permutation_index": 9,
+      "sequence": [
+        "L",
+        "D",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a026-p1",
+          "chronological_index": 101,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a026-p2",
+          "chronological_index": 102,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a026-p3",
+          "chronological_index": 103,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a026-p4",
+          "chronological_index": 104,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b027",
+      "attempt_block_id": "main-a027",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a027-p1",
+          "chronological_index": 105,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a027-p2",
+          "chronological_index": 106,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a027-p3",
+          "chronological_index": 107,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a027-p4",
+          "chronological_index": 108,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b028",
+      "attempt_block_id": "main-a028",
+      "replacement_of": null,
+      "permutation_index": 21,
+      "sequence": [
+        "J",
+        "L",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a028-p1",
+          "chronological_index": 109,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a028-p2",
+          "chronological_index": 110,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a028-p3",
+          "chronological_index": 111,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a028-p4",
+          "chronological_index": 112,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b029",
+      "attempt_block_id": "main-a029",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a029-p1",
+          "chronological_index": 113,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a029-p2",
+          "chronological_index": 114,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a029-p3",
+          "chronological_index": 115,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a029-p4",
+          "chronological_index": 116,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b030",
+      "attempt_block_id": "main-a030",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a030-p1",
+          "chronological_index": 117,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a030-p2",
+          "chronological_index": 118,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a030-p3",
+          "chronological_index": 119,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a030-p4",
+          "chronological_index": 120,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b031",
+      "attempt_block_id": "main-a031",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a031-p1",
+          "chronological_index": 121,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a031-p2",
+          "chronological_index": 122,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a031-p3",
+          "chronological_index": 123,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a031-p4",
+          "chronological_index": 124,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b032",
+      "attempt_block_id": "main-a032",
+      "replacement_of": null,
+      "permutation_index": 2,
+      "sequence": [
+        "R",
+        "D",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a032-p1",
+          "chronological_index": 125,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a032-p2",
+          "chronological_index": 126,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a032-p3",
+          "chronological_index": 127,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a032-p4",
+          "chronological_index": 128,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b033",
+      "attempt_block_id": "main-a033",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a033-p1",
+          "chronological_index": 129,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a033-p2",
+          "chronological_index": 130,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a033-p3",
+          "chronological_index": 131,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a033-p4",
+          "chronological_index": 132,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b034",
+      "attempt_block_id": "main-a034",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a034-p1",
+          "chronological_index": 133,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a034-p2",
+          "chronological_index": 134,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a034-p3",
+          "chronological_index": 135,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a034-p4",
+          "chronological_index": 136,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b035",
+      "attempt_block_id": "main-a035",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a035-p1",
+          "chronological_index": 137,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a035-p2",
+          "chronological_index": 138,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a035-p3",
+          "chronological_index": 139,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a035-p4",
+          "chronological_index": 140,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b036",
+      "attempt_block_id": "main-a036",
+      "replacement_of": null,
+      "permutation_index": 16,
+      "sequence": [
+        "D",
+        "J",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a036-p1",
+          "chronological_index": 141,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a036-p2",
+          "chronological_index": 142,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a036-p3",
+          "chronological_index": 143,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a036-p4",
+          "chronological_index": 144,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b037",
+      "attempt_block_id": "main-a037",
+      "replacement_of": null,
+      "permutation_index": 0,
+      "sequence": [
+        "R",
+        "L",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a037-p1",
+          "chronological_index": 145,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a037-p2",
+          "chronological_index": 146,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a037-p3",
+          "chronological_index": 147,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a037-p4",
+          "chronological_index": 148,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b038",
+      "attempt_block_id": "main-a038",
+      "replacement_of": null,
+      "permutation_index": 11,
+      "sequence": [
+        "L",
+        "J",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a038-p1",
+          "chronological_index": 149,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a038-p2",
+          "chronological_index": 150,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a038-p3",
+          "chronological_index": 151,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a038-p4",
+          "chronological_index": 152,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b039",
+      "attempt_block_id": "main-a039",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a039-p1",
+          "chronological_index": 153,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a039-p2",
+          "chronological_index": 154,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a039-p3",
+          "chronological_index": 155,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a039-p4",
+          "chronological_index": 156,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b040",
+      "attempt_block_id": "main-a040",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a040-p1",
+          "chronological_index": 157,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a040-p2",
+          "chronological_index": 158,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a040-p3",
+          "chronological_index": 159,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a040-p4",
+          "chronological_index": 160,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b041",
+      "attempt_block_id": "main-a041",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a041-p1",
+          "chronological_index": 161,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a041-p2",
+          "chronological_index": 162,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a041-p3",
+          "chronological_index": 163,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a041-p4",
+          "chronological_index": 164,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b042",
+      "attempt_block_id": "main-a042",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a042-p1",
+          "chronological_index": 165,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a042-p2",
+          "chronological_index": 166,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a042-p3",
+          "chronological_index": 167,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a042-p4",
+          "chronological_index": 168,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b043",
+      "attempt_block_id": "main-a043",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a043-p1",
+          "chronological_index": 169,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a043-p2",
+          "chronological_index": 170,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a043-p3",
+          "chronological_index": 171,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a043-p4",
+          "chronological_index": 172,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b044",
+      "attempt_block_id": "main-a044",
+      "replacement_of": null,
+      "permutation_index": 0,
+      "sequence": [
+        "R",
+        "L",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a044-p1",
+          "chronological_index": 173,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a044-p2",
+          "chronological_index": 174,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a044-p3",
+          "chronological_index": 175,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a044-p4",
+          "chronological_index": 176,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b045",
+      "attempt_block_id": "main-a045",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a045-p1",
+          "chronological_index": 177,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a045-p2",
+          "chronological_index": 178,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a045-p3",
+          "chronological_index": 179,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a045-p4",
+          "chronological_index": 180,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b046",
+      "attempt_block_id": "main-a046",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a046-p1",
+          "chronological_index": 181,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a046-p2",
+          "chronological_index": 182,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a046-p3",
+          "chronological_index": 183,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a046-p4",
+          "chronological_index": 184,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b047",
+      "attempt_block_id": "main-a047",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a047-p1",
+          "chronological_index": 185,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a047-p2",
+          "chronological_index": 186,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a047-p3",
+          "chronological_index": 187,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a047-p4",
+          "chronological_index": 188,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b048",
+      "attempt_block_id": "main-a048",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a048-p1",
+          "chronological_index": 189,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a048-p2",
+          "chronological_index": 190,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a048-p3",
+          "chronological_index": 191,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a048-p4",
+          "chronological_index": 192,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b049",
+      "attempt_block_id": "main-a049",
+      "replacement_of": null,
+      "permutation_index": 3,
+      "sequence": [
+        "R",
+        "D",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a049-p1",
+          "chronological_index": 193,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a049-p2",
+          "chronological_index": 194,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a049-p3",
+          "chronological_index": 195,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a049-p4",
+          "chronological_index": 196,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b050",
+      "attempt_block_id": "main-a050",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a050-p1",
+          "chronological_index": 197,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a050-p2",
+          "chronological_index": 198,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a050-p3",
+          "chronological_index": 199,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a050-p4",
+          "chronological_index": 200,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b051",
+      "attempt_block_id": "main-a051",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a051-p1",
+          "chronological_index": 201,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a051-p2",
+          "chronological_index": 202,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a051-p3",
+          "chronological_index": 203,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a051-p4",
+          "chronological_index": 204,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b052",
+      "attempt_block_id": "main-a052",
+      "replacement_of": null,
+      "permutation_index": 3,
+      "sequence": [
+        "R",
+        "D",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a052-p1",
+          "chronological_index": 205,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a052-p2",
+          "chronological_index": 206,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a052-p3",
+          "chronological_index": 207,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a052-p4",
+          "chronological_index": 208,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b053",
+      "attempt_block_id": "main-a053",
+      "replacement_of": null,
+      "permutation_index": 2,
+      "sequence": [
+        "R",
+        "D",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a053-p1",
+          "chronological_index": 209,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a053-p2",
+          "chronological_index": 210,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a053-p3",
+          "chronological_index": 211,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a053-p4",
+          "chronological_index": 212,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b054",
+      "attempt_block_id": "main-a054",
+      "replacement_of": null,
+      "permutation_index": 2,
+      "sequence": [
+        "R",
+        "D",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a054-p1",
+          "chronological_index": 213,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a054-p2",
+          "chronological_index": 214,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a054-p3",
+          "chronological_index": 215,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a054-p4",
+          "chronological_index": 216,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b055",
+      "attempt_block_id": "main-a055",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a055-p1",
+          "chronological_index": 217,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a055-p2",
+          "chronological_index": 218,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a055-p3",
+          "chronological_index": 219,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a055-p4",
+          "chronological_index": 220,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b056",
+      "attempt_block_id": "main-a056",
+      "replacement_of": null,
+      "permutation_index": 22,
+      "sequence": [
+        "J",
+        "D",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a056-p1",
+          "chronological_index": 221,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a056-p2",
+          "chronological_index": 222,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a056-p3",
+          "chronological_index": 223,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a056-p4",
+          "chronological_index": 224,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b057",
+      "attempt_block_id": "main-a057",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a057-p1",
+          "chronological_index": 225,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a057-p2",
+          "chronological_index": 226,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a057-p3",
+          "chronological_index": 227,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a057-p4",
+          "chronological_index": 228,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b058",
+      "attempt_block_id": "main-a058",
+      "replacement_of": null,
+      "permutation_index": 0,
+      "sequence": [
+        "R",
+        "L",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a058-p1",
+          "chronological_index": 229,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a058-p2",
+          "chronological_index": 230,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a058-p3",
+          "chronological_index": 231,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a058-p4",
+          "chronological_index": 232,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b059",
+      "attempt_block_id": "main-a059",
+      "replacement_of": null,
+      "permutation_index": 11,
+      "sequence": [
+        "L",
+        "J",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a059-p1",
+          "chronological_index": 233,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a059-p2",
+          "chronological_index": 234,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a059-p3",
+          "chronological_index": 235,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a059-p4",
+          "chronological_index": 236,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b060",
+      "attempt_block_id": "main-a060",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a060-p1",
+          "chronological_index": 237,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a060-p2",
+          "chronological_index": 238,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a060-p3",
+          "chronological_index": 239,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a060-p4",
+          "chronological_index": 240,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b061",
+      "attempt_block_id": "main-a061",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a061-p1",
+          "chronological_index": 241,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a061-p2",
+          "chronological_index": 242,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a061-p3",
+          "chronological_index": 243,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a061-p4",
+          "chronological_index": 244,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b062",
+      "attempt_block_id": "main-a062",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a062-p1",
+          "chronological_index": 245,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a062-p2",
+          "chronological_index": 246,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a062-p3",
+          "chronological_index": 247,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a062-p4",
+          "chronological_index": 248,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b063",
+      "attempt_block_id": "main-a063",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a063-p1",
+          "chronological_index": 249,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a063-p2",
+          "chronological_index": 250,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a063-p3",
+          "chronological_index": 251,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a063-p4",
+          "chronological_index": 252,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b064",
+      "attempt_block_id": "main-a064",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a064-p1",
+          "chronological_index": 253,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a064-p2",
+          "chronological_index": 254,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a064-p3",
+          "chronological_index": 255,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a064-p4",
+          "chronological_index": 256,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b065",
+      "attempt_block_id": "main-a065",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a065-p1",
+          "chronological_index": 257,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a065-p2",
+          "chronological_index": 258,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a065-p3",
+          "chronological_index": 259,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a065-p4",
+          "chronological_index": 260,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b066",
+      "attempt_block_id": "main-a066",
+      "replacement_of": null,
+      "permutation_index": 14,
+      "sequence": [
+        "D",
+        "L",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a066-p1",
+          "chronological_index": 261,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a066-p2",
+          "chronological_index": 262,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a066-p3",
+          "chronological_index": 263,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a066-p4",
+          "chronological_index": 264,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b067",
+      "attempt_block_id": "main-a067",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a067-p1",
+          "chronological_index": 265,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a067-p2",
+          "chronological_index": 266,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a067-p3",
+          "chronological_index": 267,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a067-p4",
+          "chronological_index": 268,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b068",
+      "attempt_block_id": "main-a068",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a068-p1",
+          "chronological_index": 269,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a068-p2",
+          "chronological_index": 270,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a068-p3",
+          "chronological_index": 271,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a068-p4",
+          "chronological_index": 272,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b069",
+      "attempt_block_id": "main-a069",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a069-p1",
+          "chronological_index": 273,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a069-p2",
+          "chronological_index": 274,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a069-p3",
+          "chronological_index": 275,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a069-p4",
+          "chronological_index": 276,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b070",
+      "attempt_block_id": "main-a070",
+      "replacement_of": null,
+      "permutation_index": 2,
+      "sequence": [
+        "R",
+        "D",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a070-p1",
+          "chronological_index": 277,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a070-p2",
+          "chronological_index": 278,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a070-p3",
+          "chronological_index": 279,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a070-p4",
+          "chronological_index": 280,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b071",
+      "attempt_block_id": "main-a071",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a071-p1",
+          "chronological_index": 281,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a071-p2",
+          "chronological_index": 282,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a071-p3",
+          "chronological_index": 283,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a071-p4",
+          "chronological_index": 284,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b072",
+      "attempt_block_id": "main-a072",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a072-p1",
+          "chronological_index": 285,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a072-p2",
+          "chronological_index": 286,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a072-p3",
+          "chronological_index": 287,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a072-p4",
+          "chronological_index": 288,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b073",
+      "attempt_block_id": "main-a073",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a073-p1",
+          "chronological_index": 289,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a073-p2",
+          "chronological_index": 290,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a073-p3",
+          "chronological_index": 291,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a073-p4",
+          "chronological_index": 292,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b074",
+      "attempt_block_id": "main-a074",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a074-p1",
+          "chronological_index": 293,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a074-p2",
+          "chronological_index": 294,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a074-p3",
+          "chronological_index": 295,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a074-p4",
+          "chronological_index": 296,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b075",
+      "attempt_block_id": "main-a075",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a075-p1",
+          "chronological_index": 297,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a075-p2",
+          "chronological_index": 298,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a075-p3",
+          "chronological_index": 299,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a075-p4",
+          "chronological_index": 300,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b076",
+      "attempt_block_id": "main-a076",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a076-p1",
+          "chronological_index": 301,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a076-p2",
+          "chronological_index": 302,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a076-p3",
+          "chronological_index": 303,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a076-p4",
+          "chronological_index": 304,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b077",
+      "attempt_block_id": "main-a077",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a077-p1",
+          "chronological_index": 305,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a077-p2",
+          "chronological_index": 306,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a077-p3",
+          "chronological_index": 307,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a077-p4",
+          "chronological_index": 308,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b078",
+      "attempt_block_id": "main-a078",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a078-p1",
+          "chronological_index": 309,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a078-p2",
+          "chronological_index": 310,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a078-p3",
+          "chronological_index": 311,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a078-p4",
+          "chronological_index": 312,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b079",
+      "attempt_block_id": "main-a079",
+      "replacement_of": null,
+      "permutation_index": 14,
+      "sequence": [
+        "D",
+        "L",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a079-p1",
+          "chronological_index": 313,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a079-p2",
+          "chronological_index": 314,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a079-p3",
+          "chronological_index": 315,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a079-p4",
+          "chronological_index": 316,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b080",
+      "attempt_block_id": "main-a080",
+      "replacement_of": null,
+      "permutation_index": 22,
+      "sequence": [
+        "J",
+        "D",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a080-p1",
+          "chronological_index": 317,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a080-p2",
+          "chronological_index": 318,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a080-p3",
+          "chronological_index": 319,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a080-p4",
+          "chronological_index": 320,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b081",
+      "attempt_block_id": "main-a081",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a081-p1",
+          "chronological_index": 321,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a081-p2",
+          "chronological_index": 322,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a081-p3",
+          "chronological_index": 323,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a081-p4",
+          "chronological_index": 324,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b082",
+      "attempt_block_id": "main-a082",
+      "replacement_of": null,
+      "permutation_index": 16,
+      "sequence": [
+        "D",
+        "J",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a082-p1",
+          "chronological_index": 325,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a082-p2",
+          "chronological_index": 326,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a082-p3",
+          "chronological_index": 327,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a082-p4",
+          "chronological_index": 328,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b083",
+      "attempt_block_id": "main-a083",
+      "replacement_of": null,
+      "permutation_index": 21,
+      "sequence": [
+        "J",
+        "L",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a083-p1",
+          "chronological_index": 329,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a083-p2",
+          "chronological_index": 330,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a083-p3",
+          "chronological_index": 331,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a083-p4",
+          "chronological_index": 332,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b084",
+      "attempt_block_id": "main-a084",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a084-p1",
+          "chronological_index": 333,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a084-p2",
+          "chronological_index": 334,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a084-p3",
+          "chronological_index": 335,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a084-p4",
+          "chronological_index": 336,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b085",
+      "attempt_block_id": "main-a085",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a085-p1",
+          "chronological_index": 337,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a085-p2",
+          "chronological_index": 338,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a085-p3",
+          "chronological_index": 339,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a085-p4",
+          "chronological_index": 340,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b086",
+      "attempt_block_id": "main-a086",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a086-p1",
+          "chronological_index": 341,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a086-p2",
+          "chronological_index": 342,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a086-p3",
+          "chronological_index": 343,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a086-p4",
+          "chronological_index": 344,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b087",
+      "attempt_block_id": "main-a087",
+      "replacement_of": null,
+      "permutation_index": 20,
+      "sequence": [
+        "J",
+        "L",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a087-p1",
+          "chronological_index": 345,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a087-p2",
+          "chronological_index": 346,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a087-p3",
+          "chronological_index": 347,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a087-p4",
+          "chronological_index": 348,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b088",
+      "attempt_block_id": "main-a088",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a088-p1",
+          "chronological_index": 349,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a088-p2",
+          "chronological_index": 350,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a088-p3",
+          "chronological_index": 351,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a088-p4",
+          "chronological_index": 352,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b089",
+      "attempt_block_id": "main-a089",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a089-p1",
+          "chronological_index": 353,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a089-p2",
+          "chronological_index": 354,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a089-p3",
+          "chronological_index": 355,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a089-p4",
+          "chronological_index": 356,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b090",
+      "attempt_block_id": "main-a090",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a090-p1",
+          "chronological_index": 357,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a090-p2",
+          "chronological_index": 358,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a090-p3",
+          "chronological_index": 359,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a090-p4",
+          "chronological_index": 360,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b091",
+      "attempt_block_id": "main-a091",
+      "replacement_of": null,
+      "permutation_index": 16,
+      "sequence": [
+        "D",
+        "J",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a091-p1",
+          "chronological_index": 361,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a091-p2",
+          "chronological_index": 362,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a091-p3",
+          "chronological_index": 363,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a091-p4",
+          "chronological_index": 364,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b092",
+      "attempt_block_id": "main-a092",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a092-p1",
+          "chronological_index": 365,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a092-p2",
+          "chronological_index": 366,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a092-p3",
+          "chronological_index": 367,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a092-p4",
+          "chronological_index": 368,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b093",
+      "attempt_block_id": "main-a093",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a093-p1",
+          "chronological_index": 369,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a093-p2",
+          "chronological_index": 370,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a093-p3",
+          "chronological_index": 371,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a093-p4",
+          "chronological_index": 372,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b094",
+      "attempt_block_id": "main-a094",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a094-p1",
+          "chronological_index": 373,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a094-p2",
+          "chronological_index": 374,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a094-p3",
+          "chronological_index": 375,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a094-p4",
+          "chronological_index": 376,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b095",
+      "attempt_block_id": "main-a095",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a095-p1",
+          "chronological_index": 377,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a095-p2",
+          "chronological_index": 378,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a095-p3",
+          "chronological_index": 379,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a095-p4",
+          "chronological_index": 380,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b096",
+      "attempt_block_id": "main-a096",
+      "replacement_of": null,
+      "permutation_index": 16,
+      "sequence": [
+        "D",
+        "J",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a096-p1",
+          "chronological_index": 381,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a096-p2",
+          "chronological_index": 382,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a096-p3",
+          "chronological_index": 383,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a096-p4",
+          "chronological_index": 384,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b097",
+      "attempt_block_id": "main-a097",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a097-p1",
+          "chronological_index": 385,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a097-p2",
+          "chronological_index": 386,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a097-p3",
+          "chronological_index": 387,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a097-p4",
+          "chronological_index": 388,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b098",
+      "attempt_block_id": "main-a098",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a098-p1",
+          "chronological_index": 389,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a098-p2",
+          "chronological_index": 390,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a098-p3",
+          "chronological_index": 391,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a098-p4",
+          "chronological_index": 392,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b099",
+      "attempt_block_id": "main-a099",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a099-p1",
+          "chronological_index": 393,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a099-p2",
+          "chronological_index": 394,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a099-p3",
+          "chronological_index": 395,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a099-p4",
+          "chronological_index": 396,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b100",
+      "attempt_block_id": "main-a100",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a100-p1",
+          "chronological_index": 397,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a100-p2",
+          "chronological_index": 398,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a100-p3",
+          "chronological_index": 399,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a100-p4",
+          "chronological_index": 400,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b101",
+      "attempt_block_id": "main-a101",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a101-p1",
+          "chronological_index": 401,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a101-p2",
+          "chronological_index": 402,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a101-p3",
+          "chronological_index": 403,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a101-p4",
+          "chronological_index": 404,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b102",
+      "attempt_block_id": "main-a102",
+      "replacement_of": null,
+      "permutation_index": 19,
+      "sequence": [
+        "J",
+        "R",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a102-p1",
+          "chronological_index": 405,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a102-p2",
+          "chronological_index": 406,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a102-p3",
+          "chronological_index": 407,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a102-p4",
+          "chronological_index": 408,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b103",
+      "attempt_block_id": "main-a103",
+      "replacement_of": null,
+      "permutation_index": 13,
+      "sequence": [
+        "D",
+        "R",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a103-p1",
+          "chronological_index": 409,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a103-p2",
+          "chronological_index": 410,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a103-p3",
+          "chronological_index": 411,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a103-p4",
+          "chronological_index": 412,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b104",
+      "attempt_block_id": "main-a104",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a104-p1",
+          "chronological_index": 413,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a104-p2",
+          "chronological_index": 414,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a104-p3",
+          "chronological_index": 415,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a104-p4",
+          "chronological_index": 416,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b105",
+      "attempt_block_id": "main-a105",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a105-p1",
+          "chronological_index": 417,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a105-p2",
+          "chronological_index": 418,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a105-p3",
+          "chronological_index": 419,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a105-p4",
+          "chronological_index": 420,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b106",
+      "attempt_block_id": "main-a106",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a106-p1",
+          "chronological_index": 421,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a106-p2",
+          "chronological_index": 422,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a106-p3",
+          "chronological_index": 423,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a106-p4",
+          "chronological_index": 424,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b107",
+      "attempt_block_id": "main-a107",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a107-p1",
+          "chronological_index": 425,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a107-p2",
+          "chronological_index": 426,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a107-p3",
+          "chronological_index": 427,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a107-p4",
+          "chronological_index": 428,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b108",
+      "attempt_block_id": "main-a108",
+      "replacement_of": null,
+      "permutation_index": 3,
+      "sequence": [
+        "R",
+        "D",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a108-p1",
+          "chronological_index": 429,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a108-p2",
+          "chronological_index": 430,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a108-p3",
+          "chronological_index": 431,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a108-p4",
+          "chronological_index": 432,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b109",
+      "attempt_block_id": "main-a109",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a109-p1",
+          "chronological_index": 433,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a109-p2",
+          "chronological_index": 434,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a109-p3",
+          "chronological_index": 435,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a109-p4",
+          "chronological_index": 436,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b110",
+      "attempt_block_id": "main-a110",
+      "replacement_of": null,
+      "permutation_index": 6,
+      "sequence": [
+        "L",
+        "R",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a110-p1",
+          "chronological_index": 437,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a110-p2",
+          "chronological_index": 438,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a110-p3",
+          "chronological_index": 439,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a110-p4",
+          "chronological_index": 440,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b111",
+      "attempt_block_id": "main-a111",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a111-p1",
+          "chronological_index": 441,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a111-p2",
+          "chronological_index": 442,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a111-p3",
+          "chronological_index": 443,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a111-p4",
+          "chronological_index": 444,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b112",
+      "attempt_block_id": "main-a112",
+      "replacement_of": null,
+      "permutation_index": 3,
+      "sequence": [
+        "R",
+        "D",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a112-p1",
+          "chronological_index": 445,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a112-p2",
+          "chronological_index": 446,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a112-p3",
+          "chronological_index": 447,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a112-p4",
+          "chronological_index": 448,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b113",
+      "attempt_block_id": "main-a113",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a113-p1",
+          "chronological_index": 449,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a113-p2",
+          "chronological_index": 450,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a113-p3",
+          "chronological_index": 451,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a113-p4",
+          "chronological_index": 452,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b114",
+      "attempt_block_id": "main-a114",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a114-p1",
+          "chronological_index": 453,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a114-p2",
+          "chronological_index": 454,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a114-p3",
+          "chronological_index": 455,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a114-p4",
+          "chronological_index": 456,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b115",
+      "attempt_block_id": "main-a115",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a115-p1",
+          "chronological_index": 457,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a115-p2",
+          "chronological_index": 458,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a115-p3",
+          "chronological_index": 459,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a115-p4",
+          "chronological_index": 460,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b116",
+      "attempt_block_id": "main-a116",
+      "replacement_of": null,
+      "permutation_index": 13,
+      "sequence": [
+        "D",
+        "R",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a116-p1",
+          "chronological_index": 461,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a116-p2",
+          "chronological_index": 462,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a116-p3",
+          "chronological_index": 463,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a116-p4",
+          "chronological_index": 464,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b117",
+      "attempt_block_id": "main-a117",
+      "replacement_of": null,
+      "permutation_index": 22,
+      "sequence": [
+        "J",
+        "D",
+        "R",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a117-p1",
+          "chronological_index": 465,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a117-p2",
+          "chronological_index": 466,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a117-p3",
+          "chronological_index": 467,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a117-p4",
+          "chronological_index": 468,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b118",
+      "attempt_block_id": "main-a118",
+      "replacement_of": null,
+      "permutation_index": 7,
+      "sequence": [
+        "L",
+        "R",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a118-p1",
+          "chronological_index": 469,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a118-p2",
+          "chronological_index": 470,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a118-p3",
+          "chronological_index": 471,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a118-p4",
+          "chronological_index": 472,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b119",
+      "attempt_block_id": "main-a119",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a119-p1",
+          "chronological_index": 473,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a119-p2",
+          "chronological_index": 474,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a119-p3",
+          "chronological_index": 475,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a119-p4",
+          "chronological_index": 476,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b120",
+      "attempt_block_id": "main-a120",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a120-p1",
+          "chronological_index": 477,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a120-p2",
+          "chronological_index": 478,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a120-p3",
+          "chronological_index": 479,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a120-p4",
+          "chronological_index": 480,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b121",
+      "attempt_block_id": "main-a121",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a121-p1",
+          "chronological_index": 481,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a121-p2",
+          "chronological_index": 482,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a121-p3",
+          "chronological_index": 483,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a121-p4",
+          "chronological_index": 484,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b122",
+      "attempt_block_id": "main-a122",
+      "replacement_of": null,
+      "permutation_index": 14,
+      "sequence": [
+        "D",
+        "L",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a122-p1",
+          "chronological_index": 485,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a122-p2",
+          "chronological_index": 486,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a122-p3",
+          "chronological_index": 487,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a122-p4",
+          "chronological_index": 488,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b123",
+      "attempt_block_id": "main-a123",
+      "replacement_of": null,
+      "permutation_index": 21,
+      "sequence": [
+        "J",
+        "L",
+        "D",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a123-p1",
+          "chronological_index": 489,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a123-p2",
+          "chronological_index": 490,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a123-p3",
+          "chronological_index": 491,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a123-p4",
+          "chronological_index": 492,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b124",
+      "attempt_block_id": "main-a124",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a124-p1",
+          "chronological_index": 493,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a124-p2",
+          "chronological_index": 494,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a124-p3",
+          "chronological_index": 495,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a124-p4",
+          "chronological_index": 496,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "main-b125",
+      "attempt_block_id": "main-a125",
+      "replacement_of": null,
+      "permutation_index": 10,
+      "sequence": [
+        "L",
+        "J",
+        "R",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "main-a125-p1",
+          "chronological_index": 497,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a125-p2",
+          "chronological_index": 498,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a125-p3",
+          "chronological_index": 499,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "main-a125-p4",
+          "chronological_index": 500,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "template": "app/template/product.template.html",
+  "variants": {
+    "R": {
+      "heroLoading": "eager",
+      "heroDimensions": true,
+      "scriptDefer": true
+    },
+    "L": {
+      "heroLoading": "lazy",
+      "heroDimensions": true,
+      "scriptDefer": true
+    },
+    "D": {
+      "heroLoading": "eager",
+      "heroDimensions": false,
+      "scriptDefer": true
+    },
+    "J": {
+      "heroLoading": "eager",
+      "heroDimensions": true,
+      "scriptDefer": false
+    }
+  }
+}

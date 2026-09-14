@@ -1,0 +1,11 @@
+{
+  "protocolVersion": "1.0",
+  "complete": false,
+  "sampleSizeFinalized": false,
+  "pilotApproved": false,
+  "implementationCommit": null,
+  "assetManifestSha256": null,
+  "configSha256": null,
+  "environmentId": null,
+  "note": "A coleta main permanece tecnicamente bloqueada até o congelamento após o piloto e o planejamento de precisão."
+}

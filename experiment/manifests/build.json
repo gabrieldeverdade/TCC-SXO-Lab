@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-09-14T14:37:33.809Z",
+  "template": "app/template/product.template.html",
+  "variants": {
+    "R": {
+      "path": "variants/R.html",
+      "bytes": 4652,
+      "sha256": "2fc4b61d5f93c70253ff86109cecfd42ea962399f79d87bbd9adf320a62a2ae4"
+    },
+    "L": {
+      "path": "variants/L.html",
+      "bytes": 4651,
+      "sha256": "ddd405c7c7753f108e963c74c3ebf8a7151c861b9469337c77b01f9f2edc8b38"
+    },
+    "D": {
+      "path": "variants/D.html",
+      "bytes": 4626,
+      "sha256": "900a8b6e8f0e0b795778d1859423c03d09e92c6b267d8f65f8bc0977613835f5"
+    },
+    "J": {
+      "path": "variants/J.html",
+      "bytes": 4646,
+      "sha256": "03327111c78c2a48df7dda043b444863d5f7fd59236d4c9a16e2325f88282e11"
+    }
+  }
+}

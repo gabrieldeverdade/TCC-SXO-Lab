@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-09-14T14:31:54.320Z",
+  "records": [
+    {
+      "role": "hero",
+      "source": "app/assets/originals/hero-front-original.png",
+      "prepared": "app/assets/prepared/hero-front.jpg",
+      "served": "app/assets/hero-front.jpg",
+      "origin": "OpenAI image generation, generated specifically for this academic artifact",
+      "license": "Generated content used with permission for this project; no third-party stock asset",
+      "conversion": {
+        "encoder": "sharp/libvips",
+        "sharpVersion": "0.34.5",
+        "libvipsVersion": "8.17.3",
+        "width": 1200,
+        "height": 900,
+        "fit": "cover",
+        "position": "centre",
+        "format": "baseline JPEG",
+        "quality": 82,
+        "chromaSubsampling": "4:4:4",
+        "progressive": false,
+        "metadata": "stripped"
+      },
+      "image": {
+        "width": 1200,
+        "height": 900,
+        "format": "jpeg",
+        "space": "srgb",
+        "isProgressive": false,
+        "hasProfile": false,
+        "hasAlpha": false
+      },
+      "sourceBytes": 1719627,
+      "preparedBytes": 88200,
+      "sourceSha256": "50ee92004bfded38500c48ba3ec01abdaf0f82b1e50de4473ed776eef6eab46a",
+      "preparedSha256": "3337480c108b52b9cabf187355d7ab5afc5222ee3c574e6a0d47a072f56419c0"
+    },
+    {
+      "role": "secondary",
+      "source": "app/assets/originals/side-original.png",
+      "prepared": "app/assets/prepared/side.jpg",
+      "served": "app/assets/side.jpg",
+      "origin": "OpenAI image generation, generated specifically for this academic artifact",
+      "license": "Generated content used with permission for this project; no third-party stock asset",
+      "conversion": {
+        "encoder": "sharp/libvips",
+        "sharpVersion": "0.34.5",
+        "libvipsVersion": "8.17.3",
+        "width": 600,
+        "height": 450,
+        "fit": "cover",
+        "position": "centre",
+        "format": "baseline JPEG",
+        "quality": 82,
+        "chromaSubsampling": "4:4:4",
+        "progressive": false,
+        "metadata": "stripped"
+      },
+      "image": {
+        "width": 600,
+        "height": 450,
+        "format": "jpeg",
+        "space": "srgb",
+        "isProgressive": false,
+        "hasProfile": false,
+        "hasAlpha": false
+      },
+      "sourceBytes": 1639507,
+      "preparedBytes": 20795,
+      "sourceSha256": "27f9fe9512b78c94c5742be9085afcb061b73e75bf1f1ee582ab2967e57b82ad",
+      "preparedSha256": "1ffb473ccb98cbe160588ff88e388b3b6e69f96ab1c084f15b32b99b66255d58"
+    },
+    {
+      "role": "secondary",
+      "source": "app/assets/originals/back-original.png",
+      "prepared": "app/assets/prepared/back.jpg",
+      "served": "app/assets/back.jpg",
+      "origin": "OpenAI image generation, generated specifically for this academic artifact",
+      "license": "Generated content used with permission for this project; no third-party stock asset",
+      "conversion": {
+        "encoder": "sharp/libvips",
+        "sharpVersion": "0.34.5",
+        "libvipsVersion": "8.17.3",
+        "width": 600,
+        "height": 450,
+        "fit": "cover",
+        "position": "centre",
+        "format": "baseline JPEG",
+        "quality": 82,
+        "chromaSubsampling": "4:4:4",
+        "progressive": false,
+        "metadata": "stripped"
+      },
+      "image": {
+        "width": 600,
+        "height": 450,
+        "format": "jpeg",
+        "space": "srgb",
+        "isProgressive": false,
+        "hasProfile": false,
+        "hasAlpha": false
+      },
+      "sourceBytes": 1753412,
+      "preparedBytes": 24001,
+      "sourceSha256": "e5aebd7be2ceed25802882266bf353c7c643a880eb8cbac6f4b4a24c939f9cbf",
+      "preparedSha256": "cbefaeda000b95396d3e3f3bda2085f93cf06d525e7688eefdaa5985ca2be219"
+    },
+    {
+      "role": "secondary",
+      "source": "app/assets/originals/compartments-original.png",
+      "prepared": "app/assets/prepared/compartments.jpg",
+      "served": "app/assets/compartments.jpg",
+      "origin": "OpenAI image generation, generated specifically for this academic artifact",
+      "license": "Generated content used with permission for this project; no third-party stock asset",
+      "conversion": {
+        "encoder": "sharp/libvips",
+        "sharpVersion": "0.34.5",
+        "libvipsVersion": "8.17.3",
+        "width": 600,
+        "height": 450,
+        "fit": "cover",
+        "position": "centre",
+        "format": "baseline JPEG",
+        "quality": 82,
+        "chromaSubsampling": "4:4:4",
+        "progressive": false,
+        "metadata": "stripped"
+      },
+      "image": {
+        "width": 600,
+        "height": 450,
+        "format": "jpeg",
+        "space": "srgb",
+        "isProgressive": false,
+        "hasProfile": false,
+        "hasAlpha": false
+      },
+      "sourceBytes": 1685637,
+      "preparedBytes": 24013,
+      "sourceSha256": "416ed95bad5fdce54eaa9dce4fe39a2aef771a7cc0e61af26debe617030e5061",
+      "preparedSha256": "5baa4218d25a6b94d9eeeb7bdf5f4429b3f3dc8ce0df80f5887d699c75f89150"
+    }
+  ]
+}

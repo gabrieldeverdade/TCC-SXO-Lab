@@ -1,0 +1,60 @@
+{
+  "id": "gzip-level-6-build",
+  "generatedAt": "2026-09-14T14:37:33.811Z",
+  "records": [
+    {
+      "source": "variants/R.html",
+      "gzip": "app/build/gzip/variants__R.html.gz",
+      "level": 6,
+      "uncompressedBytes": 4652,
+      "compressedBytes": 1733,
+      "sourceSha256": "2fc4b61d5f93c70253ff86109cecfd42ea962399f79d87bbd9adf320a62a2ae4",
+      "gzipSha256": "0797c6d833c0e790efbc1f6e299eac53fb7d07287bf598840090ce75693797e4"
+    },
+    {
+      "source": "variants/L.html",
+      "gzip": "app/build/gzip/variants__L.html.gz",
+      "level": 6,
+      "uncompressedBytes": 4651,
+      "compressedBytes": 1738,
+      "sourceSha256": "ddd405c7c7753f108e963c74c3ebf8a7151c861b9469337c77b01f9f2edc8b38",
+      "gzipSha256": "58076cc88e3f0061ad6da72d55dd42527ba294a7996dcebd6b1abf85eb57799a"
+    },
+    {
+      "source": "variants/D.html",
+      "gzip": "app/build/gzip/variants__D.html.gz",
+      "level": 6,
+      "uncompressedBytes": 4626,
+      "compressedBytes": 1726,
+      "sourceSha256": "900a8b6e8f0e0b795778d1859423c03d09e92c6b267d8f65f8bc0977613835f5",
+      "gzipSha256": "11bb3da3e5a863e6bfcf5e9647bee95516e5df2f153b034c8c668e8689f1447e"
+    },
+    {
+      "source": "variants/J.html",
+      "gzip": "app/build/gzip/variants__J.html.gz",
+      "level": 6,
+      "uncompressedBytes": 4646,
+      "compressedBytes": 1730,
+      "sourceSha256": "03327111c78c2a48df7dda043b444863d5f7fd59236d4c9a16e2325f88282e11",
+      "gzipSha256": "4c43da16efd4cec2d7dd8da65f831205cac49b1f79dca11070c53bd0bce5896b"
+    },
+    {
+      "source": "app/assets/product.css",
+      "gzip": "app/build/gzip/app__assets__product.css.gz",
+      "level": 6,
+      "uncompressedBytes": 2910,
+      "compressedBytes": 946,
+      "sourceSha256": "6bb49d1c13a6dd0ebbe659d292c21518e7385582bf31064b5849430a58d231ba",
+      "gzipSha256": "9f1eed7c0ff8bdc7d37ade88132d4945a3deac7350ca3fb2db7de39f77d1b5a0"
+    },
+    {
+      "source": "app/assets/product.js",
+      "gzip": "app/build/gzip/app__assets__product.js.gz",
+      "level": 6,
+      "uncompressedBytes": 2894,
+      "compressedBytes": 1039,
+      "sourceSha256": "853a74d05c453efa390d049611c910ad414f70fb49fa0a1ac197cd0024928c8e",
+      "gzipSha256": "b607f889c909d3694993afcb9df20455c6075ee5f6f50d641deac8a369a5856f"
+    }
+  ]
+}

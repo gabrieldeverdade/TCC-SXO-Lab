@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-09-14T14:41:57.668Z",
+  "status": "pass",
+  "sessionId": "smoke-2026-09-14T14-37-58-836Z",
+  "runs": [
+    "smoke-R--2026-09-14T14-37-58-836Z",
+    "smoke-L--2026-09-14T14-37-58-836Z",
+    "smoke-D--2026-09-14T14-37-58-836Z",
+    "smoke-J--2026-09-14T14-37-58-836Z"
+  ],
+  "variants": [
+    "R",
+    "L",
+    "D",
+    "J"
+  ],
+  "note": "Métricas verificadas apenas quanto a presença/validade operacional; sem interpretação científica."
+}

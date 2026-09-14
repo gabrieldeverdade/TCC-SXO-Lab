@@ -1,0 +1,4 @@
+numpy==2.3.3 \
+    --hash=sha256:f0dadeb302887f07431910f67a14d57209ed91130be0adea2f9793f1a4f817cf
+scipy==1.16.2 \
+    --hash=sha256:fda714cf45ba43c9d3bae8f2585c777f64e3f89a2e073b668b32ede412d8f52c

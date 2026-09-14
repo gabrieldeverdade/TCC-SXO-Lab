@@ -1,0 +1,1169 @@
+{
+  "schema_version": "1.0",
+  "phase": "pilot",
+  "rng_algorithm": "PCG64",
+  "randomization_seed": 2026091301,
+  "labels_lexicographic_base_order": [
+    "R",
+    "L",
+    "D",
+    "J"
+  ],
+  "permutations": [
+    [
+      "R",
+      "L",
+      "D",
+      "J"
+    ],
+    [
+      "R",
+      "L",
+      "J",
+      "D"
+    ],
+    [
+      "R",
+      "D",
+      "L",
+      "J"
+    ],
+    [
+      "R",
+      "D",
+      "J",
+      "L"
+    ],
+    [
+      "R",
+      "J",
+      "L",
+      "D"
+    ],
+    [
+      "R",
+      "J",
+      "D",
+      "L"
+    ],
+    [
+      "L",
+      "R",
+      "D",
+      "J"
+    ],
+    [
+      "L",
+      "R",
+      "J",
+      "D"
+    ],
+    [
+      "L",
+      "D",
+      "R",
+      "J"
+    ],
+    [
+      "L",
+      "D",
+      "J",
+      "R"
+    ],
+    [
+      "L",
+      "J",
+      "R",
+      "D"
+    ],
+    [
+      "L",
+      "J",
+      "D",
+      "R"
+    ],
+    [
+      "D",
+      "R",
+      "L",
+      "J"
+    ],
+    [
+      "D",
+      "R",
+      "J",
+      "L"
+    ],
+    [
+      "D",
+      "L",
+      "R",
+      "J"
+    ],
+    [
+      "D",
+      "L",
+      "J",
+      "R"
+    ],
+    [
+      "D",
+      "J",
+      "R",
+      "L"
+    ],
+    [
+      "D",
+      "J",
+      "L",
+      "R"
+    ],
+    [
+      "J",
+      "R",
+      "L",
+      "D"
+    ],
+    [
+      "J",
+      "R",
+      "D",
+      "L"
+    ],
+    [
+      "J",
+      "L",
+      "R",
+      "D"
+    ],
+    [
+      "J",
+      "L",
+      "D",
+      "R"
+    ],
+    [
+      "J",
+      "D",
+      "R",
+      "L"
+    ],
+    [
+      "J",
+      "D",
+      "L",
+      "R"
+    ]
+  ],
+  "attempt_count": 24,
+  "blocks": [
+    {
+      "planned_block_id": "pilot-b001",
+      "attempt_block_id": "pilot-a001",
+      "replacement_of": null,
+      "permutation_index": 13,
+      "sequence": [
+        "D",
+        "R",
+        "J",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a001-p1",
+          "chronological_index": 1,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a001-p2",
+          "chronological_index": 2,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a001-p3",
+          "chronological_index": 3,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a001-p4",
+          "chronological_index": 4,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b002",
+      "attempt_block_id": "pilot-a002",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a002-p1",
+          "chronological_index": 5,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a002-p2",
+          "chronological_index": 6,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a002-p3",
+          "chronological_index": 7,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a002-p4",
+          "chronological_index": 8,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b003",
+      "attempt_block_id": "pilot-a003",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a003-p1",
+          "chronological_index": 9,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a003-p2",
+          "chronological_index": 10,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a003-p3",
+          "chronological_index": 11,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a003-p4",
+          "chronological_index": 12,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b004",
+      "attempt_block_id": "pilot-a004",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a004-p1",
+          "chronological_index": 13,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a004-p2",
+          "chronological_index": 14,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a004-p3",
+          "chronological_index": 15,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a004-p4",
+          "chronological_index": 16,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b005",
+      "attempt_block_id": "pilot-a005",
+      "replacement_of": null,
+      "permutation_index": 4,
+      "sequence": [
+        "R",
+        "J",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a005-p1",
+          "chronological_index": 17,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a005-p2",
+          "chronological_index": 18,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a005-p3",
+          "chronological_index": 19,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a005-p4",
+          "chronological_index": 20,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b006",
+      "attempt_block_id": "pilot-a006",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a006-p1",
+          "chronological_index": 21,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a006-p2",
+          "chronological_index": 22,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a006-p3",
+          "chronological_index": 23,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a006-p4",
+          "chronological_index": 24,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b007",
+      "attempt_block_id": "pilot-a007",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a007-p1",
+          "chronological_index": 25,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a007-p2",
+          "chronological_index": 26,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a007-p3",
+          "chronological_index": 27,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a007-p4",
+          "chronological_index": 28,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b008",
+      "attempt_block_id": "pilot-a008",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a008-p1",
+          "chronological_index": 29,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a008-p2",
+          "chronological_index": 30,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a008-p3",
+          "chronological_index": 31,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a008-p4",
+          "chronological_index": 32,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b009",
+      "attempt_block_id": "pilot-a009",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a009-p1",
+          "chronological_index": 33,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a009-p2",
+          "chronological_index": 34,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a009-p3",
+          "chronological_index": 35,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a009-p4",
+          "chronological_index": 36,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b010",
+      "attempt_block_id": "pilot-a010",
+      "replacement_of": null,
+      "permutation_index": 1,
+      "sequence": [
+        "R",
+        "L",
+        "J",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a010-p1",
+          "chronological_index": 37,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a010-p2",
+          "chronological_index": 38,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a010-p3",
+          "chronological_index": 39,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a010-p4",
+          "chronological_index": 40,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b011",
+      "attempt_block_id": "pilot-a011",
+      "replacement_of": null,
+      "permutation_index": 0,
+      "sequence": [
+        "R",
+        "L",
+        "D",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a011-p1",
+          "chronological_index": 41,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a011-p2",
+          "chronological_index": 42,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a011-p3",
+          "chronological_index": 43,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a011-p4",
+          "chronological_index": 44,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b012",
+      "attempt_block_id": "pilot-a012",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a012-p1",
+          "chronological_index": 45,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a012-p2",
+          "chronological_index": 46,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a012-p3",
+          "chronological_index": 47,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a012-p4",
+          "chronological_index": 48,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b013",
+      "attempt_block_id": "pilot-a013",
+      "replacement_of": null,
+      "permutation_index": 17,
+      "sequence": [
+        "D",
+        "J",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a013-p1",
+          "chronological_index": 49,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a013-p2",
+          "chronological_index": 50,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a013-p3",
+          "chronological_index": 51,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a013-p4",
+          "chronological_index": 52,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b014",
+      "attempt_block_id": "pilot-a014",
+      "replacement_of": null,
+      "permutation_index": 8,
+      "sequence": [
+        "L",
+        "D",
+        "R",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a014-p1",
+          "chronological_index": 53,
+          "position": 1,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a014-p2",
+          "chronological_index": 54,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a014-p3",
+          "chronological_index": 55,
+          "position": 3,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a014-p4",
+          "chronological_index": 56,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b015",
+      "attempt_block_id": "pilot-a015",
+      "replacement_of": null,
+      "permutation_index": 23,
+      "sequence": [
+        "J",
+        "D",
+        "L",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a015-p1",
+          "chronological_index": 57,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a015-p2",
+          "chronological_index": 58,
+          "position": 2,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a015-p3",
+          "chronological_index": 59,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a015-p4",
+          "chronological_index": 60,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b016",
+      "attempt_block_id": "pilot-a016",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a016-p1",
+          "chronological_index": 61,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a016-p2",
+          "chronological_index": 62,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a016-p3",
+          "chronological_index": 63,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a016-p4",
+          "chronological_index": 64,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b017",
+      "attempt_block_id": "pilot-a017",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a017-p1",
+          "chronological_index": 65,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a017-p2",
+          "chronological_index": 66,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a017-p3",
+          "chronological_index": 67,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a017-p4",
+          "chronological_index": 68,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b018",
+      "attempt_block_id": "pilot-a018",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a018-p1",
+          "chronological_index": 69,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a018-p2",
+          "chronological_index": 70,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a018-p3",
+          "chronological_index": 71,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a018-p4",
+          "chronological_index": 72,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b019",
+      "attempt_block_id": "pilot-a019",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a019-p1",
+          "chronological_index": 73,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a019-p2",
+          "chronological_index": 74,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a019-p3",
+          "chronological_index": 75,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a019-p4",
+          "chronological_index": 76,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b020",
+      "attempt_block_id": "pilot-a020",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a020-p1",
+          "chronological_index": 77,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a020-p2",
+          "chronological_index": 78,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a020-p3",
+          "chronological_index": 79,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a020-p4",
+          "chronological_index": 80,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b021",
+      "attempt_block_id": "pilot-a021",
+      "replacement_of": null,
+      "permutation_index": 5,
+      "sequence": [
+        "R",
+        "J",
+        "D",
+        "L"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a021-p1",
+          "chronological_index": 81,
+          "position": 1,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a021-p2",
+          "chronological_index": 82,
+          "position": 2,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a021-p3",
+          "chronological_index": 83,
+          "position": 3,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a021-p4",
+          "chronological_index": 84,
+          "position": 4,
+          "variant": "L",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b022",
+      "attempt_block_id": "pilot-a022",
+      "replacement_of": null,
+      "permutation_index": 15,
+      "sequence": [
+        "D",
+        "L",
+        "J",
+        "R"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a022-p1",
+          "chronological_index": 85,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a022-p2",
+          "chronological_index": 86,
+          "position": 2,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a022-p3",
+          "chronological_index": 87,
+          "position": 3,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a022-p4",
+          "chronological_index": 88,
+          "position": 4,
+          "variant": "R",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b023",
+      "attempt_block_id": "pilot-a023",
+      "replacement_of": null,
+      "permutation_index": 18,
+      "sequence": [
+        "J",
+        "R",
+        "L",
+        "D"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a023-p1",
+          "chronological_index": 89,
+          "position": 1,
+          "variant": "J",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a023-p2",
+          "chronological_index": 90,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a023-p3",
+          "chronological_index": 91,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a023-p4",
+          "chronological_index": 92,
+          "position": 4,
+          "variant": "D",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "planned_block_id": "pilot-b024",
+      "attempt_block_id": "pilot-a024",
+      "replacement_of": null,
+      "permutation_index": 12,
+      "sequence": [
+        "D",
+        "R",
+        "L",
+        "J"
+      ],
+      "opportunities": [
+        {
+          "run_id": "pilot-a024-p1",
+          "chronological_index": 93,
+          "position": 1,
+          "variant": "D",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a024-p2",
+          "chronological_index": 94,
+          "position": 2,
+          "variant": "R",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a024-p3",
+          "chronological_index": 95,
+          "position": 3,
+          "variant": "L",
+          "status": "planned"
+        },
+        {
+          "run_id": "pilot-a024-p4",
+          "chronological_index": 96,
+          "position": 4,
+          "variant": "J",
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}
