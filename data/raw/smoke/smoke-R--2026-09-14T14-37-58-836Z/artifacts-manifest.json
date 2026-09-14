@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-09-14T14:38:44.134Z",
+  "files": [
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/chrome.stderr.txt",
+      "bytes": 1465,
+      "sha256": "b10e818c109fc1ad9deb4403e14a26dc58f7bb6a765a1aabff38689c1dc9e142"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/chrome.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/http-requests.jsonl",
+      "bytes": 1061,
+      "sha256": "2ba7b044c1536f2f5d1ae428294135b24872478a954394e7ab85f19842afc4ee"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/intended-lighthouse.config.cjs",
+      "bytes": 936,
+      "sha256": "9c369a8567d2e01547dbcdd8e130ae464ac6745c8e63cf23b9dd90896119ea15"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/layout_shifts.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lcp_candidates.jsonl",
+      "bytes": 310,
+      "sha256": "59bb046f7f456679460f14f0572ee8879324c60b73f2dbaab3a717ccaf97fd51"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse-0.devtoolslog.json",
+      "bytes": 55996,
+      "sha256": "3ddf82bbf8fdc5b4369fa1203417ef9fd3f07f5dcb7af63573db908cc0227f3b"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse-0.trace.json",
+      "bytes": 3877785,
+      "sha256": "84f7cbc0d00e323b00dbdfc6c95baf5afa45e82d611f9a62996e8bc8802a4ea9"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse-args.json",
+      "bytes": 912,
+      "sha256": "cd6cb0b3d0d9d6cf1e695315aa9ed06f26b4be919f77be21407aaa13b9276c7b"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse.report.html",
+      "bytes": 392659,
+      "sha256": "ff8dac386b9005813c39ec5c7b656fd4d0b7c35a26780a13fe9176d828ad3f8e"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse.report.json",
+      "bytes": 252478,
+      "sha256": "81a6d3409481fd3c42a0c3eb835466ae1354c616488b2ec66bee6edb738e0995"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/lighthouse.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/orphan-check.json",
+      "bytes": 147,
+      "sha256": "2e8ae605fddd2f6fe60d431d769b4eda423397b08ff168c2f9382442763f1d62"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/post-capture-sidecar.json",
+      "bytes": 389,
+      "sha256": "fd625f7b386d894ff591d3902916c7aaeae2e115c14170d29e3df0889f8955b9"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/resolved-lighthouse-config.json",
+      "bytes": 1406,
+      "sha256": "0a92aed298459fcb8ff26f103c26673f1d6e25e904f48902bd4452abe7b803c8"
+    },
+    {
+      "path": "data/raw/smoke/smoke-R--2026-09-14T14-37-58-836Z/resource_requests.jsonl",
+      "bytes": 2601,
+      "sha256": "4c57df3e0e54ed40128cbb80901f33f1d4d3a027db4c26551851dcffe4047bd4"
+    }
+  ]
+}

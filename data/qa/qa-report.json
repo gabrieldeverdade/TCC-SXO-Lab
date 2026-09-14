@@ -1,0 +1,95 @@
+{
+  "phase": "qa",
+  "generatedAt": "2026-09-14T14:37:42.777Z",
+  "functional": {
+    "status": "pass",
+    "expectedMessage": "2 unidade(s), cor Cinza, adicionada(s). Subtotal: R$ 499,80.",
+    "variants": [
+      {
+        "variant": "R",
+        "state": {
+          "cart": "Carrinho: 2",
+          "message": "2 unidade(s), cor Cinza, adicionada(s). Subtotal: R$ 499,80.",
+          "grayPressed": "true"
+        },
+        "heroPath": "/assets/side.jpg"
+      },
+      {
+        "variant": "L",
+        "state": {
+          "cart": "Carrinho: 2",
+          "message": "2 unidade(s), cor Cinza, adicionada(s). Subtotal: R$ 499,80.",
+          "grayPressed": "true"
+        },
+        "heroPath": "/assets/side.jpg"
+      },
+      {
+        "variant": "D",
+        "state": {
+          "cart": "Carrinho: 2",
+          "message": "2 unidade(s), cor Cinza, adicionada(s). Subtotal: R$ 499,80.",
+          "grayPressed": "true"
+        },
+        "heroPath": "/assets/side.jpg"
+      },
+      {
+        "variant": "J",
+        "state": {
+          "cart": "Carrinho: 2",
+          "message": "2 unidade(s), cor Cinza, adicionada(s). Subtotal: R$ 499,80.",
+          "grayPressed": "true"
+        },
+        "heroPath": "/assets/side.jpg"
+      }
+    ]
+  },
+  "geometric": {
+    "status": "pass",
+    "observations": {
+      "R": {
+        "pending": {
+          "x": 16,
+          "y": 104,
+          "width": 380,
+          "height": 285,
+          "top": 104,
+          "right": 396,
+          "bottom": 389,
+          "left": 16
+        },
+        "loaded": {
+          "x": 16,
+          "y": 104,
+          "width": 380,
+          "height": 285,
+          "top": 104,
+          "right": 396,
+          "bottom": 389,
+          "left": 16
+        }
+      },
+      "D": {
+        "pending": {
+          "x": 16,
+          "y": 104,
+          "width": 380,
+          "height": 0,
+          "top": 104,
+          "right": 396,
+          "bottom": 104,
+          "left": 16
+        },
+        "loaded": {
+          "x": 16,
+          "y": 104,
+          "width": 380,
+          "height": 285,
+          "top": 104,
+          "right": 396,
+          "bottom": 389,
+          "left": 16
+        }
+      }
+    }
+  }
+}
