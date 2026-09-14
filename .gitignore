@@ -1,0 +1,13 @@
+.tools/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tmp/
+data/raw/profiles/
+data/raw/**/chrome-profile/
+*.tmp
+*.log.tmp
+
+# Experimental artifacts under data/, results/, and experiment/manifests/ are tracked.
