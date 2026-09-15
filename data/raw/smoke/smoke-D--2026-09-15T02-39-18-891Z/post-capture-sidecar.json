@@ -1,0 +1,32 @@
+{
+  "url": "http://127.0.0.1:4173/D.html",
+  "title": "Mochila Urbana 20 L | Trilha",
+  "hero": {
+    "src": "/assets/hero-front.jpg",
+    "loading": "eager",
+    "width": null,
+    "height": null,
+    "complete": true
+  },
+  "scriptInitCount": 1,
+  "marks": [
+    {
+      "name": "product-js-evaluation-start",
+      "startTime": 1472.300000011921
+    },
+    {
+      "name": "product-js-initialization-complete",
+      "startTime": 1476
+    },
+    {
+      "name": "product-js-evaluation-end",
+      "startTime": 1476.1000000238419
+    }
+  ],
+  "scrollX": 0,
+  "scrollY": 0,
+  "readyState": "complete",
+  "expectedText": true,
+  "appReady": true,
+  "finalDomCheck": "pass"
+}

@@ -59,7 +59,7 @@ O endereço é fixo em http://127.0.0.1:4173. Porta ocupada causa falha. HTML, C
     .\.tools\node\node.exe experiment\runner\run-phase.mjs --phase=smoke
     .\.tools\node\node.exe experiment\validation\smoke-validator.mjs
 
-O smoke executa R, L, D e J com perfil novo por navegação e preserva LHR JSON, HTML, trace, DevTools log, stdout, stderr, configurações, argumentos, log HTTP, sidecar e hashes. Os dados ficam somente em data/smoke e data/raw/smoke.
+O smoke executa R, L, D e J com perfil novo por navegação e preserva LHR JSON, HTML, trace, DevTools log, stdout, stderr, configurações, argumentos, log HTTP, sidecar e hashes. O sidecar é lido do DOM ainda vivo depois da captura e antes do encerramento do Chrome. Os dados ficam somente em data/smoke e data/raw/smoke.
 
 A opção --development-bypass-preflight=true existe apenas para diagnóstico de smoke. Ela é rejeitada em pilot e main e registra warning quando usada. A sessão smoke aceita não usou o bypass.
 

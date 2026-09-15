@@ -15,7 +15,7 @@ Variantes geradas por manifesto:
 
 O comparador remove apenas o atributo permitido em cada par e exige igualdade de árvore, texto, ordem e demais atributos. Também valida recursos e orçamentos. O servidor em memória usa apenas 127.0.0.1:4173, HTTP/1.1, no-store, gzip antecipado nível 6 para HTML/CSS/JS e JPEG sem Content-Encoding.
 
-O runner exige fase, cria perfil e porta novos, inicia o Chrome fixado em about:blank, chama a CLI local do Lighthouse uma vez, preserva artefatos, extrai diagnósticos, verifica estado final, encerra o navegador e registra a checagem de processo/perfil. QA, smoke e warmup são isolados; main é bloqueado pelo congelamento incompleto.
+O runner exige fase, cria perfil e porta novos, inicia o Chrome fixado em about:blank, chama a CLI local do Lighthouse uma vez, preserva artefatos, extrai diagnósticos, lê o DOM ainda vivo após a captura, encerra o navegador e registra a checagem de processo/perfil. Um módulo carregado somente na CLI adia o fechamento da página auditada até essa leitura. QA, smoke e warmup são isolados; main é bloqueado pelo congelamento incompleto.
 
 ## Toolchain verificado
 
@@ -67,6 +67,8 @@ Intervalos anteriores a L, D e J: 30,069 s, 30,080 s e 30,126 s. Médias de CPU:
 
 Os valores smoke permanecem nos arquivos, mas não são interpretados como resultado científico, usados para escolher ativos, formular hipóteses ou estimar N.
 
+Após corrigir a leitura pós-captura, a sessão diagnóstica smoke-2026-09-15T02-39-18-891Z executou novamente R–L–D–J sobre o commit 3887d405d718ce4abbece2be26ec15209e2a0f08. Os quatro sidecars foram obtidos diretamente das páginas ainda abertas e confirmaram readyState complete, hero carregado, texto esperado, rolagem zero, appReady, uma inicialização e finalDomCheck pass, sem campo de fallback. A atividade de fundo da máquina permaneceu acima do protocolo em R, L e D; o bypass exclusivo de smoke marcou essas execuções como inelegíveis para piloto/main. J iniciou dentro do limite. Essa sessão comprova o mecanismo de leitura ao vivo; a sessão anterior, sem bypass, permanece a evidência da execução completa dentro dos limites de CPU.
+
 ## Problemas e correções
 
 1. npm global quebrado: substituído por Node 22.19.0 portátil com npm interno.
@@ -75,6 +77,8 @@ Os valores smoke permanecem nos arquivos, mas não são interpretados como resul
 4. Primeiro preflight encontrou CPU alta e bloqueou corretamente antes de qualquer auditoria.
 5. Uma auditoria R gerou artefatos, mas o runner falhou ao ler manifesto com BOM. A tentativa foi preservada em data/raw/smoke, a gravação passou a UTF-8 sem BOM e R foi repetida.
 6. npm audit reportou vulnerabilidade alta em sharp 0.34.5/libvips, corrigida apenas em versão posterior. Sharp processa somente quatro PNGs locais congelados no build e não integra página ou servidor. Atualizá-lo mudaria encoder e hashes após o smoke; a versão e o risco residual foram registrados.
+7. A CLI fechava a página antes da leitura pós-captura e o sidecar recorria aos artefatos. Um módulo de inicialização agora mantém somente a página local auditada aberta até a leitura ao vivo; uma sessão diagnóstica completa confirmou o comportamento nas quatro variantes.
+8. Ao repetir o smoke, o preflight não encontrou uma janela de CPU válida em cinco minutos e encerrou corretamente antes da primeira auditoria. Dez janelas adicionais também ficaram acima do limite. A repetição usou o bypass restrito ao smoke e preservou avisos de inelegibilidade; nenhum dado oficial foi produzido.
 
 Decisões internas: Puppeteer somente em controle/QA; Chrome recebe --no-sandbox porque o sandbox do Chrome não acessou o executável no workspace restrito. O servidor fica no loopback e a medição usa o Chrome completo fixado, headless e a CLI Lighthouse.
 

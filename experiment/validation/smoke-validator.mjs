@@ -23,7 +23,24 @@ export async function validateSmoke() {
     ['R', 'L', 'D', 'J'].every((variant) => values.some((item) => item.variant === variant))
   );
   if (!completeSessions.length) throw new Error('Nenhuma sessão smoke completa com R/L/D/J');
+  const preflightCompliantSessions = completeSessions.filter(([, values]) =>
+    values.every((row) => row.status === 'valid' &&
+      row.preflight_cpu_mean_pct < 10 && row.preflight_cpu_max_pct < 25)
+  );
+  if (!preflightCompliantSessions.length) {
+    throw new Error('Nenhuma sessão smoke completa dentro dos limites de CPU');
+  }
+  const [preflightEvidenceSessionId, preflightEvidenceRows] = preflightCompliantSessions.at(-1);
+  preflightEvidenceRows.sort((a, b) => a.position - b.position);
+  for (const [index, row] of preflightEvidenceRows.entries()) {
+    if (index > 0 && row.gap_before_run_s < 30) {
+      throw new Error(`${row.run_id}: evidência de preflight com intervalo inferior a 30 s`);
+    }
+  }
   const [sessionId, selected] = completeSessions.at(-1);
+  if (new Set(selected.map((row) => row.app_commit)).size !== 1) {
+    throw new Error(`${sessionId}: mais de um app_commit`);
+  }
   const schema = await loadRunSchema(path.join(root, 'experiment/config/run.schema.json'));
   selected.sort((a, b) => a.position - b.position);
   for (const [index, row] of selected.entries()) {
@@ -34,7 +51,10 @@ export async function validateSmoke() {
       if (!Number.isFinite(row[field])) throw new Error(`${row.run_id}: ${field} ausente`);
     }
     if (row.preflight_cpu_mean_pct >= 10 || row.preflight_cpu_max_pct >= 25) {
-      throw new Error(`${row.run_id}: preflight de CPU fora do limite`);
+      const expectedWarning = 'DEVELOPMENT_SMOKE_PREFLIGHT_OVERRIDE: métricas não elegíveis para piloto/main';
+      if (!row.warnings.includes(expectedWarning)) {
+        throw new Error(`${row.run_id}: preflight fora do limite sem marca de diagnóstico`);
+      }
     }
     if (index > 0 && row.gap_before_run_s < 30) throw new Error(`${row.run_id}: intervalo inferior a 30 s`);
     if (row.final_dom_check !== 'pass' || row.script_init_count !== 1 || row.app_ready !== true) {
@@ -46,7 +66,15 @@ export async function validateSmoke() {
     }
     const lhr = JSON.parse(await fs.readFile(path.join(root, row.lhr_path), 'utf8'));
     const trace = JSON.parse(await fs.readFile(path.join(root, row.trace_path), 'utf8'));
+    const sidecar = JSON.parse(await fs.readFile(path.join(root, row.sidecar_path), 'utf8'));
     JSON.parse(await fs.readFile(path.join(root, row.devtools_log_path), 'utf8'));
+    if (sidecar.source !== undefined || sidecar.url !== row.final_url ||
+        sidecar.readyState !== 'complete' || sidecar.hero?.complete !== true ||
+        sidecar.expectedText !== true || sidecar.appReady !== true ||
+        sidecar.finalDomCheck !== 'pass' || sidecar.scriptInitCount !== 1 ||
+        sidecar.scrollX !== 0 || sidecar.scrollY !== 0) {
+      throw new Error(`${row.run_id}: leitura ao vivo do DOM pós-captura inválida`);
+    }
     if (lhr.lighthouseVersion !== '13.4.1') throw new Error('Versão Lighthouse divergente');
     const settings = lhr.configSettings;
     const expected = {
@@ -90,6 +118,8 @@ export async function validateSmoke() {
   return {
     status: 'pass',
     sessionId,
+    preflightEvidenceSessionId,
+    developmentOverrideUsed: selected.some((row) => row.warnings.length > 0),
     runs: selected.map((row) => row.run_id),
     variants: selected.map((row) => row.variant),
     note: 'Métricas verificadas apenas quanto a presença/validade operacional; sem interpretação científica.'

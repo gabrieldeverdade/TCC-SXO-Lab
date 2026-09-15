@@ -1,0 +1,28 @@
+{
+  "executable": ".tools/node/node.exe",
+  "arguments": [
+    "node_modules/lighthouse/cli/index.js",
+    "http://127.0.0.1:4173/R.html",
+    "--port=56640",
+    "--config-path=C:\\Users\\gabri\\.codex\\.chatgpt-projects\\g-p-6a863f7adff88191b0afd9f846e04372\\sxo-lab\\experiment\\config\\lighthouse.config.cjs",
+    "--output=json",
+    "--output=html",
+    "--output-path=C:\\Users\\gabri\\.codex\\.chatgpt-projects\\g-p-6a863f7adff88191b0afd9f846e04372\\sxo-lab\\data\\raw\\smoke\\smoke-R--2026-09-14T14-54-04-754Z\\lighthouse",
+    "--save-assets",
+    "--locale=en-US",
+    "--quiet"
+  ],
+  "chromeExecutable": ".tools/chrome/chrome.exe",
+  "chromeArguments": [
+    "--headless=new",
+    "--remote-debugging-port=56640",
+    "--user-data-dir=<fresh-profile>",
+    "--no-first-run",
+    "--disable-default-apps",
+    "--disable-extensions",
+    "--no-sandbox",
+    "about:blank"
+  ],
+  "debugPort": 56640,
+  "nodeOptions": "--import=experiment/runner/keep-audited-page.mjs"
+}
