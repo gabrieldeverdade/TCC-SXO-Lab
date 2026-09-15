@@ -8,9 +8,11 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { startServer } from '../../app/server/server.mjs';
-import { assertPhaseAllowed, phaseDataDirectory, assertPhaseIsolation } from './phase-guard.mjs';
+import { assertPhaseAllowed, phaseDataDirectory, assertPhaseIsolation, assertPreflightBypassAllowed } from './phase-guard.mjs';
 import { extractArtifacts, validateCentralMetrics } from './extract-artifacts.mjs';
 import { runFunctionalQa, runGeometricQa } from '../validation/browser-qa.mjs';
+import { collectCpuSamples, sampleCpu, runPreflight, assessBaselineApplicability } from './cpu-preflight.mjs';
+import { captureOperationalState } from './operational-state.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const options = Object.fromEntries(process.argv.slice(2).map((arg) => {
@@ -30,6 +32,8 @@ const expectedResources = new Set([
 ]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
+let preflightConfig = null;
+let activeBaseline = null;
 
 async function freePort() {
   const server = net.createServer();
@@ -39,39 +43,53 @@ async function freePort() {
   return port;
 }
 
-function cpuSnapshot() {
-  return os.cpus().reduce((summary, cpu) => {
-    const total = Object.values(cpu.times).reduce((sum, value) => sum + value, 0);
-    return { idle: summary.idle + cpu.times.idle, total: summary.total + total };
-  }, { idle: 0, total: 0 });
+async function appendOperationalPreflight(eventId, entry) {
+  const directory = path.join(root, 'experiment/manifests/preflight-events');
+  await fs.mkdir(directory, { recursive: true });
+  await fs.appendFile(path.join(directory, `${eventId}.jsonl`), JSON.stringify(entry) + '\n');
 }
 
-async function cpuSample() {
-  const before = cpuSnapshot();
-  await sleep(1000);
-  const after = cpuSnapshot();
-  return 100 * (1 - (after.idle - before.idle) / (after.total - before.total));
-}
-
-async function preflight(previousEndedAt, auditPhase) {
-  if (previousEndedAt) {
-    const initialWait = Math.max(0, 10_000 - (Date.now() - previousEndedAt));
-    if (initialWait) await sleep(initialWait);
-  }
-  const deadline = Date.now() + 5 * 60_000;
-  do {
-    const samples = [];
-    for (let index = 0; index < 20; index += 1) samples.push(await cpuSample());
-    const mean = samples.reduce((sum, value) => sum + value, 0) / samples.length;
-    const max = Math.max(...samples);
+async function preflight(previousEndedAt, auditPhase, plan) {
+  const preparedAt = Date.now();
+  const waitMs = previousEndedAt
+    ? Math.max(0, preflightConfig.firstAuditPreparationSeconds * 1000 - (preparedAt - previousEndedAt))
+    : preflightConfig.firstAuditPreparationSeconds * 1000;
+  if (waitMs) await sleep(waitMs);
+  const eventId = `${auditPhase}-${plan.run_id.replace(/[^a-zA-Z0-9_-]/g, '_')}-${Date.now()}`;
+  let lastOperationalState = null;
+  try {
+    const result = await runPreflight({
+      baseline: activeBaseline.thresholds,
+      config: preflightConfig,
+      beforeAttempt: async () => {
+        lastOperationalState = captureOperationalState();
+        const applicability = assessBaselineApplicability(activeBaseline, lastOperationalState, preflightConfig);
+        if (!applicability.applicable) {
+          throw Object.assign(new Error(`BASELINE_NOT_APPLICABLE: ${applicability.reasons.join(', ')}`), {
+            code: 'BASELINE_NOT_APPLICABLE'
+          });
+        }
+      },
+      collectWindow: () => collectCpuSamples(preflightConfig.windowSampleCount, {
+        intervalMs: preflightConfig.sampleIntervalMs, sample: sampleCpu
+      }),
+      onAttempt: (entry) => appendOperationalPreflight(eventId, {
+        recordedAtUtc: new Date().toISOString(), eventId, phase: auditPhase, runId: plan.run_id,
+        baselineId: activeBaseline.baselineId, TMean: activeBaseline.thresholds.TMean,
+        TPeak: activeBaseline.thresholds.TPeak, ...entry
+      })
+    });
     const gap = previousEndedAt ? (Date.now() - previousEndedAt) / 1000 : null;
-    if ((!previousEndedAt || gap >= 30) && mean < 10 && max < 25) return { mean, max, samples, gap, override: false };
-    if (auditPhase === 'smoke' && options['development-bypass-preflight'] === 'true' &&
-        (!previousEndedAt || gap >= 30)) {
-      return { mean, max, samples, gap, override: true };
-    }
-  } while (Date.now() < deadline);
-  throw new Error('PREFLIGHT_CPU_TIMEOUT: CPU não estabilizou em cinco minutos');
+    return { mean: result.mean, max: result.peak, samples: result.attempts.at(-1).samples,
+      gap, attempt: result.selectedAttempt, decision: result.decision, attempts: result.attempts, eventId,
+      operationalState: lastOperationalState };
+  } catch (error) {
+    await appendOperationalPreflight(eventId, {
+      recordedAtUtc: new Date().toISOString(), eventId, phase: auditPhase, runId: plan.run_id,
+      baselineId: activeBaseline.baselineId, decision: 'timeout', failureCode: error.code ?? 'PREFLIGHT_ERROR'
+    });
+    throw error;
+  }
 }
 
 async function waitForChrome(port, child) {
@@ -201,12 +219,19 @@ async function appendRecord(record) {
   const schema = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/run.schema.json'), 'utf8'));
   const fields = Object.keys(schema.properties);
   const csvPath = path.join(directory, 'runs.csv');
-  if (!fsSync.existsSync(csvPath)) await fs.writeFile(csvPath, fields.join(',') + '\n');
+  if (fsSync.existsSync(csvPath)) {
+    const currentHeader = (await fs.readFile(csvPath, 'utf8')).split(/\r?\n/, 1)[0];
+    if (currentHeader !== fields.join(',')) {
+      const jsonl = (await fs.readFile(path.join(directory, 'runs.jsonl'), 'utf8')).trim()
+        .split(/\r?\n/).filter(Boolean).map(JSON.parse);
+      await fs.writeFile(csvPath, fields.join(',') + '\n' + jsonl.map((row) => fields.map((field) => csvCell(row[field])).join(',')).join('\n') + (jsonl.length ? '\n' : ''));
+    }
+  } else await fs.writeFile(csvPath, fields.join(',') + '\n');
   await fs.appendFile(csvPath, fields.map((field) => csvCell(record[field])).join(',') + '\n');
 }
 
 async function runAudit(plan, httpLog, auditPhase = phase) {
-  const pre = await preflight(runAudit.previousEndedAt, auditPhase);
+  const pre = await preflight(runAudit.previousEndedAt, auditPhase, plan);
   const started = new Date();
   const safeRunId = plan.run_id.replace(/[^a-zA-Z0-9_-]/g, '_');
   const runDir = path.join(root, 'data/raw', auditPhase, safeRunId);
@@ -367,7 +392,7 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
   const gitCommit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
   const artifactManifestPath = await manifestArtifacts(runDir);
   const record = {
-    schema_version: '1.0', protocol_version: '1.0', study_id: 'sxo-lab-product-page', phase: auditPhase,
+    schema_version: '1.0', protocol_version: '1.1', study_id: 'sxo-lab-product-page', phase: auditPhase,
     session_id: plan.session_id, planned_block_id: plan.planned_block_id,
     attempt_block_id: plan.attempt_block_id, replacement_of: plan.replacement_of ?? null,
     run_id: plan.run_id, chronological_index: plan.chronological_index,
@@ -420,8 +445,13 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     layout_shift_event_count: extraction?.diagnostics.layout_shift_event_count ?? null,
     hero_cls_evidence: extraction?.diagnostics.hero_cls_evidence ?? 'unavailable',
     benchmark_index: extraction?.diagnostics.benchmark_index ?? null,
+    baseline_id: activeBaseline.baselineId,
+    baseline_B_pct: activeBaseline.statistics.B, baseline_P95_pct: activeBaseline.statistics.P95,
+    preflight_T_mean_pct: activeBaseline.thresholds.TMean, preflight_T_peak_pct: activeBaseline.thresholds.TPeak,
+    preflight_window_attempt: pre.attempt, preflight_decision: pre.decision,
     preflight_cpu_mean_pct: pre.mean, preflight_cpu_max_pct: pre.max,
-    power_connected: null, power_plan_id: null, cpu_temp_c: null, ambient_temp_c: null,
+    power_connected: pre.operationalState?.powerConnected ?? null,
+    power_plan_id: pre.operationalState?.powerPlanId ?? null, cpu_temp_c: null, ambient_temp_c: null,
     gap_before_run_s: pre.gap, cli_exit_code: cli?.exitCode ?? null,
     cli_wall_time_s: (ended.getTime() - chromeStart) / 1000,
     status: failureCode ? 'invalid' : 'valid', block_status: failureCode ? 'invalid' : 'complete',
@@ -429,8 +459,7 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     failure_code: failureCode, failure_detail: failureDetail,
     evidence_path: failureCode ? await relative(runDir) : null,
     warnings: [
-      ...(extraction?.warnings ?? []),
-      ...(pre.override ? ['DEVELOPMENT_SMOKE_PREFLIGHT_OVERRIDE: métricas não elegíveis para piloto/main'] : [])
+      ...(extraction?.warnings ?? [])
     ],
     diagnostic_missing_reasons: extraction?.missing ?? {},
     lhr_path: await relative(artifacts.lhr), html_report_path: await relative(artifacts.html),
@@ -464,12 +493,16 @@ async function plansForSimplePhase() {
 
 function notRunRecord(plan, reason) {
   return {
-    schema_version: '1.0', protocol_version: '1.0', study_id: 'sxo-lab-product-page',
+    schema_version: '1.0', protocol_version: '1.1', study_id: 'sxo-lab-product-page',
     phase, session_id: plan.session_id, planned_block_id: plan.planned_block_id,
     attempt_block_id: plan.attempt_block_id, replacement_of: plan.replacement_of ?? null,
     run_id: plan.run_id, chronological_index: plan.chronological_index,
     position: plan.position, permutation_index: plan.permutation_index,
     variant: plan.variant, randomization_seed: plan.randomization_seed, rng_algorithm: 'PCG64',
+    baseline_id: activeBaseline?.baselineId ?? null,
+    baseline_B_pct: activeBaseline?.statistics?.B ?? null, baseline_P95_pct: activeBaseline?.statistics?.P95 ?? null,
+    preflight_T_mean_pct: activeBaseline?.thresholds?.TMean ?? null, preflight_T_peak_pct: activeBaseline?.thresholds?.TPeak ?? null,
+    preflight_window_attempt: null, preflight_decision: 'not_run',
     status: 'not_run', block_status: 'interrupted', primary_included: false,
     failure_code: 'BLOCK_INTERRUPTED', failure_detail: reason,
     warnings: [], diagnostic_missing_reasons: {}
@@ -564,7 +597,20 @@ async function runCollection(httpLog) {
     const results = [];
     let failure = null;
     for (let index = 0; index < blockPlans.length; index += 1) {
-      const result = await runAudit(blockPlans[index], httpLog, phase);
+      let result;
+      try {
+        result = await runAudit(blockPlans[index], httpLog, phase);
+      } catch (error) {
+        if (!['PREFLIGHT_CPU_TIMEOUT', 'BASELINE_NOT_APPLICABLE'].includes(error.code)) throw error;
+        result = notRunRecord(blockPlans[index], error.message);
+        result.failure_code = error.code;
+        failure = { ...result, status: 'invalid' };
+        results.push(result);
+        for (const remaining of blockPlans.slice(index + 1)) {
+          results.push(notRunRecord(remaining, `Interrompido antes da navegação após ${blockPlans[index].run_id}`));
+        }
+        break;
+      }
       results.push(result);
       console.log(`${result.run_id}: ${result.status}`);
       if (result.status !== 'valid') {
@@ -614,8 +660,16 @@ async function runCollection(httpLog) {
 
 async function main() {
   await assertPhaseAllowed(root, phase);
-  if (options['development-bypass-preflight'] && phase !== 'smoke') {
-    throw new Error('O bypass de preflight é permitido somente em smoke de desenvolvimento.');
+  assertPreflightBypassAllowed(options['development-bypass-preflight']);
+  if (phase !== 'qa') {
+    preflightConfig = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/preflight-v1.1.json'), 'utf8'));
+    preflightConfig.runtimeSamplerSha256 = sha256(await fs.readFile(path.join(root, 'experiment/runner/cpu-preflight.mjs')));
+    const baselineId = options['baseline-id'];
+    if (!baselineId || !/^[a-zA-Z0-9_.-]+$/.test(baselineId)) throw new Error('BASELINE_ID_REQUIRED');
+    activeBaseline = JSON.parse(await fs.readFile(path.join(root, 'experiment/manifests/cpu-baselines', `${baselineId}.json`), 'utf8'));
+    if (activeBaseline.baselineId !== baselineId) throw new Error('BASELINE_ID_MISMATCH');
+    const applicability = assessBaselineApplicability(activeBaseline, captureOperationalState(), preflightConfig);
+    if (!applicability.applicable) throw new Error(`BASELINE_NOT_APPLICABLE: ${applicability.reasons.join(', ')}`);
   }
   const httpLog = [];
   const server = await startServer((entry) => httpLog.push(entry));

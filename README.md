@@ -56,18 +56,19 @@ O endereço é fixo em http://127.0.0.1:4173. Porta ocupada causa falha. HTML, C
 
 ## Smoke
 
-    .\.tools\node\node.exe experiment\runner\run-phase.mjs --phase=smoke
+    .\.tools\node\node.exe experiment\runner\run-cpu-baseline.mjs
+    .\.tools\node\node.exe experiment\runner\run-phase.mjs --phase=smoke --baseline-id=<baseline_id>
     .\.tools\node\node.exe experiment\validation\smoke-validator.mjs
 
 O smoke executa R, L, D e J com perfil novo por navegação e preserva LHR JSON, HTML, trace, DevTools log, stdout, stderr, configurações, argumentos, log HTTP, sidecar e hashes. O sidecar é lido do DOM ainda vivo depois da captura e antes do encerramento do Chrome. Os dados ficam somente em data/smoke e data/raw/smoke.
 
-A opção --development-bypass-preflight=true existe apenas para diagnóstico de smoke. Ela é rejeitada em pilot e main e registra warning quando usada. A sessão smoke aceita não usou o bypass.
+O baseline v1.1 coleta 600 intervalos de CPU sem iniciar servidor, Chrome ou Lighthouse. Smoke, piloto e main exigem um `baseline_id` válido e aplicável. O runner rejeita bypass em todas essas fases.
 
 ## Piloto
 
 O piloto oficial não foi executado. O comando futuro é:
 
-    .\.tools\node\node.exe experiment\runner\run-phase.mjs --phase=pilot
+    .\.tools\node\node.exe experiment\runner\run-phase.mjs --phase=pilot --baseline-id=<baseline_id>
 
 O runner lê o cronograma persistido, executa quatro warmups por sessão, limita seis tentativas de bloco por sessão, respeita o intervalo entre sessões, interrompe blocos após falha, materializa not_run, usa reposições já sorteadas e aplica as regras de pausa. O alvo é fixo em 12 blocos completos.
 

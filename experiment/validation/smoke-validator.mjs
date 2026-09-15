@@ -20,28 +20,19 @@ export async function validateSmoke() {
   }
   const completeSessions = [...sessions.entries()].filter(([, values]) =>
     values.length === 4 &&
+    values.every((item) => item.protocol_version === '1.1') &&
     ['R', 'L', 'D', 'J'].every((variant) => values.some((item) => item.variant === variant))
   );
-  if (!completeSessions.length) throw new Error('Nenhuma sessão smoke completa com R/L/D/J');
-  const preflightCompliantSessions = completeSessions.filter(([, values]) =>
-    values.every((row) => row.status === 'valid' &&
-      row.preflight_cpu_mean_pct < 10 && row.preflight_cpu_max_pct < 25)
-  );
-  if (!preflightCompliantSessions.length) {
-    throw new Error('Nenhuma sessão smoke completa dentro dos limites de CPU');
-  }
-  const [preflightEvidenceSessionId, preflightEvidenceRows] = preflightCompliantSessions.at(-1);
-  preflightEvidenceRows.sort((a, b) => a.position - b.position);
-  for (const [index, row] of preflightEvidenceRows.entries()) {
-    if (index > 0 && row.gap_before_run_s < 30) {
-      throw new Error(`${row.run_id}: evidência de preflight com intervalo inferior a 30 s`);
-    }
-  }
+  if (!completeSessions.length) throw new Error('Nenhuma sessão smoke v1.1 completa com R/L/D/J');
   const [sessionId, selected] = completeSessions.at(-1);
   if (new Set(selected.map((row) => row.app_commit)).size !== 1) {
     throw new Error(`${sessionId}: mais de um app_commit`);
   }
   const schema = await loadRunSchema(path.join(root, 'experiment/config/run.schema.json'));
+  if (new Set(selected.map((row) => row.baseline_id)).size !== 1) throw new Error(`${sessionId}: mais de um baseline_id`);
+  const baselineId = selected[0].baseline_id;
+  const baseline = JSON.parse(await fs.readFile(path.join(root, 'experiment/manifests/cpu-baselines', `${baselineId}.json`), 'utf8'));
+  if (baseline.status !== 'valid' || baseline.baselineId !== baselineId) throw new Error(`${sessionId}: baseline inválido`);
   selected.sort((a, b) => a.position - b.position);
   for (const [index, row] of selected.entries()) {
     const schemaErrors = validateRunRecord(row, schema);
@@ -50,12 +41,15 @@ export async function validateSmoke() {
     for (const field of requiredMetrics) {
       if (!Number.isFinite(row[field])) throw new Error(`${row.run_id}: ${field} ausente`);
     }
-    if (row.preflight_cpu_mean_pct >= 10 || row.preflight_cpu_max_pct >= 25) {
-      const expectedWarning = 'DEVELOPMENT_SMOKE_PREFLIGHT_OVERRIDE: métricas não elegíveis para piloto/main';
-      if (!row.warnings.includes(expectedWarning)) {
-        throw new Error(`${row.run_id}: preflight fora do limite sem marca de diagnóstico`);
-      }
+    if (row.warnings.length) throw new Error(`${row.run_id}: smoke v1.1 contém warnings`);
+    if (row.baseline_B_pct !== baseline.statistics.B || row.baseline_P95_pct !== baseline.statistics.P95 ||
+        row.preflight_T_mean_pct !== baseline.thresholds.TMean || row.preflight_T_peak_pct !== baseline.thresholds.TPeak) {
+      throw new Error(`${row.run_id}: campos do baseline divergentes`);
     }
+    if (row.preflight_decision !== 'pass' || !Number.isInteger(row.preflight_window_attempt) ||
+        row.preflight_window_attempt < 1 || row.preflight_window_attempt > 15 ||
+        !(row.preflight_cpu_mean_pct < row.preflight_T_mean_pct) ||
+        !(row.preflight_cpu_max_pct < row.preflight_T_peak_pct)) throw new Error(`${row.run_id}: preflight v1.1 inválido`);
     if (index > 0 && row.gap_before_run_s < 30) throw new Error(`${row.run_id}: intervalo inferior a 30 s`);
     if (row.final_dom_check !== 'pass' || row.script_init_count !== 1 || row.app_ready !== true) {
       throw new Error(`${row.run_id}: QA pós-captura inválido`);
@@ -118,8 +112,9 @@ export async function validateSmoke() {
   return {
     status: 'pass',
     sessionId,
-    preflightEvidenceSessionId,
-    developmentOverrideUsed: selected.some((row) => row.warnings.length > 0),
+    baselineId,
+    preflightEvidenceSessionId: sessionId,
+    developmentOverrideUsed: false,
     runs: selected.map((row) => row.run_id),
     variants: selected.map((row) => row.variant),
     note: 'Métricas verificadas apenas quanto a presença/validade operacional; sem interpretação científica.'

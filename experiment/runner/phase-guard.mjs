@@ -33,3 +33,7 @@ export function assertPhaseIsolation(phase, targetPath) {
     throw new Error(`PHASE_ISOLATION: ${phase} não pode gravar em pilot/main`);
   }
 }
+
+export function assertPreflightBypassAllowed(requested) {
+  if (requested) throw new Error('PREFLIGHT_BYPASS_FORBIDDEN_V1_1: bypass indisponível em smoke, piloto e main.');
+}

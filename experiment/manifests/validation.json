@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-15T04:02:05.266Z",
+  "generatedAt": "2026-09-15T04:59:09.474Z",
   "checks": [
     {
       "name": "variant-equivalence",
@@ -44,6 +44,21 @@
       "status": "pass",
       "detail": {
         "sha256": "64518e3a5827fdefbbb0fd1f27f6ce6b1ebbbbdf937573fd153b649abd575518"
+      }
+    },
+    {
+      "name": "amendment-v1.1-integrity",
+      "status": "pass",
+      "detail": {
+        "sha256": "4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3"
+      }
+    },
+    {
+      "name": "v1.1-protected-inputs",
+      "status": "pass",
+      "detail": {
+        "files": 27,
+        "capturedAtCommit": "bdcfbee295713f921b5599813b77bd39d690ee08"
       }
     },
     {

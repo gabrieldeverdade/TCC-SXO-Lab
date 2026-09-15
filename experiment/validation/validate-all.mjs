@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { validateVariants } from './variant-validator.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -22,6 +23,21 @@ await check('normative-spec-integrity', async () => {
   const observed = createHash('sha256').update(local).digest('hex');
   if (observed !== expectedSha256) throw new Error(`hash esperado ${expectedSha256}, obtido ${observed}`);
   return { sha256: observed };
+});
+await check('amendment-v1.1-integrity', async () => {
+  const body = await fs.readFile(path.join(root, 'docs/emenda-metodologica-v1.1.md'));
+  const expected = '4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3';
+  const observed = crypto.createHash('sha256').update(body).digest('hex');
+  if (observed !== expected) throw new Error(`hash esperado ${expected}, obtido ${observed}`);
+  return { sha256: observed };
+});
+await check('v1.1-protected-inputs', async () => {
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'experiment/manifests/preflight-v1.1-protected-inputs.json'), 'utf8'));
+  for (const [file, expected] of Object.entries(manifest.files)) {
+    const observed = crypto.createHash('sha256').update(await fs.readFile(path.join(root, file))).digest('hex');
+    if (observed !== expected) throw new Error(`${file}: hash esperado ${expected}, obtido ${observed}`);
+  }
+  return { files: Object.keys(manifest.files).length, capturedAtCommit: manifest.capturedAtCommit };
 });
 await check('scientific-directories-empty', async () => {
   for (const phase of ['pilot', 'main']) {

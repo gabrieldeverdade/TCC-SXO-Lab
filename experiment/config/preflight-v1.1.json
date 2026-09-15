@@ -1,0 +1,31 @@
+{
+  "protocolVersion": "1.1",
+  "amendmentSha256": "4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3",
+  "nodeVersion": "v22.19.0",
+  "sampleIntervalMs": 1000,
+  "minimumSampleDurationMs": 800,
+  "maximumSampleDurationMs": 1500,
+  "baselineSampleCount": 600,
+  "windowSampleCount": 20,
+  "baselineWindowCount": 30,
+  "maximumPreflightWindows": 15,
+  "maximumPreflightSeconds": 300,
+  "baselineMaximumAgeHours": 24,
+  "baselineMaximumMeanPct": 25,
+  "baselineMaximumP95Pct": 40,
+  "maximumHalfDifferencePoints": 3,
+  "meanMarginPoints": 5,
+  "peakMarginPoints": 10,
+  "meanAbsoluteCapPct": 25,
+  "peakAbsoluteCapPct": 40,
+  "minimumInterAuditGapSeconds": 30,
+  "firstAuditPreparationSeconds": 10,
+  "expectedPowerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+  "expectedPowerPlanName": "Alto desempenho",
+  "forbiddenConcurrentProcesses": [
+    "brave", "chrome", "msedge", "firefox", "Code", "devenv", "idea64",
+    "pycharm64", "steam", "steamwebhelper", "RiotClientServices", "LeagueClient",
+    "OneDrive", "Dropbox", "Spotify", "SpotifyLauncher"
+  ],
+  "observedBackgroundProcesses": ["OneDrive.Sync.Service"]
+}

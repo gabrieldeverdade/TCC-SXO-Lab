@@ -1,0 +1,33 @@
+{
+  "capturedAtCommit": "bdcfbee295713f921b5599813b77bd39d690ee08",
+  "purpose": "Inputs científicos e estímulos congelados antes da implementação operacional v1.1",
+  "files": {
+    "analysis/precision.py": "0de5835f72bfe6e1aa34d8f4cd3604236e9ad950a50b07e4e4b750ae1453c683",
+    "analysis/requirements.txt": "fb7c51235115c9b0e29c95f8538f789860ca10384058ca5379cace38b4bff6d9",
+    "analysis/statistics.py": "ac611e2473ed32a6006799c2c05ba0e7e4409f1bd809be04274bf97331e5da71",
+    "app/assets/back.jpg": "cbefaeda000b95396d3e3f3bda2085f93cf06d525e7688eefdaa5985ca2be219",
+    "app/assets/compartments.jpg": "5baa4218d25a6b94d9eeeb7bdf5f4429b3f3dc8ce0df80f5887d699c75f89150",
+    "app/assets/hero-front.jpg": "3337480c108b52b9cabf187355d7ab5afc5222ee3c574e6a0d47a072f56419c0",
+    "app/assets/originals/back-original.png": "e5aebd7be2ceed25802882266bf353c7c643a880eb8cbac6f4b4a24c939f9cbf",
+    "app/assets/originals/compartments-original.png": "416ed95bad5fdce54eaa9dce4fe39a2aef771a7cc0e61af26debe617030e5061",
+    "app/assets/originals/hero-front-original.png": "50ee92004bfded38500c48ba3ec01abdaf0f82b1e50de4473ed776eef6eab46a",
+    "app/assets/originals/side-original.png": "27f9fe9512b78c94c5742be9085afcb061b73e75bf1f1ee582ab2967e57b82ad",
+    "app/assets/prepared/back.jpg": "cbefaeda000b95396d3e3f3bda2085f93cf06d525e7688eefdaa5985ca2be219",
+    "app/assets/prepared/compartments.jpg": "5baa4218d25a6b94d9eeeb7bdf5f4429b3f3dc8ce0df80f5887d699c75f89150",
+    "app/assets/prepared/hero-front.jpg": "3337480c108b52b9cabf187355d7ab5afc5222ee3c574e6a0d47a072f56419c0",
+    "app/assets/prepared/side.jpg": "1ffb473ccb98cbe160588ff88e388b3b6e69f96ab1c084f15b32b99b66255d58",
+    "app/assets/product.css": "6bb49d1c13a6dd0ebbe659d292c21518e7385582bf31064b5849430a58d231ba",
+    "app/assets/product.js": "853a74d05c453efa390d049611c910ad414f70fb49fa0a1ac197cd0024928c8e",
+    "app/assets/side.jpg": "1ffb473ccb98cbe160588ff88e388b3b6e69f96ab1c084f15b32b99b66255d58",
+    "app/server/server.mjs": "edf1a6ad173a068107fc20a586d524895e593241550432ce3e55990b94342ecf",
+    "app/template/product.template.html": "0040ef4e01fe57ed0c64e941ee114438511f34ce489ae7103762328577f9cc44",
+    "experiment/config/lighthouse.config.cjs": "9c369a8567d2e01547dbcdd8e130ae464ac6745c8e63cf23b9dd90896119ea15",
+    "experiment/randomization/generate.py": "f8e00790ed82af04e9c9776013625e660773fad39e4aa1bb229b324c7a8e201a",
+    "experiment/randomization/main.json": "9e61f3d149953e202bd0113f7252d587c0849c06f569de4f469323e080841382",
+    "experiment/randomization/pilot.json": "46d8e24815d260c7318aa93f3c90254367e9a9eb54af3bfc34fbd04a5b599349",
+    "variants/D.html": "900a8b6e8f0e0b795778d1859423c03d09e92c6b267d8f65f8bc0977613835f5",
+    "variants/J.html": "03327111c78c2a48df7dda043b444863d5f7fd59236d4c9a16e2325f88282e11",
+    "variants/L.html": "ddd405c7c7753f108e963c74c3ebf8a7151c861b9469337c77b01f9f2edc8b38",
+    "variants/R.html": "2fc4b61d5f93c70253ff86109cecfd42ea962399f79d87bbd9adf320a62a2ae4"
+  }
+}
