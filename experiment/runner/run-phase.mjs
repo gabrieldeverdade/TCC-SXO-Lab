@@ -87,8 +87,8 @@ async function waitForChrome(port, child) {
   throw new Error('Chrome DevTools endpoint timeout');
 }
 
-async function runProcess(command, args, { timeoutMs, cwd }) {
-  const child = spawn(command, args, { cwd, windowsHide: true });
+async function runProcess(command, args, { timeoutMs, cwd, env = process.env }) {
+  const child = spawn(command, args, { cwd, env, windowsHide: true });
   const stdout = [];
   const stderr = [];
   child.stdout.on('data', (chunk) => stdout.push(chunk));
@@ -238,12 +238,21 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     '--output=json', '--output=html', `--output-path=${outputPrefix}`,
     '--save-assets', '--locale=en-US', '--quiet'
   ];
+  const keepPageModule = path.join(root, 'experiment/runner/keep-audited-page.mjs');
+  const cliEnvironment = {
+    ...process.env,
+    NODE_OPTIONS: [
+      process.env.NODE_OPTIONS,
+      `--import=${new URL(`file:///${keepPageModule.replaceAll('\\', '/')}`).href}`
+    ].filter(Boolean).join(' ')
+  };
   await fs.writeFile(path.join(runDir, 'lighthouse-args.json'), JSON.stringify({
     executable: '.tools/node/node.exe',
     arguments: cliArgs.map((arg) => path.isAbsolute(arg) ? path.relative(root, arg).replaceAll('\\', '/') : arg),
     chromeExecutable: '.tools/chrome/chrome.exe',
     chromeArguments: chromeArgs.map((arg) => arg.startsWith('--user-data-dir=') ? '--user-data-dir=<fresh-profile>' : arg),
-    debugPort
+    debugPort,
+    nodeOptions: '--import=experiment/runner/keep-audited-page.mjs'
   }, null, 2) + '\n');
   await fs.copyFile(configPath, path.join(runDir, 'intended-lighthouse.config.cjs'));
   let failureCode = null;
@@ -251,7 +260,7 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
   let forcedTreeKill = false;
   try {
     await waitForChrome(debugPort, chrome);
-    cli = await runProcess(nodeExe, cliArgs, { timeoutMs: 120_000, cwd: root });
+    cli = await runProcess(nodeExe, cliArgs, { timeoutMs: 120_000, cwd: root, env: cliEnvironment });
     await fs.writeFile(path.join(runDir, 'lighthouse.stdout.txt'), cli.stdout);
     await fs.writeFile(path.join(runDir, 'lighthouse.stderr.txt'), cli.stderr);
     sidecar = await postCaptureQa(debugPort, plan.variant);
