@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "phase": "pilot",
+  "status": "blocked",
+  "recorded_at_utc": "2026-09-15T04:09:59.2513870Z",
+  "readiness_commit": "5d129b76b53f2b96a16f90c7e628451ed9638bfa",
+  "execution_commit": "adb4901683d2fb18940efc703edf271a279bf514",
+  "environment_manifest": "experiment/manifests/pilot-environment-20260915.json",
+  "environment_manifest_sha256": "83b0883db528389bf1663815912972c8304c3a417a54a610c4994dc849c0b357",
+  "power_connected": true,
+  "power_plan_id": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+  "power_plan_name": "Alto desempenho",
+  "preflight_bypass": false,
+  "failure_code": "PREFLIGHT_CPU_TIMEOUT",
+  "failure_detail": "CPU não estabilizou em cinco minutos",
+  "precheck_samples": [
+    {
+      "stage": "before_closing_heavy_apps",
+      "duration_s": 20,
+      "cpu_mean_pct": 16.81701862285789,
+      "cpu_max_pct": 22.06919439143782
+    },
+    {
+      "stage": "after_closing_heavy_apps",
+      "duration_s": 20,
+      "cpu_mean_pct": 15.51209279975546,
+      "cpu_max_pct": 23.89489194499018
+    }
+  ],
+  "protocol_limits": {
+    "cpu_mean_pct_strictly_below": 10,
+    "cpu_max_pct_strictly_below": 25,
+    "window_s": 20,
+    "timeout_s": 300
+  },
+  "collection": {
+    "sessions_started": 0,
+    "warmups_started": 0,
+    "blocks_attempted": 0,
+    "blocks_complete": 0,
+    "blocks_invalid": 0,
+    "valid_pilot_audits": 0,
+    "schedule_opportunities_consumed": 0
+  },
+  "pilot_data_created": false,
+  "main_data_created": false,
+  "next_action": "Retomar em outra sessão somente após reduzir a atividade de fundo e obter uma janela válida; reutilizar o cronograma materializado sem ressorteio."
+}
