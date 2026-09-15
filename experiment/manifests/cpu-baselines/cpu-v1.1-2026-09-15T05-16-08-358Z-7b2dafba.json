@@ -1,0 +1,4689 @@
+{
+  "schemaVersion": "1.0",
+  "amendmentVersion": "1.1",
+  "amendmentSha256": "4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3",
+  "baselineId": "cpu-v1.1-2026-09-15T05-16-08-358Z-7b2dafba",
+  "status": "valid",
+  "invalidReasons": [],
+  "startedAtUtc": "2026-09-15T05:06:04.508Z",
+  "endedAtUtc": "2026-09-15T05:16:07.553Z",
+  "trigger": "initial-v1.1",
+  "appCommit": "d6939b576d0652636b62e2fd1d52b5c1d3feaace",
+  "sampler": {
+    "version": "cpu-delta-v1.1.0",
+    "sha256": "028431112c296d4a86fcbd5c04d93d2689faa59e5a623359a0799f902a62c502",
+    "formula": "100 * (1 - deltaIdle / deltaTotal)",
+    "nominalIntervalMs": 1000
+  },
+  "environment": {
+    "nodeVersion": "v22.19.0",
+    "platform": "Windows_NT 10.0.26200",
+    "cpuModel": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "logicalProcessors": 12,
+    "ramGiB": 15.870895385742188
+  },
+  "operationalState": {
+    "start": {
+      "capturedAtUtc": "2026-09-15T05:06:04.4262861Z",
+      "powerConnected": true,
+      "batteryPercent": 100,
+      "powerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+      "powerPlanName": "Alto desempenho",
+      "latestResumeUtc": null,
+      "processes": [
+        {
+          "name": "AdobeNotificationClient",
+          "count": 1
+        },
+        {
+          "name": "AggregatorHost",
+          "count": 1
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "count": 1
+        },
+        {
+          "name": "AppProvisioningPlugin",
+          "count": 1
+        },
+        {
+          "name": "audiodg",
+          "count": 1
+        },
+        {
+          "name": "backgroundTaskHost",
+          "count": 2
+        },
+        {
+          "name": "ChatGPT",
+          "count": 11
+        },
+        {
+          "name": "cmd",
+          "count": 3
+        },
+        {
+          "name": "codex",
+          "count": 1
+        },
+        {
+          "name": "codex-code-mode-host",
+          "count": 1
+        },
+        {
+          "name": "codex-command-runner-0.154.0-alpha.6.2",
+          "count": 1
+        },
+        {
+          "name": "codex-computer-use-swift",
+          "count": 1
+        },
+        {
+          "name": "conhost",
+          "count": 9
+        },
+        {
+          "name": "CrossDeviceResume",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceService",
+          "count": 1
+        },
+        {
+          "name": "csrss",
+          "count": 2
+        },
+        {
+          "name": "ctfmon",
+          "count": 1
+        },
+        {
+          "name": "DAX3API",
+          "count": 2
+        },
+        {
+          "name": "dllhost",
+          "count": 7
+        },
+        {
+          "name": "dwm",
+          "count": 1
+        },
+        {
+          "name": "DynamsoftService",
+          "count": 3
+        },
+        {
+          "name": "esif_uf",
+          "count": 1
+        },
+        {
+          "name": "explorer",
+          "count": 1
+        },
+        {
+          "name": "FileCoAuth",
+          "count": 1
+        },
+        {
+          "name": "FileSyncHelper",
+          "count": 1
+        },
+        {
+          "name": "FMService64",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyCapsLKNumLK",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyUtility",
+          "count": 1
+        },
+        {
+          "name": "fontdrvhost",
+          "count": 2
+        },
+        {
+          "name": "httpd",
+          "count": 2
+        },
+        {
+          "name": "Idle",
+          "count": 1
+        },
+        {
+          "name": "IdleScheduleEventAction",
+          "count": 1
+        },
+        {
+          "name": "igfxCUIService",
+          "count": 1
+        },
+        {
+          "name": "igfxEM",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHeciSvc",
+          "count": 1
+        },
+        {
+          "name": "jhi_service",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController",
+          "count": 1
+        },
+        {
+          "name": "LenovoUtilityService",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(GenericMessagingAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(LenovoGamingSystemAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(VantageCoreAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantageService",
+          "count": 1
+        },
+        {
+          "name": "lghub_updater",
+          "count": 1
+        },
+        {
+          "name": "LMS",
+          "count": 1
+        },
+        {
+          "name": "Locator",
+          "count": 1
+        },
+        {
+          "name": "LockApp",
+          "count": 1
+        },
+        {
+          "name": "logi_lamparray_service.AMD64",
+          "count": 1
+        },
+        {
+          "name": "LsaIso",
+          "count": 1
+        },
+        {
+          "name": "lsass",
+          "count": 1
+        },
+        {
+          "name": "Memory Compression",
+          "count": 1
+        },
+        {
+          "name": "MessagingPlugin",
+          "count": 1
+        },
+        {
+          "name": "MidiSrv",
+          "count": 1
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "count": 1
+        },
+        {
+          "name": "mscopilot_proxy",
+          "count": 1
+        },
+        {
+          "name": "msdtc",
+          "count": 1
+        },
+        {
+          "name": "msedgewebview2",
+          "count": 6
+        },
+        {
+          "name": "MsMpEng",
+          "count": 1
+        },
+        {
+          "name": "NgcIso",
+          "count": 1
+        },
+        {
+          "name": "NisSrv",
+          "count": 1
+        },
+        {
+          "name": "node",
+          "count": 7
+        },
+        {
+          "name": "node_repl",
+          "count": 6
+        },
+        {
+          "name": "nvcontainer",
+          "count": 4
+        },
+        {
+          "name": "NVDisplay.Container",
+          "count": 2
+        },
+        {
+          "name": "NVIDIA Overlay",
+          "count": 5
+        },
+        {
+          "name": "nvsphelper64",
+          "count": 1
+        },
+        {
+          "name": "OfficeClickToRun",
+          "count": 1
+        },
+        {
+          "name": "OneApp.IGCC.WinService",
+          "count": 1
+        },
+        {
+          "name": "OneDrive.Sync.Service",
+          "count": 1
+        },
+        {
+          "name": "PhoneExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "powershell",
+          "count": 2
+        },
+        {
+          "name": "PresentationFontCache",
+          "count": 1
+        },
+        {
+          "name": "pwsh",
+          "count": 1
+        },
+        {
+          "name": "QSHelper",
+          "count": 1
+        },
+        {
+          "name": "Registry",
+          "count": 1
+        },
+        {
+          "name": "RstMwService",
+          "count": 1
+        },
+        {
+          "name": "RtkAudUService64",
+          "count": 2
+        },
+        {
+          "name": "RuntimeBroker",
+          "count": 7
+        },
+        {
+          "name": "SearchHost",
+          "count": 1
+        },
+        {
+          "name": "SearchIndexer",
+          "count": 1
+        },
+        {
+          "name": "Secure System",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthService",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "count": 1
+        },
+        {
+          "name": "services",
+          "count": 1
+        },
+        {
+          "name": "ShellExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "ShellHost",
+          "count": 1
+        },
+        {
+          "name": "sihost",
+          "count": 1
+        },
+        {
+          "name": "smss",
+          "count": 1
+        },
+        {
+          "name": "spoolsv",
+          "count": 1
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "svchost",
+          "count": 90
+        },
+        {
+          "name": "System",
+          "count": 1
+        },
+        {
+          "name": "SystemSettings",
+          "count": 1
+        },
+        {
+          "name": "TabTip",
+          "count": 1
+        },
+        {
+          "name": "taskhostw",
+          "count": 1
+        },
+        {
+          "name": "TextInputHost",
+          "count": 1
+        },
+        {
+          "name": "UDClientService",
+          "count": 1
+        },
+        {
+          "name": "unsecapp",
+          "count": 3
+        },
+        {
+          "name": "UserOOBEBroker",
+          "count": 1
+        },
+        {
+          "name": "vmcompute",
+          "count": 1
+        },
+        {
+          "name": "vmnat",
+          "count": 1
+        },
+        {
+          "name": "vmnetdhcp",
+          "count": 1
+        },
+        {
+          "name": "vmware-authd",
+          "count": 1
+        },
+        {
+          "name": "vmware-usbarbitrator64",
+          "count": 1
+        },
+        {
+          "name": "voicemeeterpro",
+          "count": 1
+        },
+        {
+          "name": "vpnagent",
+          "count": 1
+        },
+        {
+          "name": "Wacom_Tablet",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TabletUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TouchUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_UpdateUtil",
+          "count": 1
+        },
+        {
+          "name": "WacomHost",
+          "count": 1
+        },
+        {
+          "name": "wallpaperservice32",
+          "count": 1
+        },
+        {
+          "name": "warp-svc",
+          "count": 1
+        },
+        {
+          "name": "warp-updater-armed",
+          "count": 1
+        },
+        {
+          "name": "wininit",
+          "count": 1
+        },
+        {
+          "name": "winlogon",
+          "count": 1
+        },
+        {
+          "name": "wlanext",
+          "count": 1
+        },
+        {
+          "name": "WmiApSrv",
+          "count": 1
+        },
+        {
+          "name": "WmiPrvSE",
+          "count": 1
+        },
+        {
+          "name": "wslservice",
+          "count": 1
+        },
+        {
+          "name": "WTabletServicePro",
+          "count": 1
+        },
+        {
+          "name": "WUDFHost",
+          "count": 3
+        }
+      ],
+      "bootId": "2026-09-15T04:16:00.000Z"
+    },
+    "end": {
+      "capturedAtUtc": "2026-09-15T05:16:08.2768952Z",
+      "powerConnected": true,
+      "batteryPercent": 100,
+      "powerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+      "powerPlanName": "Alto desempenho",
+      "latestResumeUtc": null,
+      "processes": [
+        {
+          "name": "AdobeNotificationClient",
+          "count": 1
+        },
+        {
+          "name": "AggregatorHost",
+          "count": 1
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "count": 1
+        },
+        {
+          "name": "AppProvisioningPlugin",
+          "count": 1
+        },
+        {
+          "name": "audiodg",
+          "count": 1
+        },
+        {
+          "name": "backgroundTaskHost",
+          "count": 2
+        },
+        {
+          "name": "ChatGPT",
+          "count": 11
+        },
+        {
+          "name": "cmd",
+          "count": 3
+        },
+        {
+          "name": "codex",
+          "count": 1
+        },
+        {
+          "name": "codex-code-mode-host",
+          "count": 1
+        },
+        {
+          "name": "codex-command-runner-0.154.0-alpha.6.2",
+          "count": 1
+        },
+        {
+          "name": "codex-computer-use-swift",
+          "count": 1
+        },
+        {
+          "name": "conhost",
+          "count": 9
+        },
+        {
+          "name": "CrossDeviceResume",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceService",
+          "count": 1
+        },
+        {
+          "name": "csrss",
+          "count": 2
+        },
+        {
+          "name": "ctfmon",
+          "count": 1
+        },
+        {
+          "name": "DAX3API",
+          "count": 2
+        },
+        {
+          "name": "dllhost",
+          "count": 7
+        },
+        {
+          "name": "dwm",
+          "count": 1
+        },
+        {
+          "name": "DynamsoftService",
+          "count": 3
+        },
+        {
+          "name": "esif_uf",
+          "count": 1
+        },
+        {
+          "name": "explorer",
+          "count": 1
+        },
+        {
+          "name": "FileCoAuth",
+          "count": 1
+        },
+        {
+          "name": "FileSyncHelper",
+          "count": 1
+        },
+        {
+          "name": "FMService64",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyCapsLKNumLK",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyUtility",
+          "count": 1
+        },
+        {
+          "name": "fontdrvhost",
+          "count": 2
+        },
+        {
+          "name": "httpd",
+          "count": 2
+        },
+        {
+          "name": "Idle",
+          "count": 1
+        },
+        {
+          "name": "IdleScheduleEventAction",
+          "count": 1
+        },
+        {
+          "name": "igfxCUIService",
+          "count": 1
+        },
+        {
+          "name": "igfxEM",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHeciSvc",
+          "count": 1
+        },
+        {
+          "name": "jhi_service",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController",
+          "count": 1
+        },
+        {
+          "name": "LenovoUtilityService",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(GenericMessagingAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(LenovoGamingSystemAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(VantageCoreAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantageService",
+          "count": 1
+        },
+        {
+          "name": "lghub_updater",
+          "count": 1
+        },
+        {
+          "name": "LMS",
+          "count": 1
+        },
+        {
+          "name": "Locator",
+          "count": 1
+        },
+        {
+          "name": "LockApp",
+          "count": 1
+        },
+        {
+          "name": "logi_lamparray_service.AMD64",
+          "count": 1
+        },
+        {
+          "name": "LsaIso",
+          "count": 1
+        },
+        {
+          "name": "lsass",
+          "count": 1
+        },
+        {
+          "name": "Memory Compression",
+          "count": 1
+        },
+        {
+          "name": "MessagingPlugin",
+          "count": 1
+        },
+        {
+          "name": "MidiSrv",
+          "count": 1
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "count": 1
+        },
+        {
+          "name": "mscopilot_proxy",
+          "count": 1
+        },
+        {
+          "name": "msdtc",
+          "count": 1
+        },
+        {
+          "name": "msedgewebview2",
+          "count": 6
+        },
+        {
+          "name": "MsMpEng",
+          "count": 1
+        },
+        {
+          "name": "NgcIso",
+          "count": 1
+        },
+        {
+          "name": "NisSrv",
+          "count": 1
+        },
+        {
+          "name": "node",
+          "count": 7
+        },
+        {
+          "name": "node_repl",
+          "count": 6
+        },
+        {
+          "name": "nvcontainer",
+          "count": 4
+        },
+        {
+          "name": "NVDisplay.Container",
+          "count": 2
+        },
+        {
+          "name": "NVIDIA Overlay",
+          "count": 5
+        },
+        {
+          "name": "nvsphelper64",
+          "count": 1
+        },
+        {
+          "name": "OfficeClickToRun",
+          "count": 1
+        },
+        {
+          "name": "OneApp.IGCC.WinService",
+          "count": 1
+        },
+        {
+          "name": "OneDrive.Sync.Service",
+          "count": 1
+        },
+        {
+          "name": "PhoneExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "powershell",
+          "count": 2
+        },
+        {
+          "name": "PresentationFontCache",
+          "count": 1
+        },
+        {
+          "name": "pwsh",
+          "count": 1
+        },
+        {
+          "name": "QSHelper",
+          "count": 1
+        },
+        {
+          "name": "Registry",
+          "count": 1
+        },
+        {
+          "name": "RstMwService",
+          "count": 1
+        },
+        {
+          "name": "RtkAudUService64",
+          "count": 2
+        },
+        {
+          "name": "RuntimeBroker",
+          "count": 7
+        },
+        {
+          "name": "SearchHost",
+          "count": 1
+        },
+        {
+          "name": "SearchIndexer",
+          "count": 1
+        },
+        {
+          "name": "Secure System",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthService",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "count": 1
+        },
+        {
+          "name": "services",
+          "count": 1
+        },
+        {
+          "name": "ShellExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "ShellHost",
+          "count": 1
+        },
+        {
+          "name": "sihost",
+          "count": 1
+        },
+        {
+          "name": "smss",
+          "count": 1
+        },
+        {
+          "name": "spoolsv",
+          "count": 1
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "svchost",
+          "count": 88
+        },
+        {
+          "name": "System",
+          "count": 1
+        },
+        {
+          "name": "SystemSettings",
+          "count": 1
+        },
+        {
+          "name": "TabTip",
+          "count": 1
+        },
+        {
+          "name": "taskhostw",
+          "count": 1
+        },
+        {
+          "name": "TextInputHost",
+          "count": 1
+        },
+        {
+          "name": "UDClientService",
+          "count": 1
+        },
+        {
+          "name": "unsecapp",
+          "count": 3
+        },
+        {
+          "name": "UserOOBEBroker",
+          "count": 1
+        },
+        {
+          "name": "vmcompute",
+          "count": 1
+        },
+        {
+          "name": "vmnat",
+          "count": 1
+        },
+        {
+          "name": "vmnetdhcp",
+          "count": 1
+        },
+        {
+          "name": "vmware-authd",
+          "count": 1
+        },
+        {
+          "name": "vmware-usbarbitrator64",
+          "count": 1
+        },
+        {
+          "name": "voicemeeterpro",
+          "count": 1
+        },
+        {
+          "name": "vpnagent",
+          "count": 1
+        },
+        {
+          "name": "Wacom_Tablet",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TabletUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TouchUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_UpdateUtil",
+          "count": 1
+        },
+        {
+          "name": "WacomHost",
+          "count": 1
+        },
+        {
+          "name": "wallpaperservice32",
+          "count": 1
+        },
+        {
+          "name": "warp-svc",
+          "count": 1
+        },
+        {
+          "name": "warp-updater-armed",
+          "count": 1
+        },
+        {
+          "name": "wininit",
+          "count": 1
+        },
+        {
+          "name": "winlogon",
+          "count": 1
+        },
+        {
+          "name": "wlanext",
+          "count": 1
+        },
+        {
+          "name": "WmiApSrv",
+          "count": 1
+        },
+        {
+          "name": "WmiPrvSE",
+          "count": 1
+        },
+        {
+          "name": "wslservice",
+          "count": 1
+        },
+        {
+          "name": "WTabletServicePro",
+          "count": 1
+        },
+        {
+          "name": "WUDFHost",
+          "count": 3
+        }
+      ],
+      "bootId": "2026-09-15T04:16:00.000Z"
+    }
+  },
+  "samples": {
+    "count": 600,
+    "percentileMethod": "nearest-rank",
+    "p95Rank": 570,
+    "sha256": "88d8b97829998a13cd4823a0157c2d0498fdf4ae645683586e1649e9c572f562",
+    "values": [
+      {
+        "startedAtUtc": "2026-09-15T05:06:04.508Z",
+        "endedAtUtc": "2026-09-15T05:06:05.513Z",
+        "durationMs": 1005,
+        "valuePct": 16.4731076517585
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:05.514Z",
+        "endedAtUtc": "2026-09-15T05:06:06.517Z",
+        "durationMs": 1003,
+        "valuePct": 16.57559198542805
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:06.517Z",
+        "endedAtUtc": "2026-09-15T05:06:07.520Z",
+        "durationMs": 1003,
+        "valuePct": 14.624440391311555
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:07.520Z",
+        "endedAtUtc": "2026-09-15T05:06:08.523Z",
+        "durationMs": 1003,
+        "valuePct": 16.26754748142032
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:08.523Z",
+        "endedAtUtc": "2026-09-15T05:06:09.528Z",
+        "durationMs": 1005,
+        "valuePct": 14.498899127456577
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:09.528Z",
+        "endedAtUtc": "2026-09-15T05:06:10.536Z",
+        "durationMs": 1008,
+        "valuePct": 27.017195767195766
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:10.537Z",
+        "endedAtUtc": "2026-09-15T05:06:11.542Z",
+        "durationMs": 1005,
+        "valuePct": 19.724845327254968
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:11.542Z",
+        "endedAtUtc": "2026-09-15T05:06:12.546Z",
+        "durationMs": 1004,
+        "valuePct": 15.748616731356845
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:12.546Z",
+        "endedAtUtc": "2026-09-15T05:06:13.547Z",
+        "durationMs": 1001,
+        "valuePct": 16.68184452355328
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:13.548Z",
+        "endedAtUtc": "2026-09-15T05:06:14.549Z",
+        "durationMs": 1001,
+        "valuePct": 14.284528552456843
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:14.549Z",
+        "endedAtUtc": "2026-09-15T05:06:15.553Z",
+        "durationMs": 1004,
+        "valuePct": 18.290655138011303
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:15.553Z",
+        "endedAtUtc": "2026-09-15T05:06:16.558Z",
+        "durationMs": 1005,
+        "valuePct": 15.265432602136508
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:16.558Z",
+        "endedAtUtc": "2026-09-15T05:06:17.561Z",
+        "durationMs": 1003,
+        "valuePct": 16.34567491283414
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:17.561Z",
+        "endedAtUtc": "2026-09-15T05:06:18.564Z",
+        "durationMs": 1003,
+        "valuePct": 14.943577829405907
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:18.564Z",
+        "endedAtUtc": "2026-09-15T05:06:19.570Z",
+        "durationMs": 1006,
+        "valuePct": 19.976722919610946
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:19.570Z",
+        "endedAtUtc": "2026-09-15T05:06:20.572Z",
+        "durationMs": 1002,
+        "valuePct": 15.164580051405352
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:20.572Z",
+        "endedAtUtc": "2026-09-15T05:06:21.575Z",
+        "durationMs": 1003,
+        "valuePct": 15.141981952148353
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:21.575Z",
+        "endedAtUtc": "2026-09-15T05:06:22.589Z",
+        "durationMs": 1014,
+        "valuePct": 13.801274718091195
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:22.589Z",
+        "endedAtUtc": "2026-09-15T05:06:23.605Z",
+        "durationMs": 1016,
+        "valuePct": 14.63175923660387
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:23.605Z",
+        "endedAtUtc": "2026-09-15T05:06:24.607Z",
+        "durationMs": 1002,
+        "valuePct": 16.16826322365681
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:24.607Z",
+        "endedAtUtc": "2026-09-15T05:06:25.611Z",
+        "durationMs": 1004,
+        "valuePct": 14.01659751037344
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:25.611Z",
+        "endedAtUtc": "2026-09-15T05:06:26.616Z",
+        "durationMs": 1005,
+        "valuePct": 16.346233187556724
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:26.616Z",
+        "endedAtUtc": "2026-09-15T05:06:27.621Z",
+        "durationMs": 1005,
+        "valuePct": 17.11881026311489
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:27.621Z",
+        "endedAtUtc": "2026-09-15T05:06:28.623Z",
+        "durationMs": 1002,
+        "valuePct": 14.237147595356547
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:28.623Z",
+        "endedAtUtc": "2026-09-15T05:06:29.624Z",
+        "durationMs": 1001,
+        "valuePct": 14.500661375661373
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:29.624Z",
+        "endedAtUtc": "2026-09-15T05:06:30.640Z",
+        "durationMs": 1016,
+        "valuePct": 13.144772337120902
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:30.640Z",
+        "endedAtUtc": "2026-09-15T05:06:31.644Z",
+        "durationMs": 1004,
+        "valuePct": 19.008196042718772
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:31.644Z",
+        "endedAtUtc": "2026-09-15T05:06:32.645Z",
+        "durationMs": 1001,
+        "valuePct": 13.810192450648383
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:32.645Z",
+        "endedAtUtc": "2026-09-15T05:06:33.646Z",
+        "durationMs": 1001,
+        "valuePct": 14.149234063580963
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:33.646Z",
+        "endedAtUtc": "2026-09-15T05:06:34.649Z",
+        "durationMs": 1003,
+        "valuePct": 12.316861186987838
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:34.649Z",
+        "endedAtUtc": "2026-09-15T05:06:35.653Z",
+        "durationMs": 1004,
+        "valuePct": 14.00675620004943
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:35.653Z",
+        "endedAtUtc": "2026-09-15T05:06:36.662Z",
+        "durationMs": 1009,
+        "valuePct": 22.7160696680907
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:36.662Z",
+        "endedAtUtc": "2026-09-15T05:06:37.665Z",
+        "durationMs": 1003,
+        "valuePct": 12.349372558796645
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:37.665Z",
+        "endedAtUtc": "2026-09-15T05:06:38.667Z",
+        "durationMs": 1002,
+        "valuePct": 13.257142857142856
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:38.667Z",
+        "endedAtUtc": "2026-09-15T05:06:39.679Z",
+        "durationMs": 1012,
+        "valuePct": 12.814153439153442
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:39.679Z",
+        "endedAtUtc": "2026-09-15T05:06:40.683Z",
+        "durationMs": 1004,
+        "valuePct": 18.371351483934262
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:40.683Z",
+        "endedAtUtc": "2026-09-15T05:06:41.686Z",
+        "durationMs": 1003,
+        "valuePct": 13.48389239455331
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:41.686Z",
+        "endedAtUtc": "2026-09-15T05:06:42.687Z",
+        "durationMs": 1001,
+        "valuePct": 11.940917766160485
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:42.687Z",
+        "endedAtUtc": "2026-09-15T05:06:43.691Z",
+        "durationMs": 1004,
+        "valuePct": 12.66743839920622
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:43.691Z",
+        "endedAtUtc": "2026-09-15T05:06:44.699Z",
+        "durationMs": 1008,
+        "valuePct": 18.778427550357378
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:44.699Z",
+        "endedAtUtc": "2026-09-15T05:06:45.700Z",
+        "durationMs": 1001,
+        "valuePct": 14.9178150423377
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:45.700Z",
+        "endedAtUtc": "2026-09-15T05:06:46.702Z",
+        "durationMs": 1002,
+        "valuePct": 11.951462765957444
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:46.702Z",
+        "endedAtUtc": "2026-09-15T05:06:47.706Z",
+        "durationMs": 1004,
+        "valuePct": 13.332227841804167
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:47.706Z",
+        "endedAtUtc": "2026-09-15T05:06:48.722Z",
+        "durationMs": 1016,
+        "valuePct": 15.983107284983355
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:48.722Z",
+        "endedAtUtc": "2026-09-15T05:06:49.732Z",
+        "durationMs": 1010,
+        "valuePct": 28.388352664449666
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:49.732Z",
+        "endedAtUtc": "2026-09-15T05:06:50.740Z",
+        "durationMs": 1008,
+        "valuePct": 36.94038979042649
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:50.740Z",
+        "endedAtUtc": "2026-09-15T05:06:51.748Z",
+        "durationMs": 1008,
+        "valuePct": 21.33279807306303
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:51.748Z",
+        "endedAtUtc": "2026-09-15T05:06:52.758Z",
+        "durationMs": 1010,
+        "valuePct": 26.753523434939364
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:52.758Z",
+        "endedAtUtc": "2026-09-15T05:06:53.764Z",
+        "durationMs": 1006,
+        "valuePct": 20.198861358351373
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:53.764Z",
+        "endedAtUtc": "2026-09-15T05:06:54.766Z",
+        "durationMs": 1002,
+        "valuePct": 9.07751493820087
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:54.766Z",
+        "endedAtUtc": "2026-09-15T05:06:55.782Z",
+        "durationMs": 1016,
+        "valuePct": 11.405197305101055
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:55.782Z",
+        "endedAtUtc": "2026-09-15T05:06:56.786Z",
+        "durationMs": 1004,
+        "valuePct": 13.473735566758826
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:56.786Z",
+        "endedAtUtc": "2026-09-15T05:06:57.789Z",
+        "durationMs": 1003,
+        "valuePct": 13.035626333935312
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:57.789Z",
+        "endedAtUtc": "2026-09-15T05:06:58.790Z",
+        "durationMs": 1001,
+        "valuePct": 5.836575875486383
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:58.790Z",
+        "endedAtUtc": "2026-09-15T05:06:59.795Z",
+        "durationMs": 1005,
+        "valuePct": 8.54115729421353
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:06:59.795Z",
+        "endedAtUtc": "2026-09-15T05:07:00.810Z",
+        "durationMs": 1015,
+        "valuePct": 4.347468770545692
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:00.810Z",
+        "endedAtUtc": "2026-09-15T05:07:01.816Z",
+        "durationMs": 1006,
+        "valuePct": 10.922974767596283
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:01.816Z",
+        "endedAtUtc": "2026-09-15T05:07:02.816Z",
+        "durationMs": 1000,
+        "valuePct": 4.413231382978722
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:02.816Z",
+        "endedAtUtc": "2026-09-15T05:07:03.819Z",
+        "durationMs": 1003,
+        "valuePct": 5.298507462686564
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:03.819Z",
+        "endedAtUtc": "2026-09-15T05:07:04.824Z",
+        "durationMs": 1005,
+        "valuePct": 9.724605704012424
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:04.824Z",
+        "endedAtUtc": "2026-09-15T05:07:05.828Z",
+        "durationMs": 1004,
+        "valuePct": 9.201230155431805
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:05.828Z",
+        "endedAtUtc": "2026-09-15T05:07:06.831Z",
+        "durationMs": 1003,
+        "valuePct": 8.407738095238093
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:06.831Z",
+        "endedAtUtc": "2026-09-15T05:07:07.835Z",
+        "durationMs": 1004,
+        "valuePct": 6.25
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:07.835Z",
+        "endedAtUtc": "2026-09-15T05:07:08.837Z",
+        "durationMs": 1002,
+        "valuePct": 7.994029355667964
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:08.837Z",
+        "endedAtUtc": "2026-09-15T05:07:09.851Z",
+        "durationMs": 1014,
+        "valuePct": 7.753446877534465
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:09.851Z",
+        "endedAtUtc": "2026-09-15T05:07:10.859Z",
+        "durationMs": 1008,
+        "valuePct": 10.854616895874258
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:10.859Z",
+        "endedAtUtc": "2026-09-15T05:07:11.863Z",
+        "durationMs": 1004,
+        "valuePct": 11.265854265108178
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:11.863Z",
+        "endedAtUtc": "2026-09-15T05:07:12.865Z",
+        "durationMs": 1002,
+        "valuePct": 10.085145077291891
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:12.865Z",
+        "endedAtUtc": "2026-09-15T05:07:13.867Z",
+        "durationMs": 1002,
+        "valuePct": 7.415113182423438
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:13.867Z",
+        "endedAtUtc": "2026-09-15T05:07:14.872Z",
+        "durationMs": 1005,
+        "valuePct": 12.90876389797253
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:14.872Z",
+        "endedAtUtc": "2026-09-15T05:07:15.875Z",
+        "durationMs": 1003,
+        "valuePct": 7.752967543786838
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:15.875Z",
+        "endedAtUtc": "2026-09-15T05:07:16.890Z",
+        "durationMs": 1015,
+        "valuePct": 10.84081632653061
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:16.890Z",
+        "endedAtUtc": "2026-09-15T05:07:17.892Z",
+        "durationMs": 1002,
+        "valuePct": 10.504933255948924
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:17.892Z",
+        "endedAtUtc": "2026-09-15T05:07:18.895Z",
+        "durationMs": 1003,
+        "valuePct": 9.844774632688635
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:18.895Z",
+        "endedAtUtc": "2026-09-15T05:07:19.900Z",
+        "durationMs": 1005,
+        "valuePct": 14.579038509111896
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:19.900Z",
+        "endedAtUtc": "2026-09-15T05:07:20.903Z",
+        "durationMs": 1003,
+        "valuePct": 11.47961293524109
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:20.903Z",
+        "endedAtUtc": "2026-09-15T05:07:21.903Z",
+        "durationMs": 1000,
+        "valuePct": 8.59232175502742
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:21.903Z",
+        "endedAtUtc": "2026-09-15T05:07:22.906Z",
+        "durationMs": 1003,
+        "valuePct": 9.84271523178808
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:22.906Z",
+        "endedAtUtc": "2026-09-15T05:07:23.909Z",
+        "durationMs": 1003,
+        "valuePct": 10.236612702366132
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:23.909Z",
+        "endedAtUtc": "2026-09-15T05:07:24.910Z",
+        "durationMs": 1001,
+        "valuePct": 11.774447296514035
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:24.910Z",
+        "endedAtUtc": "2026-09-15T05:07:25.912Z",
+        "durationMs": 1002,
+        "valuePct": 10.60518254822419
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:25.912Z",
+        "endedAtUtc": "2026-09-15T05:07:26.918Z",
+        "durationMs": 1006,
+        "valuePct": 12.768740292651026
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:26.918Z",
+        "endedAtUtc": "2026-09-15T05:07:27.919Z",
+        "durationMs": 1001,
+        "valuePct": 10.138785007894956
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:27.919Z",
+        "endedAtUtc": "2026-09-15T05:07:28.920Z",
+        "durationMs": 1001,
+        "valuePct": 11.036316795479095
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:28.920Z",
+        "endedAtUtc": "2026-09-15T05:07:29.922Z",
+        "durationMs": 1002,
+        "valuePct": 8.984830805134191
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:29.922Z",
+        "endedAtUtc": "2026-09-15T05:07:30.925Z",
+        "durationMs": 1003,
+        "valuePct": 13.635986388911947
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:30.925Z",
+        "endedAtUtc": "2026-09-15T05:07:31.931Z",
+        "durationMs": 1006,
+        "valuePct": 16.233605543182385
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:31.931Z",
+        "endedAtUtc": "2026-09-15T05:07:32.935Z",
+        "durationMs": 1004,
+        "valuePct": 11.807877354644047
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:32.935Z",
+        "endedAtUtc": "2026-09-15T05:07:33.939Z",
+        "durationMs": 1004,
+        "valuePct": 16.961920529801322
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:33.939Z",
+        "endedAtUtc": "2026-09-15T05:07:34.955Z",
+        "durationMs": 1016,
+        "valuePct": 12.206840390879481
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:34.955Z",
+        "endedAtUtc": "2026-09-15T05:07:35.963Z",
+        "durationMs": 1008,
+        "valuePct": 17.846078591227787
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:35.963Z",
+        "endedAtUtc": "2026-09-15T05:07:36.968Z",
+        "durationMs": 1005,
+        "valuePct": 10.52850257603457
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:36.968Z",
+        "endedAtUtc": "2026-09-15T05:07:37.983Z",
+        "durationMs": 1015,
+        "valuePct": 12.069809166530742
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:37.983Z",
+        "endedAtUtc": "2026-09-15T05:07:38.991Z",
+        "durationMs": 1008,
+        "valuePct": 15.723427241751853
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:38.991Z",
+        "endedAtUtc": "2026-09-15T05:07:39.993Z",
+        "durationMs": 1002,
+        "valuePct": 13.222249854928291
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:39.993Z",
+        "endedAtUtc": "2026-09-15T05:07:40.998Z",
+        "durationMs": 1005,
+        "valuePct": 16.636616948041304
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:40.998Z",
+        "endedAtUtc": "2026-09-15T05:07:42.002Z",
+        "durationMs": 1004,
+        "valuePct": 12.313184988375959
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:42.002Z",
+        "endedAtUtc": "2026-09-15T05:07:43.004Z",
+        "durationMs": 1002,
+        "valuePct": 10.788381742738585
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:43.004Z",
+        "endedAtUtc": "2026-09-15T05:07:44.010Z",
+        "durationMs": 1006,
+        "valuePct": 12.524801587301592
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:44.010Z",
+        "endedAtUtc": "2026-09-15T05:07:45.018Z",
+        "durationMs": 1008,
+        "valuePct": 20.16730163988736
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:45.018Z",
+        "endedAtUtc": "2026-09-15T05:07:46.033Z",
+        "durationMs": 1015,
+        "valuePct": 13.2734693877551
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:46.033Z",
+        "endedAtUtc": "2026-09-15T05:07:47.049Z",
+        "durationMs": 1016,
+        "valuePct": 12.984369912080751
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:47.049Z",
+        "endedAtUtc": "2026-09-15T05:07:48.055Z",
+        "durationMs": 1006,
+        "valuePct": 14.421078879561133
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:48.055Z",
+        "endedAtUtc": "2026-09-15T05:07:49.058Z",
+        "durationMs": 1003,
+        "valuePct": 17.37353926616001
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:49.058Z",
+        "endedAtUtc": "2026-09-15T05:07:50.062Z",
+        "durationMs": 1004,
+        "valuePct": 16.981288981288976
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:50.062Z",
+        "endedAtUtc": "2026-09-15T05:07:51.064Z",
+        "durationMs": 1002,
+        "valuePct": 11.302904564315352
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:51.064Z",
+        "endedAtUtc": "2026-09-15T05:07:52.080Z",
+        "durationMs": 1016,
+        "valuePct": 12.766653044544341
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:52.080Z",
+        "endedAtUtc": "2026-09-15T05:07:53.082Z",
+        "durationMs": 1002,
+        "valuePct": 13.827937401672596
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:53.082Z",
+        "endedAtUtc": "2026-09-15T05:07:54.089Z",
+        "durationMs": 1007,
+        "valuePct": 14.819355893411801
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:54.089Z",
+        "endedAtUtc": "2026-09-15T05:07:55.092Z",
+        "durationMs": 1003,
+        "valuePct": 15.063596308920113
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:55.092Z",
+        "endedAtUtc": "2026-09-15T05:07:56.109Z",
+        "durationMs": 1017,
+        "valuePct": 12.21851881960816
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:56.109Z",
+        "endedAtUtc": "2026-09-15T05:07:57.115Z",
+        "durationMs": 1006,
+        "valuePct": 20.844042782522177
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:57.115Z",
+        "endedAtUtc": "2026-09-15T05:07:58.117Z",
+        "durationMs": 1002,
+        "valuePct": 12.974184444259985
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:58.117Z",
+        "endedAtUtc": "2026-09-15T05:07:59.120Z",
+        "durationMs": 1003,
+        "valuePct": 11.531516743269865
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:07:59.120Z",
+        "endedAtUtc": "2026-09-15T05:08:00.135Z",
+        "durationMs": 1015,
+        "valuePct": 12.12863206007182
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:00.135Z",
+        "endedAtUtc": "2026-09-15T05:08:01.136Z",
+        "durationMs": 1001,
+        "valuePct": 16.10838666777491
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:01.136Z",
+        "endedAtUtc": "2026-09-15T05:08:02.140Z",
+        "durationMs": 1004,
+        "valuePct": 22.5101415680106
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:02.140Z",
+        "endedAtUtc": "2026-09-15T05:08:03.142Z",
+        "durationMs": 1002,
+        "valuePct": 14.511851483507376
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:03.142Z",
+        "endedAtUtc": "2026-09-15T05:08:04.145Z",
+        "durationMs": 1003,
+        "valuePct": 12.617561381606324
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:04.145Z",
+        "endedAtUtc": "2026-09-15T05:08:05.149Z",
+        "durationMs": 1004,
+        "valuePct": 16.977999169779988
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:05.149Z",
+        "endedAtUtc": "2026-09-15T05:08:06.153Z",
+        "durationMs": 1004,
+        "valuePct": 17.073371128091363
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:06.153Z",
+        "endedAtUtc": "2026-09-15T05:08:07.156Z",
+        "durationMs": 1003,
+        "valuePct": 16.609944384494067
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:07.156Z",
+        "endedAtUtc": "2026-09-15T05:08:08.158Z",
+        "durationMs": 1002,
+        "valuePct": 16.475763612217797
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:08.158Z",
+        "endedAtUtc": "2026-09-15T05:08:09.174Z",
+        "durationMs": 1016,
+        "valuePct": 16.245633985866302
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:09.174Z",
+        "endedAtUtc": "2026-09-15T05:08:10.179Z",
+        "durationMs": 1005,
+        "valuePct": 14.700000000000003
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:10.179Z",
+        "endedAtUtc": "2026-09-15T05:08:11.195Z",
+        "durationMs": 1016,
+        "valuePct": 23.09199249040894
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:11.195Z",
+        "endedAtUtc": "2026-09-15T05:08:12.198Z",
+        "durationMs": 1003,
+        "valuePct": 14.961013645224174
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:12.198Z",
+        "endedAtUtc": "2026-09-15T05:08:13.200Z",
+        "durationMs": 1002,
+        "valuePct": 15.840197693574954
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:13.200Z",
+        "endedAtUtc": "2026-09-15T05:08:14.204Z",
+        "durationMs": 1004,
+        "valuePct": 14.133688061190552
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:14.204Z",
+        "endedAtUtc": "2026-09-15T05:08:15.210Z",
+        "durationMs": 1006,
+        "valuePct": 20.928880026586903
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:15.210Z",
+        "endedAtUtc": "2026-09-15T05:08:16.226Z",
+        "durationMs": 1016,
+        "valuePct": 14.923667238141892
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:16.226Z",
+        "endedAtUtc": "2026-09-15T05:08:17.229Z",
+        "durationMs": 1003,
+        "valuePct": 17.770320045837764
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:17.229Z",
+        "endedAtUtc": "2026-09-15T05:08:18.234Z",
+        "durationMs": 1005,
+        "valuePct": 20.0049537648613
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:18.234Z",
+        "endedAtUtc": "2026-09-15T05:08:19.238Z",
+        "durationMs": 1004,
+        "valuePct": 17.428214731585523
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:19.238Z",
+        "endedAtUtc": "2026-09-15T05:08:20.242Z",
+        "durationMs": 1004,
+        "valuePct": 15.571049136786186
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:20.242Z",
+        "endedAtUtc": "2026-09-15T05:08:21.245Z",
+        "durationMs": 1003,
+        "valuePct": 17.38418726469144
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:21.245Z",
+        "endedAtUtc": "2026-09-15T05:08:22.248Z",
+        "durationMs": 1003,
+        "valuePct": 15.576427562131157
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:22.248Z",
+        "endedAtUtc": "2026-09-15T05:08:23.262Z",
+        "durationMs": 1014,
+        "valuePct": 15.09125132989606
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:23.262Z",
+        "endedAtUtc": "2026-09-15T05:08:24.265Z",
+        "durationMs": 1003,
+        "valuePct": 15.177387267904507
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:24.265Z",
+        "endedAtUtc": "2026-09-15T05:08:25.281Z",
+        "durationMs": 1016,
+        "valuePct": 19.520967873784024
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:25.281Z",
+        "endedAtUtc": "2026-09-15T05:08:26.285Z",
+        "durationMs": 1004,
+        "valuePct": 16.73584592395816
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:26.285Z",
+        "endedAtUtc": "2026-09-15T05:08:27.293Z",
+        "durationMs": 1008,
+        "valuePct": 19.902676399026763
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:27.293Z",
+        "endedAtUtc": "2026-09-15T05:08:28.294Z",
+        "durationMs": 1001,
+        "valuePct": 15.917556493667739
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:28.294Z",
+        "endedAtUtc": "2026-09-15T05:08:29.311Z",
+        "durationMs": 1017,
+        "valuePct": 17.19272490008972
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:29.311Z",
+        "endedAtUtc": "2026-09-15T05:08:30.326Z",
+        "durationMs": 1015,
+        "valuePct": 15.30487307158599
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:30.326Z",
+        "endedAtUtc": "2026-09-15T05:08:31.329Z",
+        "durationMs": 1003,
+        "valuePct": 18.89045526163031
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:31.329Z",
+        "endedAtUtc": "2026-09-15T05:08:32.333Z",
+        "durationMs": 1004,
+        "valuePct": 16.248337765957444
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:32.333Z",
+        "endedAtUtc": "2026-09-15T05:08:33.336Z",
+        "durationMs": 1003,
+        "valuePct": 15.323250789429943
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:33.336Z",
+        "endedAtUtc": "2026-09-15T05:08:34.337Z",
+        "durationMs": 1001,
+        "valuePct": 13.340519028272945
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:34.337Z",
+        "endedAtUtc": "2026-09-15T05:08:35.339Z",
+        "durationMs": 1002,
+        "valuePct": 17.051292505912098
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:35.339Z",
+        "endedAtUtc": "2026-09-15T05:08:36.345Z",
+        "durationMs": 1006,
+        "valuePct": 20.898356865659316
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:36.345Z",
+        "endedAtUtc": "2026-09-15T05:08:37.346Z",
+        "durationMs": 1001,
+        "valuePct": 14.92500207176597
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:37.346Z",
+        "endedAtUtc": "2026-09-15T05:08:38.349Z",
+        "durationMs": 1003,
+        "valuePct": 13.95252667273178
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:38.349Z",
+        "endedAtUtc": "2026-09-15T05:08:39.351Z",
+        "durationMs": 1002,
+        "valuePct": 12.678275290215591
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:39.351Z",
+        "endedAtUtc": "2026-09-15T05:08:40.355Z",
+        "durationMs": 1004,
+        "valuePct": 17.919973815563374
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:40.355Z",
+        "endedAtUtc": "2026-09-15T05:08:41.358Z",
+        "durationMs": 1003,
+        "valuePct": 16.031798608810867
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:41.358Z",
+        "endedAtUtc": "2026-09-15T05:08:42.373Z",
+        "durationMs": 1015,
+        "valuePct": 14.00309370674917
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:42.373Z",
+        "endedAtUtc": "2026-09-15T05:08:43.374Z",
+        "durationMs": 1001,
+        "valuePct": 11.929271127345176
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:43.374Z",
+        "endedAtUtc": "2026-09-15T05:08:44.377Z",
+        "durationMs": 1003,
+        "valuePct": 15.988033903938836
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:44.377Z",
+        "endedAtUtc": "2026-09-15T05:08:45.383Z",
+        "durationMs": 1006,
+        "valuePct": 21.053502025965432
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:45.383Z",
+        "endedAtUtc": "2026-09-15T05:08:46.386Z",
+        "durationMs": 1003,
+        "valuePct": 14.706360826419395
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:46.386Z",
+        "endedAtUtc": "2026-09-15T05:08:47.388Z",
+        "durationMs": 1002,
+        "valuePct": 11.539735099337744
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:47.388Z",
+        "endedAtUtc": "2026-09-15T05:08:48.390Z",
+        "durationMs": 1002,
+        "valuePct": 15.609231532798407
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:48.390Z",
+        "endedAtUtc": "2026-09-15T05:08:49.397Z",
+        "durationMs": 1007,
+        "valuePct": 18.693992698307337
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:49.397Z",
+        "endedAtUtc": "2026-09-15T05:08:50.399Z",
+        "durationMs": 1002,
+        "valuePct": 16.913039887686843
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:50.399Z",
+        "endedAtUtc": "2026-09-15T05:08:51.404Z",
+        "durationMs": 1005,
+        "valuePct": 12.607169102637384
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:51.404Z",
+        "endedAtUtc": "2026-09-15T05:08:52.407Z",
+        "durationMs": 1003,
+        "valuePct": 12.421591284252232
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:52.407Z",
+        "endedAtUtc": "2026-09-15T05:08:53.409Z",
+        "durationMs": 1002,
+        "valuePct": 12.24911208391839
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:53.409Z",
+        "endedAtUtc": "2026-09-15T05:08:54.411Z",
+        "durationMs": 1002,
+        "valuePct": 9.746150645027052
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:54.411Z",
+        "endedAtUtc": "2026-09-15T05:08:55.415Z",
+        "durationMs": 1004,
+        "valuePct": 10.17564113135978
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:55.415Z",
+        "endedAtUtc": "2026-09-15T05:08:56.418Z",
+        "durationMs": 1003,
+        "valuePct": 11.855964726055356
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:56.418Z",
+        "endedAtUtc": "2026-09-15T05:08:57.422Z",
+        "durationMs": 1004,
+        "valuePct": 16.266953357591795
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:57.422Z",
+        "endedAtUtc": "2026-09-15T05:08:58.424Z",
+        "durationMs": 1002,
+        "valuePct": 9.40614446915411
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:58.424Z",
+        "endedAtUtc": "2026-09-15T05:08:59.427Z",
+        "durationMs": 1003,
+        "valuePct": 9.96688741721854
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:08:59.427Z",
+        "endedAtUtc": "2026-09-15T05:09:00.429Z",
+        "durationMs": 1002,
+        "valuePct": 20.419063270336892
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:00.429Z",
+        "endedAtUtc": "2026-09-15T05:09:01.432Z",
+        "durationMs": 1003,
+        "valuePct": 14.5415127669825
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:01.432Z",
+        "endedAtUtc": "2026-09-15T05:09:02.436Z",
+        "durationMs": 1004,
+        "valuePct": 11.651120929471448
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:02.436Z",
+        "endedAtUtc": "2026-09-15T05:09:03.439Z",
+        "durationMs": 1003,
+        "valuePct": 9.319055015123023
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:03.439Z",
+        "endedAtUtc": "2026-09-15T05:09:04.441Z",
+        "durationMs": 1002,
+        "valuePct": 10.407053394858268
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:04.441Z",
+        "endedAtUtc": "2026-09-15T05:09:05.443Z",
+        "durationMs": 1002,
+        "valuePct": 11.032729062423098
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:05.443Z",
+        "endedAtUtc": "2026-09-15T05:09:06.449Z",
+        "durationMs": 1006,
+        "valuePct": 16.618004866180048
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:06.449Z",
+        "endedAtUtc": "2026-09-15T05:09:07.452Z",
+        "durationMs": 1003,
+        "valuePct": 5.835896583257128
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:07.452Z",
+        "endedAtUtc": "2026-09-15T05:09:08.467Z",
+        "durationMs": 1015,
+        "valuePct": 6.253065228052968
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:08.467Z",
+        "endedAtUtc": "2026-09-15T05:09:09.470Z",
+        "durationMs": 1003,
+        "valuePct": 9.97841607172505
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:09.470Z",
+        "endedAtUtc": "2026-09-15T05:09:10.475Z",
+        "durationMs": 1005,
+        "valuePct": 12.432745633639597
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:10.475Z",
+        "endedAtUtc": "2026-09-15T05:09:11.490Z",
+        "durationMs": 1015,
+        "valuePct": 8.503013520117285
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:11.490Z",
+        "endedAtUtc": "2026-09-15T05:09:12.493Z",
+        "durationMs": 1003,
+        "valuePct": 8.30501450476585
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:12.493Z",
+        "endedAtUtc": "2026-09-15T05:09:13.496Z",
+        "durationMs": 1003,
+        "valuePct": 8.468039714449827
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:13.496Z",
+        "endedAtUtc": "2026-09-15T05:09:14.497Z",
+        "durationMs": 1001,
+        "valuePct": 5.055200464846021
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:14.497Z",
+        "endedAtUtc": "2026-09-15T05:09:15.500Z",
+        "durationMs": 1003,
+        "valuePct": 13.42814618819249
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:15.500Z",
+        "endedAtUtc": "2026-09-15T05:09:16.516Z",
+        "durationMs": 1016,
+        "valuePct": 6.2535763917273
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:16.516Z",
+        "endedAtUtc": "2026-09-15T05:09:17.518Z",
+        "durationMs": 1002,
+        "valuePct": 6.492425503579158
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:17.518Z",
+        "endedAtUtc": "2026-09-15T05:09:18.520Z",
+        "durationMs": 1002,
+        "valuePct": 7.171347847764665
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:18.520Z",
+        "endedAtUtc": "2026-09-15T05:09:19.525Z",
+        "durationMs": 1005,
+        "valuePct": 12.784631945019454
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:19.525Z",
+        "endedAtUtc": "2026-09-15T05:09:20.529Z",
+        "durationMs": 1004,
+        "valuePct": 10.018230029830955
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:20.529Z",
+        "endedAtUtc": "2026-09-15T05:09:21.530Z",
+        "durationMs": 1001,
+        "valuePct": 8.51416266357462
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:21.530Z",
+        "endedAtUtc": "2026-09-15T05:09:22.547Z",
+        "durationMs": 1017,
+        "valuePct": 5.224063341768015
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:22.547Z",
+        "endedAtUtc": "2026-09-15T05:09:23.548Z",
+        "durationMs": 1001,
+        "valuePct": 8.67912051578773
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:23.548Z",
+        "endedAtUtc": "2026-09-15T05:09:24.550Z",
+        "durationMs": 1002,
+        "valuePct": 7.397260273972606
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:24.550Z",
+        "endedAtUtc": "2026-09-15T05:09:25.554Z",
+        "durationMs": 1004,
+        "valuePct": 8.693484042553191
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:25.554Z",
+        "endedAtUtc": "2026-09-15T05:09:26.555Z",
+        "durationMs": 1001,
+        "valuePct": 8.66037423414473
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:26.555Z",
+        "endedAtUtc": "2026-09-15T05:09:27.561Z",
+        "durationMs": 1006,
+        "valuePct": 11.624294939916624
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:27.561Z",
+        "endedAtUtc": "2026-09-15T05:09:28.567Z",
+        "durationMs": 1006,
+        "valuePct": 11.588584625536125
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:28.567Z",
+        "endedAtUtc": "2026-09-15T05:09:29.568Z",
+        "durationMs": 1001,
+        "valuePct": 9.852011972065178
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:29.568Z",
+        "endedAtUtc": "2026-09-15T05:09:30.569Z",
+        "durationMs": 1001,
+        "valuePct": 10.307234886025773
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:30.569Z",
+        "endedAtUtc": "2026-09-15T05:09:31.576Z",
+        "durationMs": 1007,
+        "valuePct": 13.6463683052091
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:31.576Z",
+        "endedAtUtc": "2026-09-15T05:09:32.577Z",
+        "durationMs": 1001,
+        "valuePct": 7.792531120331947
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:32.577Z",
+        "endedAtUtc": "2026-09-15T05:09:33.579Z",
+        "durationMs": 1002,
+        "valuePct": 8.022851465474412
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:33.579Z",
+        "endedAtUtc": "2026-09-15T05:09:34.594Z",
+        "durationMs": 1015,
+        "valuePct": 8.417013633766024
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:34.594Z",
+        "endedAtUtc": "2026-09-15T05:09:35.596Z",
+        "durationMs": 1002,
+        "valuePct": 11.399436246062011
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:35.596Z",
+        "endedAtUtc": "2026-09-15T05:09:36.601Z",
+        "durationMs": 1005,
+        "valuePct": 16.064323607427056
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:36.601Z",
+        "endedAtUtc": "2026-09-15T05:09:37.603Z",
+        "durationMs": 1002,
+        "valuePct": 13.130557633175432
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:37.603Z",
+        "endedAtUtc": "2026-09-15T05:09:38.604Z",
+        "durationMs": 1001,
+        "valuePct": 7.760242047591792
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:38.604Z",
+        "endedAtUtc": "2026-09-15T05:09:39.607Z",
+        "durationMs": 1003,
+        "valuePct": 9.630245118404657
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:39.607Z",
+        "endedAtUtc": "2026-09-15T05:09:40.610Z",
+        "durationMs": 1003,
+        "valuePct": 17.804938475514078
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:40.610Z",
+        "endedAtUtc": "2026-09-15T05:09:41.625Z",
+        "durationMs": 1015,
+        "valuePct": 11.7161985630307
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:41.625Z",
+        "endedAtUtc": "2026-09-15T05:09:42.641Z",
+        "durationMs": 1016,
+        "valuePct": 9.057557475949785
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:42.641Z",
+        "endedAtUtc": "2026-09-15T05:09:43.645Z",
+        "durationMs": 1004,
+        "valuePct": 7.405868173884134
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:43.645Z",
+        "endedAtUtc": "2026-09-15T05:09:44.648Z",
+        "durationMs": 1003,
+        "valuePct": 11.244514366150538
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:44.648Z",
+        "endedAtUtc": "2026-09-15T05:09:45.651Z",
+        "durationMs": 1003,
+        "valuePct": 12.12814645308925
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:45.651Z",
+        "endedAtUtc": "2026-09-15T05:09:46.652Z",
+        "durationMs": 1001,
+        "valuePct": 9.492145291330733
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:46.652Z",
+        "endedAtUtc": "2026-09-15T05:09:47.655Z",
+        "durationMs": 1003,
+        "valuePct": 8.45105534319428
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:47.655Z",
+        "endedAtUtc": "2026-09-15T05:09:48.658Z",
+        "durationMs": 1003,
+        "valuePct": 10.201542672306541
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:48.658Z",
+        "endedAtUtc": "2026-09-15T05:09:49.661Z",
+        "durationMs": 1003,
+        "valuePct": 15.724836113185624
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:49.661Z",
+        "endedAtUtc": "2026-09-15T05:09:50.664Z",
+        "durationMs": 1003,
+        "valuePct": 10.610211706102113
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:50.664Z",
+        "endedAtUtc": "2026-09-15T05:09:51.670Z",
+        "durationMs": 1006,
+        "valuePct": 19.346116027531956
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:51.670Z",
+        "endedAtUtc": "2026-09-15T05:09:52.671Z",
+        "durationMs": 1001,
+        "valuePct": 12.031133559658858
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:52.672Z",
+        "endedAtUtc": "2026-09-15T05:09:53.675Z",
+        "durationMs": 1003,
+        "valuePct": 13.230411686586985
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:53.675Z",
+        "endedAtUtc": "2026-09-15T05:09:54.678Z",
+        "durationMs": 1003,
+        "valuePct": 12.317639257294433
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:54.678Z",
+        "endedAtUtc": "2026-09-15T05:09:55.680Z",
+        "durationMs": 1002,
+        "valuePct": 11.502522120234849
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:55.680Z",
+        "endedAtUtc": "2026-09-15T05:09:56.683Z",
+        "durationMs": 1003,
+        "valuePct": 13.395918367346937
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:56.683Z",
+        "endedAtUtc": "2026-09-15T05:09:57.688Z",
+        "durationMs": 1005,
+        "valuePct": 16.467288177543104
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:57.688Z",
+        "endedAtUtc": "2026-09-15T05:09:58.690Z",
+        "durationMs": 1002,
+        "valuePct": 11.125805918333608
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:58.690Z",
+        "endedAtUtc": "2026-09-15T05:09:59.692Z",
+        "durationMs": 1002,
+        "valuePct": 11.32562203544978
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:09:59.692Z",
+        "endedAtUtc": "2026-09-15T05:10:00.696Z",
+        "durationMs": 1004,
+        "valuePct": 11.736933653607217
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:00.696Z",
+        "endedAtUtc": "2026-09-15T05:10:01.701Z",
+        "durationMs": 1005,
+        "valuePct": 18.13953488372093
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:01.701Z",
+        "endedAtUtc": "2026-09-15T05:10:02.703Z",
+        "durationMs": 1002,
+        "valuePct": 9.473070839923414
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:02.703Z",
+        "endedAtUtc": "2026-09-15T05:10:03.706Z",
+        "durationMs": 1003,
+        "valuePct": 10.09273058453386
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:03.706Z",
+        "endedAtUtc": "2026-09-15T05:10:04.707Z",
+        "durationMs": 1001,
+        "valuePct": 11.429284941313577
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:04.707Z",
+        "endedAtUtc": "2026-09-15T05:10:05.711Z",
+        "durationMs": 1004,
+        "valuePct": 15.285938922453035
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:05.711Z",
+        "endedAtUtc": "2026-09-15T05:10:06.714Z",
+        "durationMs": 1003,
+        "valuePct": 14.149014476159316
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:06.714Z",
+        "endedAtUtc": "2026-09-15T05:10:07.715Z",
+        "durationMs": 1001,
+        "valuePct": 10.884297520661157
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:07.715Z",
+        "endedAtUtc": "2026-09-15T05:10:08.717Z",
+        "durationMs": 1002,
+        "valuePct": 11.91344718952081
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:08.717Z",
+        "endedAtUtc": "2026-09-15T05:10:09.719Z",
+        "durationMs": 1002,
+        "valuePct": 13.49601593625498
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:09.719Z",
+        "endedAtUtc": "2026-09-15T05:10:10.723Z",
+        "durationMs": 1004,
+        "valuePct": 17.33046286329386
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:10.723Z",
+        "endedAtUtc": "2026-09-15T05:10:11.724Z",
+        "durationMs": 1001,
+        "valuePct": 13.223209097700671
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:11.724Z",
+        "endedAtUtc": "2026-09-15T05:10:12.729Z",
+        "durationMs": 1005,
+        "valuePct": 10.369097307471975
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:12.729Z",
+        "endedAtUtc": "2026-09-15T05:10:13.733Z",
+        "durationMs": 1004,
+        "valuePct": 10.868844304427128
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:13.733Z",
+        "endedAtUtc": "2026-09-15T05:10:14.741Z",
+        "durationMs": 1008,
+        "valuePct": 20.803312629399585
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:14.741Z",
+        "endedAtUtc": "2026-09-15T05:10:15.748Z",
+        "durationMs": 1007,
+        "valuePct": 19.22320550639135
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:15.748Z",
+        "endedAtUtc": "2026-09-15T05:10:16.749Z",
+        "durationMs": 1001,
+        "valuePct": 14.560690284576449
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:16.749Z",
+        "endedAtUtc": "2026-09-15T05:10:17.753Z",
+        "durationMs": 1004,
+        "valuePct": 11.929503699393129
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:17.753Z",
+        "endedAtUtc": "2026-09-15T05:10:18.755Z",
+        "durationMs": 1002,
+        "valuePct": 11.163678618857897
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:18.755Z",
+        "endedAtUtc": "2026-09-15T05:10:19.762Z",
+        "durationMs": 1007,
+        "valuePct": 17.896029471960706
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:19.762Z",
+        "endedAtUtc": "2026-09-15T05:10:20.766Z",
+        "durationMs": 1004,
+        "valuePct": 12.698938992042441
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:20.766Z",
+        "endedAtUtc": "2026-09-15T05:10:21.769Z",
+        "durationMs": 1003,
+        "valuePct": 11.795467751307376
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:21.769Z",
+        "endedAtUtc": "2026-09-15T05:10:22.771Z",
+        "durationMs": 1002,
+        "valuePct": 9.76949321794125
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:22.771Z",
+        "endedAtUtc": "2026-09-15T05:10:23.775Z",
+        "durationMs": 1004,
+        "valuePct": 13.446272199034293
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:23.775Z",
+        "endedAtUtc": "2026-09-15T05:10:24.791Z",
+        "durationMs": 1016,
+        "valuePct": 11.02721539993362
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:24.791Z",
+        "endedAtUtc": "2026-09-15T05:10:25.806Z",
+        "durationMs": 1015,
+        "valuePct": 12.013578407021031
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:25.806Z",
+        "endedAtUtc": "2026-09-15T05:10:26.808Z",
+        "durationMs": 1002,
+        "valuePct": 11.75409836065574
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:26.809Z",
+        "endedAtUtc": "2026-09-15T05:10:27.813Z",
+        "durationMs": 1004,
+        "valuePct": 15.035284350352839
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:27.813Z",
+        "endedAtUtc": "2026-09-15T05:10:28.816Z",
+        "durationMs": 1003,
+        "valuePct": 13.138868112690105
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:28.816Z",
+        "endedAtUtc": "2026-09-15T05:10:29.817Z",
+        "durationMs": 1001,
+        "valuePct": 11.92607326371623
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:29.817Z",
+        "endedAtUtc": "2026-09-15T05:10:30.820Z",
+        "durationMs": 1003,
+        "valuePct": 11.515503233294645
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:30.820Z",
+        "endedAtUtc": "2026-09-15T05:10:31.826Z",
+        "durationMs": 1006,
+        "valuePct": 16.55369538587178
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:31.826Z",
+        "endedAtUtc": "2026-09-15T05:10:32.828Z",
+        "durationMs": 1002,
+        "valuePct": 15.938430983118169
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:32.828Z",
+        "endedAtUtc": "2026-09-15T05:10:33.843Z",
+        "durationMs": 1015,
+        "valuePct": 12.372229945212199
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:33.843Z",
+        "endedAtUtc": "2026-09-15T05:10:34.846Z",
+        "durationMs": 1003,
+        "valuePct": 10.941920452654353
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:34.846Z",
+        "endedAtUtc": "2026-09-15T05:10:35.848Z",
+        "durationMs": 1002,
+        "valuePct": 15.7163073337218
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:35.848Z",
+        "endedAtUtc": "2026-09-15T05:10:36.851Z",
+        "durationMs": 1003,
+        "valuePct": 13.896276595744684
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:36.851Z",
+        "endedAtUtc": "2026-09-15T05:10:37.853Z",
+        "durationMs": 1002,
+        "valuePct": 12.725159790819296
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:37.853Z",
+        "endedAtUtc": "2026-09-15T05:10:38.856Z",
+        "durationMs": 1003,
+        "valuePct": 17.921822502663275
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:38.856Z",
+        "endedAtUtc": "2026-09-15T05:10:39.860Z",
+        "durationMs": 1004,
+        "valuePct": 12.809883094270791
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:39.860Z",
+        "endedAtUtc": "2026-09-15T05:10:40.864Z",
+        "durationMs": 1004,
+        "valuePct": 18.4560412165531
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:40.864Z",
+        "endedAtUtc": "2026-09-15T05:10:41.866Z",
+        "durationMs": 1002,
+        "valuePct": 13.935985443718469
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:41.866Z",
+        "endedAtUtc": "2026-09-15T05:10:42.882Z",
+        "durationMs": 1016,
+        "valuePct": 10.977603400359648
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:42.882Z",
+        "endedAtUtc": "2026-09-15T05:10:43.883Z",
+        "durationMs": 1001,
+        "valuePct": 14.558750207744719
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:43.883Z",
+        "endedAtUtc": "2026-09-15T05:10:44.888Z",
+        "durationMs": 1005,
+        "valuePct": 16.201436500163236
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:44.888Z",
+        "endedAtUtc": "2026-09-15T05:10:45.889Z",
+        "durationMs": 1001,
+        "valuePct": 11.399867153769517
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:45.889Z",
+        "endedAtUtc": "2026-09-15T05:10:46.892Z",
+        "durationMs": 1003,
+        "valuePct": 11.531784740018193
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:46.892Z",
+        "endedAtUtc": "2026-09-15T05:10:47.895Z",
+        "durationMs": 1003,
+        "valuePct": 14.649734395750336
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:47.895Z",
+        "endedAtUtc": "2026-09-15T05:10:48.898Z",
+        "durationMs": 1003,
+        "valuePct": 15.395445134575569
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:48.898Z",
+        "endedAtUtc": "2026-09-15T05:10:49.903Z",
+        "durationMs": 1005,
+        "valuePct": 19.19862340216323
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:49.903Z",
+        "endedAtUtc": "2026-09-15T05:10:50.919Z",
+        "durationMs": 1016,
+        "valuePct": 12.222131748228971
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:50.919Z",
+        "endedAtUtc": "2026-09-15T05:10:51.935Z",
+        "durationMs": 1016,
+        "valuePct": 9.81384715871979
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:51.935Z",
+        "endedAtUtc": "2026-09-15T05:10:52.938Z",
+        "durationMs": 1003,
+        "valuePct": 11.639072847682119
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:52.938Z",
+        "endedAtUtc": "2026-09-15T05:10:53.940Z",
+        "durationMs": 1002,
+        "valuePct": 11.899635640940708
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:53.940Z",
+        "endedAtUtc": "2026-09-15T05:10:54.940Z",
+        "durationMs": 1000,
+        "valuePct": 10.645724258289702
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:54.940Z",
+        "endedAtUtc": "2026-09-15T05:10:55.956Z",
+        "durationMs": 1016,
+        "valuePct": 9.5962072911558
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:55.956Z",
+        "endedAtUtc": "2026-09-15T05:10:56.963Z",
+        "durationMs": 1007,
+        "valuePct": 17.70612244897959
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:56.963Z",
+        "endedAtUtc": "2026-09-15T05:10:57.980Z",
+        "durationMs": 1017,
+        "valuePct": 12.02190258254332
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:57.980Z",
+        "endedAtUtc": "2026-09-15T05:10:58.996Z",
+        "durationMs": 1016,
+        "valuePct": 10.016433853738704
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:58.996Z",
+        "endedAtUtc": "2026-09-15T05:10:59.998Z",
+        "durationMs": 1002,
+        "valuePct": 9.816710700132102
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:10:59.998Z",
+        "endedAtUtc": "2026-09-15T05:11:01.004Z",
+        "durationMs": 1006,
+        "valuePct": 11.81742738589212
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:01.004Z",
+        "endedAtUtc": "2026-09-15T05:11:02.008Z",
+        "durationMs": 1004,
+        "valuePct": 15.920398009950254
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:02.008Z",
+        "endedAtUtc": "2026-09-15T05:11:03.024Z",
+        "durationMs": 1016,
+        "valuePct": 8.920992491021874
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:03.024Z",
+        "endedAtUtc": "2026-09-15T05:11:04.026Z",
+        "durationMs": 1002,
+        "valuePct": 9.399690478129841
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:04.026Z",
+        "endedAtUtc": "2026-09-15T05:11:05.029Z",
+        "durationMs": 1003,
+        "valuePct": 9.868038841397631
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:05.029Z",
+        "endedAtUtc": "2026-09-15T05:11:06.034Z",
+        "durationMs": 1005,
+        "valuePct": 12.950235985758052
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:06.034Z",
+        "endedAtUtc": "2026-09-15T05:11:07.036Z",
+        "durationMs": 1002,
+        "valuePct": 6.837889173342138
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:07.036Z",
+        "endedAtUtc": "2026-09-15T05:11:08.043Z",
+        "durationMs": 1007,
+        "valuePct": 9.262421728876957
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:08.043Z",
+        "endedAtUtc": "2026-09-15T05:11:09.043Z",
+        "durationMs": 1000,
+        "valuePct": 17.737556561085977
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:09.043Z",
+        "endedAtUtc": "2026-09-15T05:11:10.046Z",
+        "durationMs": 1003,
+        "valuePct": 8.080393765381455
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:10.046Z",
+        "endedAtUtc": "2026-09-15T05:11:11.051Z",
+        "durationMs": 1005,
+        "valuePct": 9.778400197709857
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:11.051Z",
+        "endedAtUtc": "2026-09-15T05:11:12.053Z",
+        "durationMs": 1002,
+        "valuePct": 6.668848703052122
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:12.053Z",
+        "endedAtUtc": "2026-09-15T05:11:13.056Z",
+        "durationMs": 1003,
+        "valuePct": 6.5463494667760465
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:13.056Z",
+        "endedAtUtc": "2026-09-15T05:11:14.072Z",
+        "durationMs": 1016,
+        "valuePct": 6.927491714493572
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:14.072Z",
+        "endedAtUtc": "2026-09-15T05:11:15.079Z",
+        "durationMs": 1007,
+        "valuePct": 8.929883274834705
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:15.079Z",
+        "endedAtUtc": "2026-09-15T05:11:16.095Z",
+        "durationMs": 1016,
+        "valuePct": 3.691275167785235
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:16.095Z",
+        "endedAtUtc": "2026-09-15T05:11:17.099Z",
+        "durationMs": 1004,
+        "valuePct": 12.450331125827818
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:17.099Z",
+        "endedAtUtc": "2026-09-15T05:11:18.101Z",
+        "durationMs": 1002,
+        "valuePct": 5.026082636416329
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:18.101Z",
+        "endedAtUtc": "2026-09-15T05:11:19.103Z",
+        "durationMs": 1002,
+        "valuePct": 8.389067789612747
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:19.103Z",
+        "endedAtUtc": "2026-09-15T05:11:20.108Z",
+        "durationMs": 1005,
+        "valuePct": 9.132044426162079
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:20.108Z",
+        "endedAtUtc": "2026-09-15T05:11:21.111Z",
+        "durationMs": 1003,
+        "valuePct": 5.562924888078258
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:21.111Z",
+        "endedAtUtc": "2026-09-15T05:11:22.114Z",
+        "durationMs": 1003,
+        "valuePct": 4.034005667611273
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:22.114Z",
+        "endedAtUtc": "2026-09-15T05:11:23.130Z",
+        "durationMs": 1016,
+        "valuePct": 4.347470785323204
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:23.130Z",
+        "endedAtUtc": "2026-09-15T05:11:24.133Z",
+        "durationMs": 1003,
+        "valuePct": 6.600797077382925
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:24.133Z",
+        "endedAtUtc": "2026-09-15T05:11:25.136Z",
+        "durationMs": 1003,
+        "valuePct": 9.940568265081817
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:25.136Z",
+        "endedAtUtc": "2026-09-15T05:11:26.152Z",
+        "durationMs": 1016,
+        "valuePct": 4.939073923639315
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:26.152Z",
+        "endedAtUtc": "2026-09-15T05:11:27.156Z",
+        "durationMs": 1004,
+        "valuePct": 10.064398943196828
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:27.156Z",
+        "endedAtUtc": "2026-09-15T05:11:28.157Z",
+        "durationMs": 1001,
+        "valuePct": 4.411519893457639
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:28.157Z",
+        "endedAtUtc": "2026-09-15T05:11:29.159Z",
+        "durationMs": 1002,
+        "valuePct": 11.544836731311126
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:29.159Z",
+        "endedAtUtc": "2026-09-15T05:11:30.174Z",
+        "durationMs": 1015,
+        "valuePct": 5.21625378137519
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:30.174Z",
+        "endedAtUtc": "2026-09-15T05:11:31.177Z",
+        "durationMs": 1003,
+        "valuePct": 8.96018618568698
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:31.177Z",
+        "endedAtUtc": "2026-09-15T05:11:32.180Z",
+        "durationMs": 1003,
+        "valuePct": 10.005827020727542
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:32.180Z",
+        "endedAtUtc": "2026-09-15T05:11:33.183Z",
+        "durationMs": 1003,
+        "valuePct": 6.398627114488842
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:33.183Z",
+        "endedAtUtc": "2026-09-15T05:11:34.186Z",
+        "durationMs": 1003,
+        "valuePct": 7.261273209549069
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:34.186Z",
+        "endedAtUtc": "2026-09-15T05:11:35.188Z",
+        "durationMs": 1002,
+        "valuePct": 7.987114892211123
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:35.188Z",
+        "endedAtUtc": "2026-09-15T05:11:36.192Z",
+        "durationMs": 1004,
+        "valuePct": 13.08023872679045
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:36.192Z",
+        "endedAtUtc": "2026-09-15T05:11:37.194Z",
+        "durationMs": 1002,
+        "valuePct": 6.10921785387748
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:37.194Z",
+        "endedAtUtc": "2026-09-15T05:11:38.208Z",
+        "durationMs": 1014,
+        "valuePct": 7.935599869238308
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:38.208Z",
+        "endedAtUtc": "2026-09-15T05:11:39.211Z",
+        "durationMs": 1003,
+        "valuePct": 7.882752339157073
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:39.211Z",
+        "endedAtUtc": "2026-09-15T05:11:40.217Z",
+        "durationMs": 1006,
+        "valuePct": 9.721767594108021
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:40.217Z",
+        "endedAtUtc": "2026-09-15T05:11:41.220Z",
+        "durationMs": 1003,
+        "valuePct": 10.612718680043109
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:41.220Z",
+        "endedAtUtc": "2026-09-15T05:11:42.223Z",
+        "durationMs": 1003,
+        "valuePct": 10.840085993054405
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:42.223Z",
+        "endedAtUtc": "2026-09-15T05:11:43.239Z",
+        "durationMs": 1016,
+        "valuePct": 9.171090240914658
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:43.239Z",
+        "endedAtUtc": "2026-09-15T05:11:44.240Z",
+        "durationMs": 1001,
+        "valuePct": 8.974146503148827
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:44.240Z",
+        "endedAtUtc": "2026-09-15T05:11:45.247Z",
+        "durationMs": 1007,
+        "valuePct": 15.81916285153695
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:45.247Z",
+        "endedAtUtc": "2026-09-15T05:11:46.251Z",
+        "durationMs": 1004,
+        "valuePct": 7.74502518371728
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:46.251Z",
+        "endedAtUtc": "2026-09-15T05:11:47.252Z",
+        "durationMs": 1001,
+        "valuePct": 8.277980737296575
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:47.252Z",
+        "endedAtUtc": "2026-09-15T05:11:48.254Z",
+        "durationMs": 1002,
+        "valuePct": 15.12353381582231
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:48.254Z",
+        "endedAtUtc": "2026-09-15T05:11:49.261Z",
+        "durationMs": 1007,
+        "valuePct": 11.58675799086758
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:49.261Z",
+        "endedAtUtc": "2026-09-15T05:11:50.265Z",
+        "durationMs": 1004,
+        "valuePct": 13.535386902304069
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:50.265Z",
+        "endedAtUtc": "2026-09-15T05:11:51.267Z",
+        "durationMs": 1002,
+        "valuePct": 8.437941641034163
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:51.267Z",
+        "endedAtUtc": "2026-09-15T05:11:52.284Z",
+        "durationMs": 1017,
+        "valuePct": 8.942291973189477
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:52.284Z",
+        "endedAtUtc": "2026-09-15T05:11:53.289Z",
+        "durationMs": 1005,
+        "valuePct": 9.323855182674823
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:53.289Z",
+        "endedAtUtc": "2026-09-15T05:11:54.305Z",
+        "durationMs": 1016,
+        "valuePct": 10.217426843223798
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:54.305Z",
+        "endedAtUtc": "2026-09-15T05:11:55.307Z",
+        "durationMs": 1002,
+        "valuePct": 8.342245989304809
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:55.307Z",
+        "endedAtUtc": "2026-09-15T05:11:56.311Z",
+        "durationMs": 1004,
+        "valuePct": 9.43521045232779
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:56.311Z",
+        "endedAtUtc": "2026-09-15T05:11:57.316Z",
+        "durationMs": 1005,
+        "valuePct": 16.83521220159151
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:57.316Z",
+        "endedAtUtc": "2026-09-15T05:11:58.317Z",
+        "durationMs": 1001,
+        "valuePct": 10.222554392957983
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:58.317Z",
+        "endedAtUtc": "2026-09-15T05:11:59.319Z",
+        "durationMs": 1002,
+        "valuePct": 11.449431676760968
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:11:59.319Z",
+        "endedAtUtc": "2026-09-15T05:12:00.321Z",
+        "durationMs": 1002,
+        "valuePct": 8.55432704297947
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:00.321Z",
+        "endedAtUtc": "2026-09-15T05:12:01.323Z",
+        "durationMs": 1002,
+        "valuePct": 11.6313333879021
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:01.323Z",
+        "endedAtUtc": "2026-09-15T05:12:02.326Z",
+        "durationMs": 1003,
+        "valuePct": 12.833692588293811
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:02.326Z",
+        "endedAtUtc": "2026-09-15T05:12:03.328Z",
+        "durationMs": 1002,
+        "valuePct": 9.084864101072231
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:03.328Z",
+        "endedAtUtc": "2026-09-15T05:12:04.330Z",
+        "durationMs": 1002,
+        "valuePct": 7.788965632021306
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:04.330Z",
+        "endedAtUtc": "2026-09-15T05:12:05.331Z",
+        "durationMs": 1001,
+        "valuePct": 9.48541025854186
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:05.331Z",
+        "endedAtUtc": "2026-09-15T05:12:06.334Z",
+        "durationMs": 1003,
+        "valuePct": 16.44835019068148
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:06.334Z",
+        "endedAtUtc": "2026-09-15T05:12:07.335Z",
+        "durationMs": 1001,
+        "valuePct": 11.11019124099677
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:07.335Z",
+        "endedAtUtc": "2026-09-15T05:12:08.338Z",
+        "durationMs": 1003,
+        "valuePct": 11.17492615687562
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:08.338Z",
+        "endedAtUtc": "2026-09-15T05:12:09.340Z",
+        "durationMs": 1002,
+        "valuePct": 10.414930844859194
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:09.340Z",
+        "endedAtUtc": "2026-09-15T05:12:10.346Z",
+        "durationMs": 1006,
+        "valuePct": 16.868761857626
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:10.346Z",
+        "endedAtUtc": "2026-09-15T05:12:11.362Z",
+        "durationMs": 1016,
+        "valuePct": 14.548126377663484
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:11.362Z",
+        "endedAtUtc": "2026-09-15T05:12:12.365Z",
+        "durationMs": 1003,
+        "valuePct": 9.26357880706431
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:12.365Z",
+        "endedAtUtc": "2026-09-15T05:12:13.380Z",
+        "durationMs": 1015,
+        "valuePct": 10.889545379944199
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:13.380Z",
+        "endedAtUtc": "2026-09-15T05:12:14.383Z",
+        "durationMs": 1003,
+        "valuePct": 9.3384245040259
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:14.383Z",
+        "endedAtUtc": "2026-09-15T05:12:15.388Z",
+        "durationMs": 1005,
+        "valuePct": 15.162897036008815
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:15.388Z",
+        "endedAtUtc": "2026-09-15T05:12:16.401Z",
+        "durationMs": 1013,
+        "valuePct": 11.521756945013518
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:16.401Z",
+        "endedAtUtc": "2026-09-15T05:12:17.404Z",
+        "durationMs": 1003,
+        "valuePct": 10.618368700265258
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:17.404Z",
+        "endedAtUtc": "2026-09-15T05:12:18.405Z",
+        "durationMs": 1001,
+        "valuePct": 11.054859324425259
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:18.405Z",
+        "endedAtUtc": "2026-09-15T05:12:19.409Z",
+        "durationMs": 1004,
+        "valuePct": 14.821904127829566
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:19.409Z",
+        "endedAtUtc": "2026-09-15T05:12:20.414Z",
+        "durationMs": 1005,
+        "valuePct": 14.943484042553191
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:20.414Z",
+        "endedAtUtc": "2026-09-15T05:12:21.417Z",
+        "durationMs": 1003,
+        "valuePct": 14.93501185318401
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:21.417Z",
+        "endedAtUtc": "2026-09-15T05:12:22.418Z",
+        "durationMs": 1001,
+        "valuePct": 8.980441115272574
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:22.418Z",
+        "endedAtUtc": "2026-09-15T05:12:23.419Z",
+        "durationMs": 1001,
+        "valuePct": 11.412682602921642
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:23.419Z",
+        "endedAtUtc": "2026-09-15T05:12:24.421Z",
+        "durationMs": 1002,
+        "valuePct": 11.96737683089214
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:24.421Z",
+        "endedAtUtc": "2026-09-15T05:12:25.424Z",
+        "durationMs": 1003,
+        "valuePct": 13.957538563609218
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:25.424Z",
+        "endedAtUtc": "2026-09-15T05:12:26.427Z",
+        "durationMs": 1003,
+        "valuePct": 14.920348168829033
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:26.427Z",
+        "endedAtUtc": "2026-09-15T05:12:27.434Z",
+        "durationMs": 1007,
+        "valuePct": 16.109198229217903
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:27.434Z",
+        "endedAtUtc": "2026-09-15T05:12:28.438Z",
+        "durationMs": 1004,
+        "valuePct": 12.615307903266014
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:28.438Z",
+        "endedAtUtc": "2026-09-15T05:12:29.441Z",
+        "durationMs": 1003,
+        "valuePct": 11.774447296514035
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:29.441Z",
+        "endedAtUtc": "2026-09-15T05:12:30.445Z",
+        "durationMs": 1004,
+        "valuePct": 11.174808906613498
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:30.445Z",
+        "endedAtUtc": "2026-09-15T05:12:31.448Z",
+        "durationMs": 1003,
+        "valuePct": 15.444362684980783
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:31.448Z",
+        "endedAtUtc": "2026-09-15T05:12:32.451Z",
+        "durationMs": 1003,
+        "valuePct": 13.096816976127323
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:32.451Z",
+        "endedAtUtc": "2026-09-15T05:12:33.453Z",
+        "durationMs": 1002,
+        "valuePct": 13.619387501037428
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:33.453Z",
+        "endedAtUtc": "2026-09-15T05:12:34.470Z",
+        "durationMs": 1017,
+        "valuePct": 12.492855393157509
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:34.470Z",
+        "endedAtUtc": "2026-09-15T05:12:35.473Z",
+        "durationMs": 1003,
+        "valuePct": 22.055283473063835
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:35.473Z",
+        "endedAtUtc": "2026-09-15T05:12:36.479Z",
+        "durationMs": 1006,
+        "valuePct": 20.211726384364827
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:36.479Z",
+        "endedAtUtc": "2026-09-15T05:12:37.494Z",
+        "durationMs": 1015,
+        "valuePct": 13.2310721023706
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:37.494Z",
+        "endedAtUtc": "2026-09-15T05:12:38.499Z",
+        "durationMs": 1005,
+        "valuePct": 14.554068655972074
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:38.499Z",
+        "endedAtUtc": "2026-09-15T05:12:39.500Z",
+        "durationMs": 1001,
+        "valuePct": 14.633944117403196
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:39.500Z",
+        "endedAtUtc": "2026-09-15T05:12:40.506Z",
+        "durationMs": 1006,
+        "valuePct": 19.883478984602576
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:40.506Z",
+        "endedAtUtc": "2026-09-15T05:12:41.511Z",
+        "durationMs": 1005,
+        "valuePct": 13.381776616590468
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:41.511Z",
+        "endedAtUtc": "2026-09-15T05:12:42.526Z",
+        "durationMs": 1015,
+        "valuePct": 13.115688349751686
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:42.526Z",
+        "endedAtUtc": "2026-09-15T05:12:43.529Z",
+        "durationMs": 1003,
+        "valuePct": 11.686476602111217
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:43.529Z",
+        "endedAtUtc": "2026-09-15T05:12:44.534Z",
+        "durationMs": 1005,
+        "valuePct": 16.48379052369078
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:44.534Z",
+        "endedAtUtc": "2026-09-15T05:12:45.540Z",
+        "durationMs": 1006,
+        "valuePct": 18.586648909605465
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:45.540Z",
+        "endedAtUtc": "2026-09-15T05:12:46.556Z",
+        "durationMs": 1016,
+        "valuePct": 11.903594771241831
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:46.556Z",
+        "endedAtUtc": "2026-09-15T05:12:47.557Z",
+        "durationMs": 1001,
+        "valuePct": 12.131120738984713
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:47.557Z",
+        "endedAtUtc": "2026-09-15T05:12:48.562Z",
+        "durationMs": 1005,
+        "valuePct": 11.56887224302955
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:48.562Z",
+        "endedAtUtc": "2026-09-15T05:12:49.567Z",
+        "durationMs": 1005,
+        "valuePct": 17.159714143260764
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:49.567Z",
+        "endedAtUtc": "2026-09-15T05:12:50.571Z",
+        "durationMs": 1004,
+        "valuePct": 13.481653660966298
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:50.571Z",
+        "endedAtUtc": "2026-09-15T05:12:51.574Z",
+        "durationMs": 1003,
+        "valuePct": 10.34539204452447
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:51.574Z",
+        "endedAtUtc": "2026-09-15T05:12:52.579Z",
+        "durationMs": 1005,
+        "valuePct": 15.190820653529558
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:52.579Z",
+        "endedAtUtc": "2026-09-15T05:12:53.582Z",
+        "durationMs": 1003,
+        "valuePct": 14.354304635761594
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:53.582Z",
+        "endedAtUtc": "2026-09-15T05:12:54.598Z",
+        "durationMs": 1016,
+        "valuePct": 12.858306188925084
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:54.598Z",
+        "endedAtUtc": "2026-09-15T05:12:55.603Z",
+        "durationMs": 1005,
+        "valuePct": 13.344384583506008
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:55.603Z",
+        "endedAtUtc": "2026-09-15T05:12:56.620Z",
+        "durationMs": 1017,
+        "valuePct": 11.595623060591208
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:56.620Z",
+        "endedAtUtc": "2026-09-15T05:12:57.625Z",
+        "durationMs": 1005,
+        "valuePct": 18.042991119594987
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:57.625Z",
+        "endedAtUtc": "2026-09-15T05:12:58.629Z",
+        "durationMs": 1004,
+        "valuePct": 14.37110834371108
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:58.629Z",
+        "endedAtUtc": "2026-09-15T05:12:59.631Z",
+        "durationMs": 1002,
+        "valuePct": 12.576687116564422
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:12:59.631Z",
+        "endedAtUtc": "2026-09-15T05:13:00.634Z",
+        "durationMs": 1003,
+        "valuePct": 17.797443461160277
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:00.634Z",
+        "endedAtUtc": "2026-09-15T05:13:01.641Z",
+        "durationMs": 1007,
+        "valuePct": 16.71026814911707
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:01.641Z",
+        "endedAtUtc": "2026-09-15T05:13:02.643Z",
+        "durationMs": 1002,
+        "valuePct": 12.214374740340672
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:02.643Z",
+        "endedAtUtc": "2026-09-15T05:13:03.645Z",
+        "durationMs": 1002,
+        "valuePct": 13.238711819389115
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:03.645Z",
+        "endedAtUtc": "2026-09-15T05:13:04.662Z",
+        "durationMs": 1017,
+        "valuePct": 13.131890567578608
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:04.662Z",
+        "endedAtUtc": "2026-09-15T05:13:05.664Z",
+        "durationMs": 1002,
+        "valuePct": 13.9053008238329
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:05.664Z",
+        "endedAtUtc": "2026-09-15T05:13:06.669Z",
+        "durationMs": 1005,
+        "valuePct": 15.608119168440005
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:06.669Z",
+        "endedAtUtc": "2026-09-15T05:13:07.673Z",
+        "durationMs": 1004,
+        "valuePct": 14.727978205234049
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:07.673Z",
+        "endedAtUtc": "2026-09-15T05:13:08.679Z",
+        "durationMs": 1006,
+        "valuePct": 13.46711999336595
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:08.679Z",
+        "endedAtUtc": "2026-09-15T05:13:09.683Z",
+        "durationMs": 1004,
+        "valuePct": 11.396547492432296
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:09.683Z",
+        "endedAtUtc": "2026-09-15T05:13:10.688Z",
+        "durationMs": 1005,
+        "valuePct": 18.847171683757857
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:10.688Z",
+        "endedAtUtc": "2026-09-15T05:13:11.690Z",
+        "durationMs": 1002,
+        "valuePct": 10.203406647924595
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:11.690Z",
+        "endedAtUtc": "2026-09-15T05:13:12.694Z",
+        "durationMs": 1004,
+        "valuePct": 10.521067065569678
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:12.694Z",
+        "endedAtUtc": "2026-09-15T05:13:13.711Z",
+        "durationMs": 1017,
+        "valuePct": 10.569171891539774
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:13.711Z",
+        "endedAtUtc": "2026-09-15T05:13:14.713Z",
+        "durationMs": 1002,
+        "valuePct": 12.626344962504078
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:14.713Z",
+        "endedAtUtc": "2026-09-15T05:13:15.717Z",
+        "durationMs": 1004,
+        "valuePct": 10.468866286281319
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:15.717Z",
+        "endedAtUtc": "2026-09-15T05:13:16.718Z",
+        "durationMs": 1001,
+        "valuePct": 9.342332702280022
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:16.718Z",
+        "endedAtUtc": "2026-09-15T05:13:17.721Z",
+        "durationMs": 1003,
+        "valuePct": 8.8930858925932
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:17.721Z",
+        "endedAtUtc": "2026-09-15T05:13:18.736Z",
+        "durationMs": 1015,
+        "valuePct": 7.315691510884514
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:18.736Z",
+        "endedAtUtc": "2026-09-15T05:13:19.739Z",
+        "durationMs": 1003,
+        "valuePct": 15.11446623451218
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:19.739Z",
+        "endedAtUtc": "2026-09-15T05:13:20.743Z",
+        "durationMs": 1004,
+        "valuePct": 9.874620994837336
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:20.743Z",
+        "endedAtUtc": "2026-09-15T05:13:21.746Z",
+        "durationMs": 1003,
+        "valuePct": 7.746650426309376
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:21.746Z",
+        "endedAtUtc": "2026-09-15T05:13:22.749Z",
+        "durationMs": 1003,
+        "valuePct": 6.062360433380198
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:22.749Z",
+        "endedAtUtc": "2026-09-15T05:13:23.764Z",
+        "durationMs": 1015,
+        "valuePct": 7.635387867946008
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:23.764Z",
+        "endedAtUtc": "2026-09-15T05:13:24.766Z",
+        "durationMs": 1002,
+        "valuePct": 8.187718422366451
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:24.766Z",
+        "endedAtUtc": "2026-09-15T05:13:25.769Z",
+        "durationMs": 1003,
+        "valuePct": 7.6374492080603655
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:25.769Z",
+        "endedAtUtc": "2026-09-15T05:13:26.773Z",
+        "durationMs": 1004,
+        "valuePct": 14.097682119205302
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:26.773Z",
+        "endedAtUtc": "2026-09-15T05:13:27.775Z",
+        "durationMs": 1002,
+        "valuePct": 11.626560820309273
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:27.775Z",
+        "endedAtUtc": "2026-09-15T05:13:28.779Z",
+        "durationMs": 1004,
+        "valuePct": 6.69086709017408
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:28.779Z",
+        "endedAtUtc": "2026-09-15T05:13:29.780Z",
+        "durationMs": 1001,
+        "valuePct": 7.271669575334494
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:29.780Z",
+        "endedAtUtc": "2026-09-15T05:13:30.782Z",
+        "durationMs": 1002,
+        "valuePct": 8.026533996683249
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:30.782Z",
+        "endedAtUtc": "2026-09-15T05:13:31.786Z",
+        "durationMs": 1004,
+        "valuePct": 11.067719152471955
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:31.786Z",
+        "endedAtUtc": "2026-09-15T05:13:32.788Z",
+        "durationMs": 1002,
+        "valuePct": 8.027561016104933
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:32.788Z",
+        "endedAtUtc": "2026-09-15T05:13:33.803Z",
+        "durationMs": 1015,
+        "valuePct": 7.146365422396861
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:33.803Z",
+        "endedAtUtc": "2026-09-15T05:13:34.808Z",
+        "durationMs": 1005,
+        "valuePct": 9.649837133550488
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:34.808Z",
+        "endedAtUtc": "2026-09-15T05:13:35.814Z",
+        "durationMs": 1006,
+        "valuePct": 12.216781475641136
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:35.814Z",
+        "endedAtUtc": "2026-09-15T05:13:36.816Z",
+        "durationMs": 1002,
+        "valuePct": 9.46642287234043
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:36.816Z",
+        "endedAtUtc": "2026-09-15T05:13:37.821Z",
+        "durationMs": 1005,
+        "valuePct": 9.443479698999424
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:37.821Z",
+        "endedAtUtc": "2026-09-15T05:13:38.837Z",
+        "durationMs": 1016,
+        "valuePct": 10.1364522417154
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:38.837Z",
+        "endedAtUtc": "2026-09-15T05:13:39.839Z",
+        "durationMs": 1002,
+        "valuePct": 6.130645029095971
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:39.839Z",
+        "endedAtUtc": "2026-09-15T05:13:40.844Z",
+        "durationMs": 1005,
+        "valuePct": 13.757666169401627
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:40.844Z",
+        "endedAtUtc": "2026-09-15T05:13:41.846Z",
+        "durationMs": 1002,
+        "valuePct": 8.668653750620958
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:41.847Z",
+        "endedAtUtc": "2026-09-15T05:13:42.848Z",
+        "durationMs": 1001,
+        "valuePct": 8.275290215588726
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:42.848Z",
+        "endedAtUtc": "2026-09-15T05:13:43.851Z",
+        "durationMs": 1003,
+        "valuePct": 9.232942740796146
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:43.851Z",
+        "endedAtUtc": "2026-09-15T05:13:44.856Z",
+        "durationMs": 1005,
+        "valuePct": 12.845157611794411
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:44.856Z",
+        "endedAtUtc": "2026-09-15T05:13:45.861Z",
+        "durationMs": 1005,
+        "valuePct": 12.534150177994864
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:45.861Z",
+        "endedAtUtc": "2026-09-15T05:13:46.864Z",
+        "durationMs": 1003,
+        "valuePct": 8.0456915818227
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:46.864Z",
+        "endedAtUtc": "2026-09-15T05:13:47.879Z",
+        "durationMs": 1015,
+        "valuePct": 9.701675521046182
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:47.879Z",
+        "endedAtUtc": "2026-09-15T05:13:48.882Z",
+        "durationMs": 1003,
+        "valuePct": 10.005827020727542
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:48.882Z",
+        "endedAtUtc": "2026-09-15T05:13:49.888Z",
+        "durationMs": 1006,
+        "valuePct": 13.630064400423903
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:49.888Z",
+        "endedAtUtc": "2026-09-15T05:13:50.888Z",
+        "durationMs": 1000,
+        "valuePct": 9.361737538487148
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:50.888Z",
+        "endedAtUtc": "2026-09-15T05:13:51.904Z",
+        "durationMs": 1016,
+        "valuePct": 8.203954894590614
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:51.904Z",
+        "endedAtUtc": "2026-09-15T05:13:52.907Z",
+        "durationMs": 1003,
+        "valuePct": 8.68661679135495
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:52.907Z",
+        "endedAtUtc": "2026-09-15T05:13:53.908Z",
+        "durationMs": 1001,
+        "valuePct": 10.930539514931525
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:53.908Z",
+        "endedAtUtc": "2026-09-15T05:13:54.910Z",
+        "durationMs": 1002,
+        "valuePct": 12.195324158514342
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:54.910Z",
+        "endedAtUtc": "2026-09-15T05:13:55.911Z",
+        "durationMs": 1001,
+        "valuePct": 10.243659870711086
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:55.911Z",
+        "endedAtUtc": "2026-09-15T05:13:56.913Z",
+        "durationMs": 1002,
+        "valuePct": 13.60126214398406
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:56.913Z",
+        "endedAtUtc": "2026-09-15T05:13:57.918Z",
+        "durationMs": 1005,
+        "valuePct": 10.73063092513894
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:57.918Z",
+        "endedAtUtc": "2026-09-15T05:13:58.934Z",
+        "durationMs": 1016,
+        "valuePct": 11.658136323015677
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:58.934Z",
+        "endedAtUtc": "2026-09-15T05:13:59.938Z",
+        "durationMs": 1004,
+        "valuePct": 12.72304755581376
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:13:59.938Z",
+        "endedAtUtc": "2026-09-15T05:14:00.939Z",
+        "durationMs": 1001,
+        "valuePct": 11.295819133904084
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:00.939Z",
+        "endedAtUtc": "2026-09-15T05:14:01.943Z",
+        "durationMs": 1004,
+        "valuePct": 15.460061507771595
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:01.943Z",
+        "endedAtUtc": "2026-09-15T05:14:02.949Z",
+        "durationMs": 1006,
+        "valuePct": 11.535936987200524
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:02.949Z",
+        "endedAtUtc": "2026-09-15T05:14:03.952Z",
+        "durationMs": 1003,
+        "valuePct": 12.152777777777779
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:03.952Z",
+        "endedAtUtc": "2026-09-15T05:14:04.954Z",
+        "durationMs": 1002,
+        "valuePct": 14.485903814262024
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:04.954Z",
+        "endedAtUtc": "2026-09-15T05:14:05.959Z",
+        "durationMs": 1005,
+        "valuePct": 16.91042047531993
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:05.959Z",
+        "endedAtUtc": "2026-09-15T05:14:06.975Z",
+        "durationMs": 1016,
+        "valuePct": 11.00744741795564
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:06.975Z",
+        "endedAtUtc": "2026-09-15T05:14:07.980Z",
+        "durationMs": 1005,
+        "valuePct": 12.546095222486276
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:07.980Z",
+        "endedAtUtc": "2026-09-15T05:14:08.983Z",
+        "durationMs": 1003,
+        "valuePct": 13.987231572838077
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:08.983Z",
+        "endedAtUtc": "2026-09-15T05:14:09.984Z",
+        "durationMs": 1001,
+        "valuePct": 18.548990276738962
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:09.984Z",
+        "endedAtUtc": "2026-09-15T05:14:10.989Z",
+        "durationMs": 1005,
+        "valuePct": 16.716417910447756
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:10.989Z",
+        "endedAtUtc": "2026-09-15T05:14:11.992Z",
+        "durationMs": 1003,
+        "valuePct": 11.575535981386075
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:11.992Z",
+        "endedAtUtc": "2026-09-15T05:14:12.995Z",
+        "durationMs": 1003,
+        "valuePct": 14.692137410838734
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:12.996Z",
+        "endedAtUtc": "2026-09-15T05:14:13.997Z",
+        "durationMs": 1001,
+        "valuePct": 12.385626351688572
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:13.997Z",
+        "endedAtUtc": "2026-09-15T05:14:15.002Z",
+        "durationMs": 1005,
+        "valuePct": 15.73033707865169
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:15.002Z",
+        "endedAtUtc": "2026-09-15T05:14:16.004Z",
+        "durationMs": 1002,
+        "valuePct": 12.363067292644757
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:16.004Z",
+        "endedAtUtc": "2026-09-15T05:14:17.005Z",
+        "durationMs": 1001,
+        "valuePct": 11.002079002079002
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:17.005Z",
+        "endedAtUtc": "2026-09-15T05:14:18.009Z",
+        "durationMs": 1004,
+        "valuePct": 13.26852775008308
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:18.009Z",
+        "endedAtUtc": "2026-09-15T05:14:19.011Z",
+        "durationMs": 1002,
+        "valuePct": 13.910911319983654
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:19.011Z",
+        "endedAtUtc": "2026-09-15T05:14:20.015Z",
+        "durationMs": 1004,
+        "valuePct": 19.135036798147688
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:20.015Z",
+        "endedAtUtc": "2026-09-15T05:14:21.018Z",
+        "durationMs": 1003,
+        "valuePct": 20.821260038082624
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:21.018Z",
+        "endedAtUtc": "2026-09-15T05:14:22.034Z",
+        "durationMs": 1016,
+        "valuePct": 11.277084701247542
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:22.034Z",
+        "endedAtUtc": "2026-09-15T05:14:23.040Z",
+        "durationMs": 1006,
+        "valuePct": 13.226153973647136
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:23.040Z",
+        "endedAtUtc": "2026-09-15T05:14:24.044Z",
+        "durationMs": 1004,
+        "valuePct": 12.10908793990365
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:24.044Z",
+        "endedAtUtc": "2026-09-15T05:14:25.049Z",
+        "durationMs": 1005,
+        "valuePct": 13.561847988077492
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:25.049Z",
+        "endedAtUtc": "2026-09-15T05:14:26.052Z",
+        "durationMs": 1003,
+        "valuePct": 15.547644672572236
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:26.052Z",
+        "endedAtUtc": "2026-09-15T05:14:27.055Z",
+        "durationMs": 1003,
+        "valuePct": 18.3504471679364
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:27.055Z",
+        "endedAtUtc": "2026-09-15T05:14:28.058Z",
+        "durationMs": 1003,
+        "valuePct": 13.411245505067015
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:28.058Z",
+        "endedAtUtc": "2026-09-15T05:14:29.062Z",
+        "durationMs": 1004,
+        "valuePct": 14.385035590134088
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:29.062Z",
+        "endedAtUtc": "2026-09-15T05:14:30.065Z",
+        "durationMs": 1003,
+        "valuePct": 12.97526149759256
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:30.065Z",
+        "endedAtUtc": "2026-09-15T05:14:31.068Z",
+        "durationMs": 1003,
+        "valuePct": 12.2190777426336
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:31.068Z",
+        "endedAtUtc": "2026-09-15T05:14:32.073Z",
+        "durationMs": 1005,
+        "valuePct": 16.994852520630765
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:32.073Z",
+        "endedAtUtc": "2026-09-15T05:14:33.077Z",
+        "durationMs": 1004,
+        "valuePct": 16.3087637840975
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:33.077Z",
+        "endedAtUtc": "2026-09-15T05:14:34.079Z",
+        "durationMs": 1002,
+        "valuePct": 13.696137623025395
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:34.079Z",
+        "endedAtUtc": "2026-09-15T05:14:35.080Z",
+        "durationMs": 1001,
+        "valuePct": 14.882873934276963
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:35.080Z",
+        "endedAtUtc": "2026-09-15T05:14:36.087Z",
+        "durationMs": 1007,
+        "valuePct": 17.658796142334555
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:36.087Z",
+        "endedAtUtc": "2026-09-15T05:14:37.103Z",
+        "durationMs": 1016,
+        "valuePct": 12.258592471358432
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:37.103Z",
+        "endedAtUtc": "2026-09-15T05:14:38.105Z",
+        "durationMs": 1002,
+        "valuePct": 15.282988093296368
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:38.106Z",
+        "endedAtUtc": "2026-09-15T05:14:39.107Z",
+        "durationMs": 1001,
+        "valuePct": 20.16535758577924
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:39.107Z",
+        "endedAtUtc": "2026-09-15T05:14:40.108Z",
+        "durationMs": 1001,
+        "valuePct": 16.459472899055193
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:40.108Z",
+        "endedAtUtc": "2026-09-15T05:14:41.112Z",
+        "durationMs": 1004,
+        "valuePct": 17.997181463980773
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:41.112Z",
+        "endedAtUtc": "2026-09-15T05:14:42.116Z",
+        "durationMs": 1004,
+        "valuePct": 15.944195316392628
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:42.116Z",
+        "endedAtUtc": "2026-09-15T05:14:43.120Z",
+        "durationMs": 1004,
+        "valuePct": 14.225941422594147
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:43.120Z",
+        "endedAtUtc": "2026-09-15T05:14:44.120Z",
+        "durationMs": 1000,
+        "valuePct": 15.472826990194443
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:44.120Z",
+        "endedAtUtc": "2026-09-15T05:14:45.124Z",
+        "durationMs": 1004,
+        "valuePct": 18.808023872679048
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:45.124Z",
+        "endedAtUtc": "2026-09-15T05:14:46.125Z",
+        "durationMs": 1001,
+        "valuePct": 14.50983647381091
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:46.125Z",
+        "endedAtUtc": "2026-09-15T05:14:47.127Z",
+        "durationMs": 1002,
+        "valuePct": 15.74288550628723
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:47.127Z",
+        "endedAtUtc": "2026-09-15T05:14:48.129Z",
+        "durationMs": 1002,
+        "valuePct": 15.161797566829428
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:48.129Z",
+        "endedAtUtc": "2026-09-15T05:14:49.133Z",
+        "durationMs": 1004,
+        "valuePct": 19.898973169923817
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:49.133Z",
+        "endedAtUtc": "2026-09-15T05:14:50.135Z",
+        "durationMs": 1002,
+        "valuePct": 18.65140988966081
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:50.135Z",
+        "endedAtUtc": "2026-09-15T05:14:51.139Z",
+        "durationMs": 1004,
+        "valuePct": 15.026121568952643
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:51.139Z",
+        "endedAtUtc": "2026-09-15T05:14:52.142Z",
+        "durationMs": 1003,
+        "valuePct": 16.74008810572687
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:52.142Z",
+        "endedAtUtc": "2026-09-15T05:14:53.157Z",
+        "durationMs": 1015,
+        "valuePct": 14.099623136162542
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:53.157Z",
+        "endedAtUtc": "2026-09-15T05:14:54.160Z",
+        "durationMs": 1003,
+        "valuePct": 17.021276595744684
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:54.160Z",
+        "endedAtUtc": "2026-09-15T05:14:55.175Z",
+        "durationMs": 1015,
+        "valuePct": 16.17611088463107
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:55.175Z",
+        "endedAtUtc": "2026-09-15T05:14:56.177Z",
+        "durationMs": 1002,
+        "valuePct": 15.425487754254874
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:56.177Z",
+        "endedAtUtc": "2026-09-15T05:14:57.181Z",
+        "durationMs": 1004,
+        "valuePct": 22.677165354330707
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:57.181Z",
+        "endedAtUtc": "2026-09-15T05:14:58.197Z",
+        "durationMs": 1016,
+        "valuePct": 14.03580479032126
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:58.197Z",
+        "endedAtUtc": "2026-09-15T05:14:59.198Z",
+        "durationMs": 1001,
+        "valuePct": 12.642833823049294
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:14:59.198Z",
+        "endedAtUtc": "2026-09-15T05:15:00.199Z",
+        "durationMs": 1001,
+        "valuePct": 16.342668863261945
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:00.199Z",
+        "endedAtUtc": "2026-09-15T05:15:01.205Z",
+        "durationMs": 1006,
+        "valuePct": 16.10092123827703
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:01.205Z",
+        "endedAtUtc": "2026-09-15T05:15:02.209Z",
+        "durationMs": 1004,
+        "valuePct": 18.558231606730445
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:02.209Z",
+        "endedAtUtc": "2026-09-15T05:15:03.212Z",
+        "durationMs": 1003,
+        "valuePct": 14.719259075498226
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:03.212Z",
+        "endedAtUtc": "2026-09-15T05:15:04.227Z",
+        "durationMs": 1015,
+        "valuePct": 13.0370734102627
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:04.227Z",
+        "endedAtUtc": "2026-09-15T05:15:05.243Z",
+        "durationMs": 1016,
+        "valuePct": 14.343729694606889
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:05.243Z",
+        "endedAtUtc": "2026-09-15T05:15:06.248Z",
+        "durationMs": 1005,
+        "valuePct": 17.37495913697287
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:06.248Z",
+        "endedAtUtc": "2026-09-15T05:15:07.263Z",
+        "durationMs": 1015,
+        "valuePct": 13.09630596102096
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:07.263Z",
+        "endedAtUtc": "2026-09-15T05:15:08.267Z",
+        "durationMs": 1004,
+        "valuePct": 13.843351548269577
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:08.267Z",
+        "endedAtUtc": "2026-09-15T05:15:09.270Z",
+        "durationMs": 1003,
+        "valuePct": 15.864116094986802
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:09.270Z",
+        "endedAtUtc": "2026-09-15T05:15:10.274Z",
+        "durationMs": 1004,
+        "valuePct": 16.451077943615257
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:10.274Z",
+        "endedAtUtc": "2026-09-15T05:15:11.277Z",
+        "durationMs": 1003,
+        "valuePct": 12.398723299779036
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:11.277Z",
+        "endedAtUtc": "2026-09-15T05:15:12.280Z",
+        "durationMs": 1003,
+        "valuePct": 14.224209306176515
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:12.280Z",
+        "endedAtUtc": "2026-09-15T05:15:13.283Z",
+        "durationMs": 1003,
+        "valuePct": 14.150315929497836
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:13.283Z",
+        "endedAtUtc": "2026-09-15T05:15:14.284Z",
+        "durationMs": 1001,
+        "valuePct": 12.798677139313764
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:14.284Z",
+        "endedAtUtc": "2026-09-15T05:15:15.288Z",
+        "durationMs": 1004,
+        "valuePct": 17.89028836592642
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:15.288Z",
+        "endedAtUtc": "2026-09-15T05:15:16.290Z",
+        "durationMs": 1002,
+        "valuePct": 15.262939958592137
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:16.291Z",
+        "endedAtUtc": "2026-09-15T05:15:17.294Z",
+        "durationMs": 1003,
+        "valuePct": 13.484428501548996
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:17.294Z",
+        "endedAtUtc": "2026-09-15T05:15:18.309Z",
+        "durationMs": 1015,
+        "valuePct": 11.083102943568058
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:18.309Z",
+        "endedAtUtc": "2026-09-15T05:15:19.315Z",
+        "durationMs": 1006,
+        "valuePct": 15.246376811594198
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:19.315Z",
+        "endedAtUtc": "2026-09-15T05:15:20.318Z",
+        "durationMs": 1003,
+        "valuePct": 13.391533520013176
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:20.318Z",
+        "endedAtUtc": "2026-09-15T05:15:21.321Z",
+        "durationMs": 1003,
+        "valuePct": 14.421078879561133
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:21.321Z",
+        "endedAtUtc": "2026-09-15T05:15:22.323Z",
+        "durationMs": 1002,
+        "valuePct": 7.324315407456283
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:22.323Z",
+        "endedAtUtc": "2026-09-15T05:15:23.325Z",
+        "durationMs": 1002,
+        "valuePct": 10.035370568396807
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:23.325Z",
+        "endedAtUtc": "2026-09-15T05:15:24.341Z",
+        "durationMs": 1016,
+        "valuePct": 9.038210320052254
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:24.341Z",
+        "endedAtUtc": "2026-09-15T05:15:25.343Z",
+        "durationMs": 1002,
+        "valuePct": 15.773931588877044
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:25.343Z",
+        "endedAtUtc": "2026-09-15T05:15:26.359Z",
+        "durationMs": 1016,
+        "valuePct": 8.114230240271825
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:26.359Z",
+        "endedAtUtc": "2026-09-15T05:15:27.364Z",
+        "durationMs": 1005,
+        "valuePct": 13.015717092337919
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:27.364Z",
+        "endedAtUtc": "2026-09-15T05:15:28.367Z",
+        "durationMs": 1003,
+        "valuePct": 8.217270194986071
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:28.367Z",
+        "endedAtUtc": "2026-09-15T05:15:29.370Z",
+        "durationMs": 1003,
+        "valuePct": 9.220947147244217
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:29.370Z",
+        "endedAtUtc": "2026-09-15T05:15:30.372Z",
+        "durationMs": 1002,
+        "valuePct": 6.046049362266026
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:30.372Z",
+        "endedAtUtc": "2026-09-15T05:15:31.374Z",
+        "durationMs": 1002,
+        "valuePct": 8.676214918453518
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:31.374Z",
+        "endedAtUtc": "2026-09-15T05:15:32.378Z",
+        "durationMs": 1004,
+        "valuePct": 7.1529333665256045
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:32.378Z",
+        "endedAtUtc": "2026-09-15T05:15:33.380Z",
+        "durationMs": 1002,
+        "valuePct": 6.375894789412351
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:33.380Z",
+        "endedAtUtc": "2026-09-15T05:15:34.395Z",
+        "durationMs": 1015,
+        "valuePct": 5.35436932886455
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:34.395Z",
+        "endedAtUtc": "2026-09-15T05:15:35.398Z",
+        "durationMs": 1003,
+        "valuePct": 7.960075888806406
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:35.398Z",
+        "endedAtUtc": "2026-09-15T05:15:36.403Z",
+        "durationMs": 1005,
+        "valuePct": 14.771986970684036
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:36.403Z",
+        "endedAtUtc": "2026-09-15T05:15:37.405Z",
+        "durationMs": 1002,
+        "valuePct": 9.734439834024899
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:37.405Z",
+        "endedAtUtc": "2026-09-15T05:15:38.406Z",
+        "durationMs": 1001,
+        "valuePct": 5.299710624224884
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:38.407Z",
+        "endedAtUtc": "2026-09-15T05:15:39.408Z",
+        "durationMs": 1001,
+        "valuePct": 6.218431729734208
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:39.408Z",
+        "endedAtUtc": "2026-09-15T05:15:40.413Z",
+        "durationMs": 1005,
+        "valuePct": 9.87931751976696
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:40.413Z",
+        "endedAtUtc": "2026-09-15T05:15:41.414Z",
+        "durationMs": 1001,
+        "valuePct": 8.149560603548334
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:41.414Z",
+        "endedAtUtc": "2026-09-15T05:15:42.416Z",
+        "durationMs": 1002,
+        "valuePct": 6.846370100876465
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:42.416Z",
+        "endedAtUtc": "2026-09-15T05:15:43.419Z",
+        "durationMs": 1003,
+        "valuePct": 4.878249424152681
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:43.419Z",
+        "endedAtUtc": "2026-09-15T05:15:44.422Z",
+        "durationMs": 1003,
+        "valuePct": 6.655587868716239
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:44.422Z",
+        "endedAtUtc": "2026-09-15T05:15:45.427Z",
+        "durationMs": 1005,
+        "valuePct": 14.566666666666672
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:45.427Z",
+        "endedAtUtc": "2026-09-15T05:15:46.428Z",
+        "durationMs": 1001,
+        "valuePct": 7.381881590965711
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:46.428Z",
+        "endedAtUtc": "2026-09-15T05:15:47.433Z",
+        "durationMs": 1005,
+        "valuePct": 7.004240052185262
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:47.433Z",
+        "endedAtUtc": "2026-09-15T05:15:48.448Z",
+        "durationMs": 1015,
+        "valuePct": 9.090909090909093
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:48.448Z",
+        "endedAtUtc": "2026-09-15T05:15:49.456Z",
+        "durationMs": 1008,
+        "valuePct": 15.23999667248981
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:49.456Z",
+        "endedAtUtc": "2026-09-15T05:15:50.457Z",
+        "durationMs": 1001,
+        "valuePct": 8.289681549846184
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:50.457Z",
+        "endedAtUtc": "2026-09-15T05:15:51.460Z",
+        "durationMs": 1003,
+        "valuePct": 9.834437086092718
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:51.460Z",
+        "endedAtUtc": "2026-09-15T05:15:52.463Z",
+        "durationMs": 1003,
+        "valuePct": 9.371618809821058
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:52.463Z",
+        "endedAtUtc": "2026-09-15T05:15:53.479Z",
+        "durationMs": 1016,
+        "valuePct": 12.339585389930896
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:53.479Z",
+        "endedAtUtc": "2026-09-15T05:15:54.494Z",
+        "durationMs": 1015,
+        "valuePct": 9.028693931398413
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:54.494Z",
+        "endedAtUtc": "2026-09-15T05:15:55.495Z",
+        "durationMs": 1001,
+        "valuePct": 7.271683882603708
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:55.495Z",
+        "endedAtUtc": "2026-09-15T05:15:56.497Z",
+        "durationMs": 1002,
+        "valuePct": 10.502320954907162
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:56.497Z",
+        "endedAtUtc": "2026-09-15T05:15:57.504Z",
+        "durationMs": 1007,
+        "valuePct": 18.853745148236843
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:57.504Z",
+        "endedAtUtc": "2026-09-15T05:15:58.506Z",
+        "durationMs": 1002,
+        "valuePct": 9.567235947604047
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:58.506Z",
+        "endedAtUtc": "2026-09-15T05:15:59.510Z",
+        "durationMs": 1004,
+        "valuePct": 11.148872679045096
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:15:59.510Z",
+        "endedAtUtc": "2026-09-15T05:16:00.526Z",
+        "durationMs": 1016,
+        "valuePct": 13.40949602981688
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:00.526Z",
+        "endedAtUtc": "2026-09-15T05:16:01.533Z",
+        "durationMs": 1007,
+        "valuePct": 16.169895678092395
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:01.533Z",
+        "endedAtUtc": "2026-09-15T05:16:02.535Z",
+        "durationMs": 1002,
+        "valuePct": 8.703241895261849
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:02.535Z",
+        "endedAtUtc": "2026-09-15T05:16:03.538Z",
+        "durationMs": 1003,
+        "valuePct": 10.395339159384099
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:03.538Z",
+        "endedAtUtc": "2026-09-15T05:16:04.541Z",
+        "durationMs": 1003,
+        "valuePct": 11.022708436930218
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:04.541Z",
+        "endedAtUtc": "2026-09-15T05:16:05.545Z",
+        "durationMs": 1004,
+        "valuePct": 13.576104746317508
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:05.545Z",
+        "endedAtUtc": "2026-09-15T05:16:06.548Z",
+        "durationMs": 1003,
+        "valuePct": 16.06342354308484
+      },
+      {
+        "startedAtUtc": "2026-09-15T05:16:06.548Z",
+        "endedAtUtc": "2026-09-15T05:16:07.553Z",
+        "durationMs": 1005,
+        "valuePct": 15.777796039115788
+      }
+    ]
+  },
+  "statistics": {
+    "windowCount": 30,
+    "windowSize": 20,
+    "windowMeansPct": [
+      16.581327006154858,
+      14.951711416528232,
+      14.293756682891413,
+      9.879208899577312,
+      13.310021999681036,
+      14.761851438006067,
+      16.925445562163745,
+      16.264368311413833,
+      12.97642543504798,
+      8.805292266540196,
+      10.862664667137464,
+      12.568987105082591,
+      13.42808874366745,
+      13.88876186635473,
+      12.251507969753396,
+      7.744143816923693,
+      8.987092180379545,
+      10.877838650042408,
+      12.395257723992984,
+      14.802736719084152,
+      13.981354363140417,
+      10.736756002049226,
+      9.513022388641856,
+      11.726042188646565,
+      14.537776022474072,
+      15.469967321761043,
+      16.05649208131095,
+      13.190599772991751,
+      8.019509899105255,
+      11.78283933354443
+    ],
+    "B": 13.083512604019866,
+    "P95": 19.19862340216323,
+    "BStart": 13.42808874366745,
+    "BEnd": 11.78283933354443,
+    "halfDifferencePoints": 1.6452494101230197
+  },
+  "thresholds": {
+    "meanFormula": "min(B + 5, 25)",
+    "peakFormula": "min(P95 + 10, 40)",
+    "TMean": 18.083512604019866,
+    "TPeak": 29.19862340216323
+  },
+  "validityChecks": {
+    "expectedSamples": 600,
+    "invalidSampleIndexes": [],
+    "meanStrictlyBelow25": true,
+    "p95StrictlyBelow40": true,
+    "halfDifferenceAtMost3": true,
+    "energyAndPlanStable": true,
+    "processListCompatible": true
+  }
+}
