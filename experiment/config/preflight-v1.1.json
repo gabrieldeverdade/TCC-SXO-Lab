@@ -22,10 +22,29 @@
   "firstAuditPreparationSeconds": 10,
   "expectedPowerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
   "expectedPowerPlanName": "Alto desempenho",
-  "forbiddenConcurrentProcesses": [
-    "brave", "chrome", "msedge", "firefox", "Code", "devenv", "idea64",
-    "pycharm64", "steam", "steamwebhelper", "RiotClientServices", "LeagueClient",
-    "OneDrive", "Dropbox", "Spotify", "SpotifyLauncher"
-  ],
-  "observedBackgroundProcesses": ["OneDrive.Sync.Service"]
+  "processPolicy": {
+    "version": "relevant-user-processes-v1.1.1",
+    "forbiddenPresencePatterns": [
+      "brave", "chrome", "msedge", "firefox", "opera", "opera_gx", "vivaldi",
+      "Code", "devenv", "idea64", "pycharm64", "webstorm64", "rider64", "eclipse", "studio64", "sublime_text",
+      "ChatGPT", "codex", "codex-code-mode-host", "codex-command-runner-*",
+      "steam", "steamwebhelper", "RiotClientServices", "LeagueClient", "EpicGamesLauncher", "Battle.net",
+      "Spotify", "SpotifyLauncher", "OneDrive", "Dropbox", "GoogleDriveFS",
+      "Photoshop", "Illustrator", "Acrobat", "AcroRd32", "AfterFX", "Adobe Premiere Pro", "Creative Cloud",
+      "hyperfine", "winsat", "Geekbench*", "Cinebench*", "prime95", "wrk", "k6", "jmeter", "benchmark*",
+      "node"
+    ],
+    "stableCountPatterns": [
+      "OneDrive.Sync.Service", "AdobeIPCBroker", "CCXProcess",
+      "vmcompute", "vmmem", "vmmemWSL", "wslservice",
+      "vmnat", "vmnetdhcp", "vmware-authd", "vmware-usbarbitrator64", "vmware-vmx",
+      "com.docker.backend", "Docker Desktop"
+    ],
+    "ownRunnerAllowance": { "node": 1 },
+    "ignoredTransientExamples": [
+      "RuntimeBroker", "SearchFilterHost", "SearchProtocolHost", "WmiPrvSE",
+      "backgroundTaskHost", "msedgewebview2", "TiWorker", "TrustedInstaller",
+      "MoUsoCoreWorker", "dllhost", "svchost"
+    ]
+  }
 }

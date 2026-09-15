@@ -5,7 +5,10 @@ import crypto from 'node:crypto';
 import net from 'node:net';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { SAMPLER_VERSION, collectCpuSamples, sampleCpu, samplesSha256, summarizeBaseline } from './cpu-preflight.mjs';
+import {
+  SAMPLER_VERSION, collectCpuSamples, sampleCpu, samplesSha256,
+  summarizeBaseline, evaluateProcessCompatibility
+} from './cpu-preflight.mjs';
 import { captureOperationalState } from './operational-state.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -33,6 +36,7 @@ export async function createBaseline({ config, samples, startState, endState, tr
     environment: { nodeVersion: process.version, platform: `${os.type()} ${os.release()}`, cpuModel: os.cpus()[0]?.model ?? null,
       logicalProcessors: os.cpus().length, ramGiB: os.totalmem() / 1024 ** 3 },
     operationalState: { start: startState, end: endState },
+    processEvaluation: summary.processEvaluation,
     samples: { count: samples.length, percentileMethod: 'nearest-rank', p95Rank: 570, sha256: samplesSha256(samples), values: samples },
     statistics: { windowCount: summary.windowMeansPct.length, windowSize: config.windowSampleCount,
       windowMeansPct: summary.windowMeansPct, B: summary.B, P95: summary.P95, BStart: summary.BStart,
@@ -42,7 +46,7 @@ export async function createBaseline({ config, samples, startState, endState, tr
       meanStrictlyBelow25: summary.B !== null && summary.B < 25, p95StrictlyBelow40: summary.P95 !== null && summary.P95 < 40,
       halfDifferenceAtMost3: summary.halfDifferencePoints !== null && summary.halfDifferencePoints <= 3,
       energyAndPlanStable: !summary.invalidReasons.some((reason) => reason.includes('POWER') || reason.includes('AC')),
-      processListCompatible: !summary.invalidReasons.some((reason) => reason.includes('PROCESS')) }
+      processListCompatible: summary.processEvaluation.compatible }
   };
 }
 
@@ -60,12 +64,11 @@ async function main() {
   const config = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/preflight-v1.1.json'), 'utf8'));
   if (process.version !== config.nodeVersion) throw new Error(`NODE_VERSION_MISMATCH: ${process.version}`);
   const startState = captureOperationalState();
-  const forbidden = new Set(config.forbiddenConcurrentProcesses.map((name) => name.toLowerCase()));
-  const activeForbidden = startState.processes.filter((item) => forbidden.has(item.name.toLowerCase()));
+  const processEvaluation = evaluateProcessCompatibility(startState, startState, config);
   const preconditionReasons = [];
   if (!startState.powerConnected) preconditionReasons.push('BASELINE_NOT_ON_AC');
   if (startState.powerPlanId.toLowerCase() !== config.expectedPowerPlanId.toLowerCase()) preconditionReasons.push('BASELINE_POWER_PLAN');
-  if (activeForbidden.length) preconditionReasons.push('BASELINE_CONCURRENT_PROCESS');
+  if (processEvaluation.forbiddenPresentStart.length) preconditionReasons.push('BASELINE_RELEVANT_PROCESS_PRESENT');
   if (await portIsOpen(4173)) preconditionReasons.push('BASELINE_EXPERIMENTAL_SERVER_RUNNING');
   const samples = preconditionReasons.length ? [] : await collectCpuSamples(config.baselineSampleCount, {
     intervalMs: config.sampleIntervalMs, sample: sampleCpu

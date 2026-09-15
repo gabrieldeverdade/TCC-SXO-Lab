@@ -21,14 +21,16 @@ export async function validateBaseline(baselineId) {
   const expected = {
     status: summary.status, invalidReasons: summary.invalidReasons, count: manifest.samples.values.length,
     windowMeansPct: summary.windowMeansPct, B: summary.B, P95: summary.P95, BStart: summary.BStart,
-    BEnd: summary.BEnd, halfDifferencePoints: summary.halfDifferencePoints, TMean: summary.TMean, TPeak: summary.TPeak
+    BEnd: summary.BEnd, halfDifferencePoints: summary.halfDifferencePoints, TMean: summary.TMean, TPeak: summary.TPeak,
+    processEvaluation: summary.processEvaluation
   };
   const observed = {
     status: manifest.status, invalidReasons: manifest.invalidReasons, count: manifest.samples.count,
     windowMeansPct: manifest.statistics.windowMeansPct, B: manifest.statistics.B, P95: manifest.statistics.P95,
     BStart: manifest.statistics.BStart, BEnd: manifest.statistics.BEnd,
     halfDifferencePoints: manifest.statistics.halfDifferencePoints,
-    TMean: manifest.thresholds.TMean, TPeak: manifest.thresholds.TPeak
+    TMean: manifest.thresholds.TMean, TPeak: manifest.thresholds.TPeak,
+    processEvaluation: manifest.processEvaluation
   };
   if (JSON.stringify(observed) !== JSON.stringify(expected)) throw new Error('estatísticas ou status do baseline divergentes');
   return { status: 'pass', baselineId, sampleCount: manifest.samples.count,

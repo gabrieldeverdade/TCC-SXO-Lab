@@ -6,7 +6,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import {
   SAMPLER_VERSION, median, nearestRank, summarizeBaseline, evaluatePreflightWindow,
-  assessBaselineApplicability, runPreflight, samplesSha256
+  assessBaselineApplicability, runPreflight, samplesSha256, evaluateProcessCompatibility
 } from '../experiment/runner/cpu-preflight.mjs';
 import { writeBaselineManifest } from '../experiment/runner/run-cpu-baseline.mjs';
 import { assertPreflightBypassAllowed } from '../experiment/runner/phase-guard.mjs';
@@ -117,4 +117,46 @@ test('bypass é rejeitado prospectivamente para qualquer coleta v1.1', () => {
 test('módulo de CPU permanece isolado de Lighthouse e métricas de desfecho', async () => {
   const source = await fs.readFile(path.join(root, 'experiment/runner/cpu-preflight.mjs'), 'utf8');
   for (const forbidden of ['lighthouse', 'lcp_ms', 'cls', 'performance_score']) assert.equal(source.toLowerCase().includes(forbidden), false);
+});
+
+test('processos transitórios do Windows podem aparecer ou desaparecer', () => {
+  const start = state({ processes: [{ name: 'RuntimeBroker', count: 7 }, { name: 'SearchFilterHost', count: 2 }] });
+  const end = state({ processes: [{ name: 'RuntimeBroker', count: 5 }, { name: 'WmiPrvSE', count: 3 }, { name: 'TiWorker', count: 1 }] });
+  const result = evaluateProcessCompatibility(start, end, config);
+  assert.equal(result.compatible, true);
+  assert.deepEqual(result.relevantCountDifferences, []);
+  assert.equal(result.ignoredTransientDifferences.length, 4);
+});
+
+test('navegador de usuário torna o baseline incompatível', () => {
+  const result = evaluateProcessCompatibility(state(), state({ processes: [{ name: 'chrome', count: 4 }] }), config);
+  assert.equal(result.compatible, false);
+  assert.deepEqual(result.forbiddenPresentEnd, [{ name: 'chrome', count: 4 }]);
+});
+
+test('Spotify torna o baseline incompatível', () => {
+  const result = evaluateProcessCompatibility(state({ processes: [{ name: 'SpotifyLauncher', count: 1 }] }), state(), config);
+  assert.equal(result.compatible, false);
+  assert.deepEqual(result.forbiddenPresentStart, [{ name: 'SpotifyLauncher', count: 1 }]);
+});
+
+test('IDE torna o baseline incompatível', () => {
+  const result = evaluateProcessCompatibility(state(), state({ processes: [{ name: 'Code', count: 6 }] }), config);
+  assert.equal(result.compatible, false);
+  assert.deepEqual(result.forbiddenPresentEnd, [{ name: 'Code', count: 6 }]);
+});
+
+test('mudança de contagem de processo relevante invalida o baseline', () => {
+  const start = state({ processes: [{ name: 'vmcompute', count: 1 }] });
+  const end = state({ processes: [{ name: 'vmcompute', count: 2 }] });
+  const result = evaluateProcessCompatibility(start, end, config);
+  assert.equal(result.compatible, false);
+  assert.deepEqual(result.relevantCountDifferences, [{ pattern: 'vmcompute', startCount: 1, endCount: 2, delta: 1 }]);
+});
+
+test('uma instância Node do próprio runner não invalida o baseline', () => {
+  const runner = state({ runnerProcessName: 'node', processes: [{ name: 'node', count: 1 }] });
+  assert.equal(evaluateProcessCompatibility(runner, runner, config).compatible, true);
+  const externalNode = state({ runnerProcessName: 'node', processes: [{ name: 'node', count: 2 }] });
+  assert.equal(evaluateProcessCompatibility(externalNode, externalNode, config).compatible, false);
 });

@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": "1.0",
+  "amendmentVersion": "1.1",
+  "amendmentSha256": "4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3",
+  "baselineId": "cpu-v1.1-2026-09-15T13-07-05-064Z-b8d50c99",
+  "status": "invalid",
+  "invalidReasons": [
+    "BASELINE_SAMPLE_COUNT",
+    "BASELINE_CONCURRENT_PROCESS"
+  ],
+  "startedAtUtc": "2026-09-15T13:07:04.3059915Z",
+  "endedAtUtc": "2026-09-15T13:07:04.9977440Z",
+  "trigger": "initial-v1.1",
+  "appCommit": "",
+  "sampler": {
+    "version": "cpu-delta-v1.1.0",
+    "sha256": "028431112c296d4a86fcbd5c04d93d2689faa59e5a623359a0799f902a62c502",
+    "formula": "100 * (1 - deltaIdle / deltaTotal)",
+    "nominalIntervalMs": 1000
+  },
+  "environment": {
+    "nodeVersion": "v22.19.0",
+    "platform": "Windows_NT 10.0.26200",
+    "cpuModel": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "logicalProcessors": 12,
+    "ramGiB": 15.870895385742188
+  },
+  "operationalState": {
+    "start": {
+      "capturedAtUtc": "2026-09-15T13:07:04.3059915Z",
+      "powerConnected": true,
+      "batteryPercent": 100,
+      "powerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+      "powerPlanName": "Alto desempenho",
+      "latestResumeUtc": "2026-09-15T12:50:19.0761995Z",
+      "processes": [
+        {
+          "name": "AdobeIPCBroker",
+          "count": 1
+        },
+        {
+          "name": "AggregatorHost",
+          "count": 1
+        },
+        {
+          "name": "AppActions",
+          "count": 1
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "count": 1
+        },
+        {
+          "name": "AppProvisioningPlugin",
+          "count": 1
+        },
+        {
+          "name": "audiodg",
+          "count": 1
+        },
+        {
+          "name": "backgroundTaskHost",
+          "count": 2
+        },
+        {
+          "name": "BraveCrashHandler",
+          "count": 1
+        },
+        {
+          "name": "BraveCrashHandler64",
+          "count": 1
+        },
+        {
+          "name": "CCXProcess",
+          "count": 1
+        },
+        {
+          "name": "conhost",
+          "count": 7
+        },
+        {
+          "name": "crashpad_handler",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceResume",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceService",
+          "count": 1
+        },
+        {
+          "name": "csrss",
+          "count": 2
+        },
+        {
+          "name": "ctfmon",
+          "count": 1
+        },
+        {
+          "name": "DAX3API",
+          "count": 2
+        },
+        {
+          "name": "dllhost",
+          "count": 6
+        },
+        {
+          "name": "dwm",
+          "count": 1
+        },
+        {
+          "name": "DynamsoftService",
+          "count": 3
+        },
+        {
+          "name": "esif_uf",
+          "count": 1
+        },
+        {
+          "name": "explorer",
+          "count": 1
+        },
+        {
+          "name": "FileCoAuth",
+          "count": 1
+        },
+        {
+          "name": "FileSyncHelper",
+          "count": 1
+        },
+        {
+          "name": "FMService64",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyCapsLKNumLK",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyUtility",
+          "count": 1
+        },
+        {
+          "name": "fontdrvhost",
+          "count": 2
+        },
+        {
+          "name": "httpd",
+          "count": 2
+        },
+        {
+          "name": "Idle",
+          "count": 1
+        },
+        {
+          "name": "igfxCUIService",
+          "count": 1
+        },
+        {
+          "name": "igfxEM",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHeciSvc",
+          "count": 1
+        },
+        {
+          "name": "jhi_service",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController.PluginHost.Device",
+          "count": 1
+        },
+        {
+          "name": "LenovoUtilityService",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(GenericMessagingAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(LenovoGamingSystemAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(VantageCoreAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantageService",
+          "count": 1
+        },
+        {
+          "name": "lghub_updater",
+          "count": 1
+        },
+        {
+          "name": "LMS",
+          "count": 1
+        },
+        {
+          "name": "Locator",
+          "count": 1
+        },
+        {
+          "name": "LockApp",
+          "count": 1
+        },
+        {
+          "name": "logi_lamparray_service.AMD64",
+          "count": 1
+        },
+        {
+          "name": "LsaIso",
+          "count": 1
+        },
+        {
+          "name": "lsass",
+          "count": 1
+        },
+        {
+          "name": "Memory Compression",
+          "count": 1
+        },
+        {
+          "name": "MessagingPlugin",
+          "count": 1
+        },
+        {
+          "name": "Microsoft.AAD.BrokerPlugin",
+          "count": 1
+        },
+        {
+          "name": "MidiSrv",
+          "count": 1
+        },
+        {
+          "name": "MoUsoCoreWorker",
+          "count": 1
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "count": 1
+        },
+        {
+          "name": "msdtc",
+          "count": 1
+        },
+        {
+          "name": "msedgewebview2",
+          "count": 6
+        },
+        {
+          "name": "MsMpEng",
+          "count": 1
+        },
+        {
+          "name": "NgcIso",
+          "count": 1
+        },
+        {
+          "name": "NisSrv",
+          "count": 1
+        },
+        {
+          "name": "node",
+          "count": 2
+        },
+        {
+          "name": "nvcontainer",
+          "count": 4
+        },
+        {
+          "name": "NVDisplay.Container",
+          "count": 2
+        },
+        {
+          "name": "NVIDIA Overlay",
+          "count": 5
+        },
+        {
+          "name": "nvsphelper64",
+          "count": 1
+        },
+        {
+          "name": "OfficeClickToRun",
+          "count": 1
+        },
+        {
+          "name": "OneApp.IGCC.WinService",
+          "count": 1
+        },
+        {
+          "name": "powershell",
+          "count": 2
+        },
+        {
+          "name": "PresentationFontCache",
+          "count": 1
+        },
+        {
+          "name": "QSHelper",
+          "count": 1
+        },
+        {
+          "name": "Registry",
+          "count": 1
+        },
+        {
+          "name": "RstMwService",
+          "count": 1
+        },
+        {
+          "name": "RtkAudUService64",
+          "count": 2
+        },
+        {
+          "name": "RuntimeBroker",
+          "count": 7
+        },
+        {
+          "name": "SearchFilterHost",
+          "count": 2
+        },
+        {
+          "name": "SearchHost",
+          "count": 1
+        },
+        {
+          "name": "SearchIndexer",
+          "count": 1
+        },
+        {
+          "name": "SearchProtocolHost",
+          "count": 1
+        },
+        {
+          "name": "Secure System",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthService",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "count": 1
+        },
+        {
+          "name": "services",
+          "count": 1
+        },
+        {
+          "name": "ShellExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "ShellHost",
+          "count": 1
+        },
+        {
+          "name": "sihost",
+          "count": 1
+        },
+        {
+          "name": "smartscreen",
+          "count": 1
+        },
+        {
+          "name": "smss",
+          "count": 1
+        },
+        {
+          "name": "spoolsv",
+          "count": 1
+        },
+        {
+          "name": "SpotifyLauncher",
+          "count": 1
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "svchost",
+          "count": 96
+        },
+        {
+          "name": "System",
+          "count": 1
+        },
+        {
+          "name": "SystemSettings",
+          "count": 1
+        },
+        {
+          "name": "TabTip",
+          "count": 1
+        },
+        {
+          "name": "taskhostw",
+          "count": 1
+        },
+        {
+          "name": "TextInputHost",
+          "count": 1
+        },
+        {
+          "name": "TiWorker",
+          "count": 1
+        },
+        {
+          "name": "TrustedInstaller",
+          "count": 1
+        },
+        {
+          "name": "UDClientService",
+          "count": 1
+        },
+        {
+          "name": "unsecapp",
+          "count": 3
+        },
+        {
+          "name": "UserOOBEBroker",
+          "count": 1
+        },
+        {
+          "name": "vgtray",
+          "count": 1
+        },
+        {
+          "name": "vmcompute",
+          "count": 1
+        },
+        {
+          "name": "vmnat",
+          "count": 1
+        },
+        {
+          "name": "vmnetdhcp",
+          "count": 1
+        },
+        {
+          "name": "vmware-authd",
+          "count": 1
+        },
+        {
+          "name": "vmware-usbarbitrator64",
+          "count": 1
+        },
+        {
+          "name": "voicemeeterpro",
+          "count": 1
+        },
+        {
+          "name": "vpnagent",
+          "count": 1
+        },
+        {
+          "name": "Wacom_Tablet",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TabletUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TouchUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_UpdateUtil",
+          "count": 1
+        },
+        {
+          "name": "WacomHost",
+          "count": 1
+        },
+        {
+          "name": "wallpaperservice32",
+          "count": 1
+        },
+        {
+          "name": "warp-svc",
+          "count": 1
+        },
+        {
+          "name": "warp-updater-armed",
+          "count": 1
+        },
+        {
+          "name": "wininit",
+          "count": 1
+        },
+        {
+          "name": "winlogon",
+          "count": 1
+        },
+        {
+          "name": "wlanext",
+          "count": 1
+        },
+        {
+          "name": "WmiApSrv",
+          "count": 1
+        },
+        {
+          "name": "WmiPrvSE",
+          "count": 3
+        },
+        {
+          "name": "wslservice",
+          "count": 1
+        },
+        {
+          "name": "WTabletServicePro",
+          "count": 1
+        },
+        {
+          "name": "WUDFHost",
+          "count": 3
+        }
+      ],
+      "bootId": "2026-09-15T04:16:00.000Z"
+    },
+    "end": {
+      "capturedAtUtc": "2026-09-15T13:07:04.9977440Z",
+      "powerConnected": true,
+      "batteryPercent": 100,
+      "powerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+      "powerPlanName": "Alto desempenho",
+      "latestResumeUtc": "2026-09-15T12:50:19.0761995Z",
+      "processes": [
+        {
+          "name": "AdobeIPCBroker",
+          "count": 1
+        },
+        {
+          "name": "AggregatorHost",
+          "count": 1
+        },
+        {
+          "name": "AppActions",
+          "count": 1
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "count": 1
+        },
+        {
+          "name": "AppProvisioningPlugin",
+          "count": 1
+        },
+        {
+          "name": "audiodg",
+          "count": 1
+        },
+        {
+          "name": "backgroundTaskHost",
+          "count": 2
+        },
+        {
+          "name": "BraveCrashHandler",
+          "count": 1
+        },
+        {
+          "name": "BraveCrashHandler64",
+          "count": 1
+        },
+        {
+          "name": "CCXProcess",
+          "count": 1
+        },
+        {
+          "name": "conhost",
+          "count": 7
+        },
+        {
+          "name": "crashpad_handler",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceResume",
+          "count": 1
+        },
+        {
+          "name": "CrossDeviceService",
+          "count": 1
+        },
+        {
+          "name": "csrss",
+          "count": 2
+        },
+        {
+          "name": "ctfmon",
+          "count": 1
+        },
+        {
+          "name": "DAX3API",
+          "count": 2
+        },
+        {
+          "name": "dllhost",
+          "count": 6
+        },
+        {
+          "name": "dwm",
+          "count": 1
+        },
+        {
+          "name": "DynamsoftService",
+          "count": 3
+        },
+        {
+          "name": "esif_uf",
+          "count": 1
+        },
+        {
+          "name": "explorer",
+          "count": 1
+        },
+        {
+          "name": "FileCoAuth",
+          "count": 1
+        },
+        {
+          "name": "FileSyncHelper",
+          "count": 1
+        },
+        {
+          "name": "FMService64",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyCapsLKNumLK",
+          "count": 1
+        },
+        {
+          "name": "FnHotkeyUtility",
+          "count": 1
+        },
+        {
+          "name": "fontdrvhost",
+          "count": 2
+        },
+        {
+          "name": "httpd",
+          "count": 2
+        },
+        {
+          "name": "Idle",
+          "count": 1
+        },
+        {
+          "name": "igfxCUIService",
+          "count": 1
+        },
+        {
+          "name": "igfxEM",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "count": 1
+        },
+        {
+          "name": "IntelCpHeciSvc",
+          "count": 1
+        },
+        {
+          "name": "jhi_service",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController",
+          "count": 1
+        },
+        {
+          "name": "Lenovo.Modern.ImController.PluginHost.Device",
+          "count": 1
+        },
+        {
+          "name": "LenovoUtilityService",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(GenericMessagingAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(LenovoGamingSystemAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantage-(VantageCoreAddin)",
+          "count": 1
+        },
+        {
+          "name": "LenovoVantageService",
+          "count": 1
+        },
+        {
+          "name": "lghub_updater",
+          "count": 1
+        },
+        {
+          "name": "LMS",
+          "count": 1
+        },
+        {
+          "name": "Locator",
+          "count": 1
+        },
+        {
+          "name": "LockApp",
+          "count": 1
+        },
+        {
+          "name": "logi_lamparray_service.AMD64",
+          "count": 1
+        },
+        {
+          "name": "LsaIso",
+          "count": 1
+        },
+        {
+          "name": "lsass",
+          "count": 1
+        },
+        {
+          "name": "Memory Compression",
+          "count": 1
+        },
+        {
+          "name": "MessagingPlugin",
+          "count": 1
+        },
+        {
+          "name": "Microsoft.AAD.BrokerPlugin",
+          "count": 1
+        },
+        {
+          "name": "MidiSrv",
+          "count": 1
+        },
+        {
+          "name": "MoUsoCoreWorker",
+          "count": 1
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "count": 1
+        },
+        {
+          "name": "msdtc",
+          "count": 1
+        },
+        {
+          "name": "msedgewebview2",
+          "count": 6
+        },
+        {
+          "name": "MsMpEng",
+          "count": 1
+        },
+        {
+          "name": "NgcIso",
+          "count": 1
+        },
+        {
+          "name": "NisSrv",
+          "count": 1
+        },
+        {
+          "name": "node",
+          "count": 2
+        },
+        {
+          "name": "nvcontainer",
+          "count": 4
+        },
+        {
+          "name": "NVDisplay.Container",
+          "count": 2
+        },
+        {
+          "name": "NVIDIA Overlay",
+          "count": 5
+        },
+        {
+          "name": "nvsphelper64",
+          "count": 1
+        },
+        {
+          "name": "OfficeClickToRun",
+          "count": 1
+        },
+        {
+          "name": "OneApp.IGCC.WinService",
+          "count": 1
+        },
+        {
+          "name": "powershell",
+          "count": 2
+        },
+        {
+          "name": "PresentationFontCache",
+          "count": 1
+        },
+        {
+          "name": "QSHelper",
+          "count": 1
+        },
+        {
+          "name": "Registry",
+          "count": 1
+        },
+        {
+          "name": "RstMwService",
+          "count": 1
+        },
+        {
+          "name": "RtkAudUService64",
+          "count": 2
+        },
+        {
+          "name": "RuntimeBroker",
+          "count": 7
+        },
+        {
+          "name": "SearchFilterHost",
+          "count": 2
+        },
+        {
+          "name": "SearchHost",
+          "count": 1
+        },
+        {
+          "name": "SearchIndexer",
+          "count": 1
+        },
+        {
+          "name": "SearchProtocolHost",
+          "count": 1
+        },
+        {
+          "name": "Secure System",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthService",
+          "count": 1
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "count": 1
+        },
+        {
+          "name": "services",
+          "count": 1
+        },
+        {
+          "name": "ShellExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "ShellHost",
+          "count": 1
+        },
+        {
+          "name": "sihost",
+          "count": 1
+        },
+        {
+          "name": "smartscreen",
+          "count": 1
+        },
+        {
+          "name": "smss",
+          "count": 1
+        },
+        {
+          "name": "spoolsv",
+          "count": 1
+        },
+        {
+          "name": "SpotifyLauncher",
+          "count": 1
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "count": 1
+        },
+        {
+          "name": "svchost",
+          "count": 96
+        },
+        {
+          "name": "System",
+          "count": 1
+        },
+        {
+          "name": "SystemSettings",
+          "count": 1
+        },
+        {
+          "name": "TabTip",
+          "count": 1
+        },
+        {
+          "name": "taskhostw",
+          "count": 1
+        },
+        {
+          "name": "TextInputHost",
+          "count": 1
+        },
+        {
+          "name": "TiWorker",
+          "count": 1
+        },
+        {
+          "name": "TrustedInstaller",
+          "count": 1
+        },
+        {
+          "name": "UDClientService",
+          "count": 1
+        },
+        {
+          "name": "unsecapp",
+          "count": 3
+        },
+        {
+          "name": "UserOOBEBroker",
+          "count": 1
+        },
+        {
+          "name": "vgtray",
+          "count": 1
+        },
+        {
+          "name": "vmcompute",
+          "count": 1
+        },
+        {
+          "name": "vmnat",
+          "count": 1
+        },
+        {
+          "name": "vmnetdhcp",
+          "count": 1
+        },
+        {
+          "name": "vmware-authd",
+          "count": 1
+        },
+        {
+          "name": "vmware-usbarbitrator64",
+          "count": 1
+        },
+        {
+          "name": "voicemeeterpro",
+          "count": 1
+        },
+        {
+          "name": "vpnagent",
+          "count": 1
+        },
+        {
+          "name": "Wacom_Tablet",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TabletUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_TouchUser",
+          "count": 1
+        },
+        {
+          "name": "Wacom_UpdateUtil",
+          "count": 1
+        },
+        {
+          "name": "WacomHost",
+          "count": 1
+        },
+        {
+          "name": "wallpaperservice32",
+          "count": 1
+        },
+        {
+          "name": "warp-svc",
+          "count": 1
+        },
+        {
+          "name": "warp-updater-armed",
+          "count": 1
+        },
+        {
+          "name": "wininit",
+          "count": 1
+        },
+        {
+          "name": "winlogon",
+          "count": 1
+        },
+        {
+          "name": "wlanext",
+          "count": 1
+        },
+        {
+          "name": "WmiApSrv",
+          "count": 1
+        },
+        {
+          "name": "WmiPrvSE",
+          "count": 3
+        },
+        {
+          "name": "wslservice",
+          "count": 1
+        },
+        {
+          "name": "WTabletServicePro",
+          "count": 1
+        },
+        {
+          "name": "WUDFHost",
+          "count": 3
+        }
+      ],
+      "bootId": "2026-09-15T04:16:00.000Z"
+    }
+  },
+  "samples": {
+    "count": 0,
+    "percentileMethod": "nearest-rank",
+    "p95Rank": 570,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "values": []
+  },
+  "statistics": {
+    "windowCount": 0,
+    "windowSize": 20,
+    "windowMeansPct": [],
+    "B": null,
+    "P95": null,
+    "BStart": null,
+    "BEnd": null,
+    "halfDifferencePoints": null
+  },
+  "thresholds": {
+    "meanFormula": "min(B + 5, 25)",
+    "peakFormula": "min(P95 + 10, 40)",
+    "TMean": null,
+    "TPeak": null
+  },
+  "validityChecks": {
+    "expectedSamples": 600,
+    "invalidSampleIndexes": [],
+    "meanStrictlyBelow25": false,
+    "p95StrictlyBelow40": false,
+    "halfDifferenceAtMost3": false,
+    "energyAndPlanStable": true,
+    "processListCompatible": false
+  }
+}

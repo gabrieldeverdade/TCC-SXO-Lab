@@ -14,9 +14,11 @@ export function bootId(nowMs = Date.now(), uptimeSeconds = os.uptime()) {
 }
 
 export function captureOperationalState() {
+  const runnerProcessName = process.execPath.replaceAll('\\', '/').split('/').at(-1).replace(/\.exe$/i, '');
   if (process.platform !== 'win32') {
     return { capturedAtUtc: new Date().toISOString(), bootId: bootId(), latestResumeUtc: null,
-      powerConnected: true, batteryPercent: null, powerPlanId: 'non-windows-test', powerPlanName: 'non-windows-test', processes: [] };
+      powerConnected: true, batteryPercent: null, powerPlanId: 'non-windows-test', powerPlanName: 'non-windows-test',
+      runnerProcessName, processes: [] };
   }
   const script = String.raw`
 $ErrorActionPreference='Stop'
@@ -26,5 +28,5 @@ $scheme=(powercfg /getactivescheme | Out-String).Trim(); $m=[regex]::Match($sche
 $resume=$null; try { $resume=(Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-Power-Troubleshooter';Id=1} -MaxEvents 1 -ErrorAction Stop).TimeCreated.ToUniversalTime().ToString('o') } catch {}
 $procs=Get-Process | Group-Object ProcessName | Sort-Object Name | ForEach-Object { [pscustomobject]@{name=$_.Name;count=$_.Count} }
 [pscustomobject]@{ capturedAtUtc=[DateTime]::UtcNow.ToString('o'); powerConnected=($s.AC -eq 1); batteryPercent=if($s.Percent -eq 255){$null}else{[int]$s.Percent}; powerPlanId=$m.Groups[1].Value.ToLower(); powerPlanName=$m.Groups[2].Value; latestResumeUtc=$resume; processes=@($procs) } | ConvertTo-Json -Depth 5 -Compress`;
-  return { ...JSON.parse(powershell(script)), bootId: bootId() };
+  return { ...JSON.parse(powershell(script)), bootId: bootId(), runnerProcessName };
 }

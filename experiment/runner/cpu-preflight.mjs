@@ -1,7 +1,7 @@
 import os from 'node:os';
 import crypto from 'node:crypto';
 
-export const SAMPLER_VERSION = 'cpu-delta-v1.1.0';
+export const SAMPLER_VERSION = 'cpu-delta-v1.1.1';
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function cpuSnapshot() {
@@ -57,6 +57,77 @@ export function sampleIsValid(sample, config) {
     typeof sample.startedAtUtc === 'string' && typeof sample.endedAtUtc === 'string';
 }
 
+function processPatternMatches(name, pattern) {
+  const normalizedName = name.toLowerCase();
+  const normalizedPattern = pattern.toLowerCase();
+  return normalizedPattern.endsWith('*')
+    ? normalizedName.startsWith(normalizedPattern.slice(0, -1))
+    : normalizedName === normalizedPattern;
+}
+
+function rawProcessCounts(state) {
+  return new Map((state?.processes ?? []).map((item) => [
+    item.name.toLowerCase(), { name: item.name, count: item.count }
+  ]));
+}
+
+function effectiveProcessCounts(state, policy) {
+  const counts = rawProcessCounts(state);
+  const runnerName = state?.runnerProcessName?.toLowerCase();
+  const allowance = policy.ownRunnerAllowance?.[runnerName] ?? 0;
+  if (allowance && counts.has(runnerName)) {
+    const current = counts.get(runnerName);
+    counts.set(runnerName, { ...current, count: Math.max(0, current.count - allowance) });
+  }
+  return counts;
+}
+
+export function evaluateProcessCompatibility(startState, endState, config) {
+  const policy = config.processPolicy;
+  const start = effectiveProcessCounts(startState, policy);
+  const end = effectiveProcessCounts(endState, policy);
+  const matching = (counts, patterns) => [...counts.values()].filter((item) =>
+    item.count > 0 && patterns.some((pattern) => processPatternMatches(item.name, pattern)));
+  const forbiddenPresentStart = matching(start, policy.forbiddenPresencePatterns);
+  const forbiddenPresentEnd = matching(end, policy.forbiddenPresencePatterns);
+  const relevantCountDifferences = [];
+  for (const pattern of policy.stableCountPatterns) {
+    const count = (counts) => [...counts.values()]
+      .filter((item) => processPatternMatches(item.name, pattern))
+      .reduce((sum, item) => sum + item.count, 0);
+    const startCount = count(start);
+    const endCount = count(end);
+    if (startCount !== endCount) {
+      relevantCountDifferences.push({ pattern, startCount, endCount, delta: endCount - startCount });
+    }
+  }
+  const rawStart = rawProcessCounts(startState);
+  const rawEnd = rawProcessCounts(endState);
+  const allNames = [...new Set([...rawStart.keys(), ...rawEnd.keys()])].sort();
+  const fullSnapshotDifferences = allNames.flatMap((name) => {
+    const startCount = rawStart.get(name)?.count ?? 0;
+    const endCount = rawEnd.get(name)?.count ?? 0;
+    return startCount === endCount ? [] : [{
+      name: rawStart.get(name)?.name ?? rawEnd.get(name).name,
+      startCount, endCount, delta: endCount - startCount
+    }];
+  });
+  const ignoredTransientDifferences = fullSnapshotDifferences.filter((item) =>
+    !policy.forbiddenPresencePatterns.some((pattern) => processPatternMatches(item.name, pattern)) &&
+    !policy.stableCountPatterns.some((pattern) => processPatternMatches(item.name, pattern)));
+  return {
+    policyVersion: policy.version,
+    compatible: forbiddenPresentStart.length === 0 && forbiddenPresentEnd.length === 0 && relevantCountDifferences.length === 0,
+    forbiddenPresentStart, forbiddenPresentEnd, relevantCountDifferences,
+    ignoredTransientDifferences, fullSnapshotDifferences,
+    ownRunnerAllowanceApplied: {
+      start: startState?.runnerProcessName ?? null,
+      end: endState?.runnerProcessName ?? null,
+      countPerSnapshot: policy.ownRunnerAllowance?.node ?? 0
+    }
+  };
+}
+
 export function summarizeBaseline(samples, startState, endState, config) {
   const reasons = [];
   if (samples.length !== config.baselineSampleCount) reasons.push('BASELINE_SAMPLE_COUNT');
@@ -88,19 +159,16 @@ export function summarizeBaseline(samples, startState, endState, config) {
     reasons.push('BASELINE_POWER_STATE_CHANGED');
   }
   if (startState?.bootId !== endState?.bootId) reasons.push('BASELINE_BOOT_CHANGED');
-  const forbidden = new Set(config.forbiddenConcurrentProcesses.map((name) => name.toLowerCase()));
-  const heavyStart = (startState?.processes ?? []).filter((item) => forbidden.has(item.name.toLowerCase()));
-  const heavyEnd = (endState?.processes ?? []).filter((item) => forbidden.has(item.name.toLowerCase()));
-  if (heavyStart.length || heavyEnd.length) reasons.push('BASELINE_CONCURRENT_PROCESS');
-  const stableNames = config.observedBackgroundProcesses.map((name) => name.toLowerCase());
-  const counts = (state) => Object.fromEntries(stableNames.map((name) => [name,
-    (state?.processes ?? []).filter((item) => item.name.toLowerCase() === name).reduce((n, item) => n + item.count, 0)]));
-  if (JSON.stringify(counts(startState)) !== JSON.stringify(counts(endState))) reasons.push('BASELINE_PROCESS_LIST_CHANGED');
+  const processEvaluation = evaluateProcessCompatibility(startState, endState, config);
+  if (processEvaluation.forbiddenPresentStart.length || processEvaluation.forbiddenPresentEnd.length) {
+    reasons.push('BASELINE_RELEVANT_PROCESS_PRESENT');
+  }
+  if (processEvaluation.relevantCountDifferences.length) reasons.push('BASELINE_RELEVANT_PROCESS_COUNT_CHANGED');
   const TMean = B === null ? null : Math.min(B + config.meanMarginPoints, config.meanAbsoluteCapPct);
   const TPeak = P95 === null ? null : Math.min(P95 + config.peakMarginPoints, config.peakAbsoluteCapPct);
   return {
     status: reasons.length ? 'invalid' : 'valid', invalidReasons: [...new Set(reasons)], invalidSampleIndexes: invalidSamples,
-    windowMeansPct: windows, B, P95, BStart, BEnd, halfDifferencePoints, TMean, TPeak
+    windowMeansPct: windows, B, P95, BStart, BEnd, halfDifferencePoints, TMean, TPeak, processEvaluation
   };
 }
 
