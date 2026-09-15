@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-09-15T02:45:57.130Z",
+  "generatedAt": "2026-09-15T05:23:42.597Z",
   "status": "pass",
-  "sessionId": "smoke-2026-09-15T02-39-18-891Z",
-  "preflightEvidenceSessionId": "smoke-2026-09-14T14-43-48-022Z",
-  "developmentOverrideUsed": true,
+  "sessionId": "smoke-2026-09-15T05-17-17-305Z",
+  "baselineId": "cpu-v1.1-2026-09-15T05-16-08-358Z-7b2dafba",
+  "preflightEvidenceSessionId": "smoke-2026-09-15T05-17-17-305Z",
+  "developmentOverrideUsed": false,
   "runs": [
-    "smoke-R--2026-09-15T02-39-18-891Z",
-    "smoke-L--2026-09-15T02-39-18-891Z",
-    "smoke-D--2026-09-15T02-39-18-891Z",
-    "smoke-J--2026-09-15T02-39-18-891Z"
+    "smoke-R--2026-09-15T05-17-17-305Z",
+    "smoke-L--2026-09-15T05-17-17-305Z",
+    "smoke-D--2026-09-15T05-17-17-305Z",
+    "smoke-J--2026-09-15T05-17-17-305Z"
   ],
   "variants": [
     "R",

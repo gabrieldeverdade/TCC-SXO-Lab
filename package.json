@@ -15,6 +15,7 @@
     "randomize": ".tools/python/python.exe experiment/randomization/generate.py",
     "qa": ".tools/node/node.exe experiment/runner/run-phase.mjs --phase=qa",
     "baseline:cpu": ".tools/node/node.exe experiment/runner/run-cpu-baseline.mjs",
+    "baseline:validate": ".tools/node/node.exe experiment/validation/baseline-validator.mjs",
     "smoke": ".tools/node/node.exe experiment/runner/run-phase.mjs --phase=smoke",
     "pilot": ".tools/node/node.exe experiment/runner/run-phase.mjs --phase=pilot",
     "main": ".tools/node/node.exe experiment/runner/run-phase.mjs --phase=main",
