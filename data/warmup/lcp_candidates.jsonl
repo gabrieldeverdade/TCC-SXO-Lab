@@ -1,0 +1,16 @@
+{"run_id":"pilot-warmup-s01-R","index":0,"timestamp_ms":1399.116,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s01-R","index":1,"timestamp_ms":2142.233,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s01-L","index":0,"timestamp_ms":1371.919,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s01-L","index":1,"timestamp_ms":2420.604,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s01-D","index":0,"timestamp_ms":1391.77,"node_id":26,"backend_node_id":null,"url":null,"area":52060,"type":"text"}
+{"run_id":"pilot-warmup-s01-D","index":1,"timestamp_ms":2148.743,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s01-J","index":0,"timestamp_ms":1394.802,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s01-J","index":1,"timestamp_ms":1721.193,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s02-R","index":0,"timestamp_ms":1326.178,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s02-R","index":1,"timestamp_ms":2090.083,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s02-L","index":0,"timestamp_ms":1338.155,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s02-L","index":1,"timestamp_ms":2595.159,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s02-D","index":0,"timestamp_ms":1322.621,"node_id":26,"backend_node_id":null,"url":null,"area":52060,"type":"text"}
+{"run_id":"pilot-warmup-s02-D","index":1,"timestamp_ms":2086.507,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}
+{"run_id":"pilot-warmup-s02-J","index":0,"timestamp_ms":1415.787,"node_id":13,"backend_node_id":null,"url":null,"area":6318,"type":"text"}
+{"run_id":"pilot-warmup-s02-J","index":1,"timestamp_ms":1756.071,"node_id":5,"backend_node_id":null,"url":null,"area":108300,"type":"image"}

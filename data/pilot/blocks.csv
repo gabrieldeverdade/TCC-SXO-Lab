@@ -1,0 +1,13 @@
+planned_block_id,attempt_block_id,replacement_of,planned_sequence,executed_sequence,status,failure_code
+pilot-b001,pilot-a001,,"[""D"",""R"",""J"",""L""]","[""D"",""R"",""J"",""L""]",complete,
+pilot-b002,pilot-a002,,"[""R"",""J"",""D"",""L""]","[""R"",""J"",""D"",""L""]",complete,
+pilot-b003,pilot-a003,,"[""J"",""R"",""L"",""D""]","[""J"",""R"",""L"",""D""]",complete,
+pilot-b004,pilot-a004,,"[""R"",""J"",""L"",""D""]","[""R"",""J"",""L"",""D""]",complete,
+pilot-b005,pilot-a005,,"[""R"",""J"",""L"",""D""]","[""R"",""J"",""L"",""D""]",complete,
+pilot-b006,pilot-a006,,"[""D"",""R"",""L"",""J""]","[""D"",""R"",""L"",""J""]",complete,
+pilot-b007,pilot-a007,,"[""D"",""R"",""L"",""J""]","[""D"",""R"",""L"",""J""]",complete,
+pilot-b008,pilot-a008,,"[""R"",""J"",""D"",""L""]","[""R"",""J"",""D"",""L""]",complete,
+pilot-b009,pilot-a009,,"[""D"",""L"",""J"",""R""]","[""D"",""L"",""J"",""R""]",complete,
+pilot-b010,pilot-a010,,"[""R"",""L"",""J"",""D""]","[""R"",""L"",""J"",""D""]",complete,
+pilot-b011,pilot-a011,,"[""R"",""L"",""D"",""J""]","[""R"",""L"",""D"",""J""]",complete,
+pilot-b012,pilot-a012,,"[""D"",""R"",""L"",""J""]","[""D"",""R"",""L"",""J""]",complete,

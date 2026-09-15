@@ -11,3 +11,8 @@ data/raw/**/chrome-profile/
 *.log.tmp
 
 # Experimental artifacts under data/, results/, and experiment/manifests/ are tracked.
+
+# Large raw Lighthouse artifacts are preserved locally, not in normal Git.
+data/raw/pilot/
+data/raw/warmup/
+data/raw/main/
