@@ -1,6 +1,6 @@
 # Roteiro PowerShell — coleta main do PC3
 
-**Aguardando aprovação do freeze em 20/10/2026.** As correções operacionais foram implementadas e testadas com dados sintéticos. Usar somente depois de autorizar e aplicar o freeze final. Os comandos abaixo não atualizam o freeze. Não executar a coleta com Codex/ChatGPT ativo.
+**Freeze aprovado pelo pesquisador em 20/10/2026, com N=30 blocos.** A proposta verificada foi aplicada ao manifesto efetivo; sua aprovação deve estar versionada e o verificador da seção 2 deve retornar `FROZEN_INPUTS_VERIFIED`. O ambiente Windows atual é uma condição documentada da main, sem presumir equivalência de desempenho com o piloto. Um novo baseline válido é obrigatório antes da coleta. Os comandos abaixo não atualizam o freeze. Não executar a coleta com Codex/ChatGPT ativo.
 
 ## 1. Preparar um PowerShell externo
 

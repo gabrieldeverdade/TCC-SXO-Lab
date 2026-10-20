@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: QA funcional e geométrico automatizado
+ok 1 - QA funcional e geométrico automatizado
+  ---
+  duration_ms: 9488.3041
+  type: 'test'
+  ...
+# Subtest: timeout antes da primeira navegação main não consome tentativa e encerra sessão
+ok 2 - timeout antes da primeira navegação main não consome tentativa e encerra sessão
+  ---
+  duration_ms: 268.9847
+  type: 'test'
+  ...
+# Subtest: timeout no meio do bloco preserva válidos, marca restantes not_run e retoma na próxima permutação
+ok 3 - timeout no meio do bloco preserva válidos, marca restantes not_run e retoma na próxima permutação
+  ---
+  duration_ms: 277.2199
+  type: 'test'
+  ...
+# Subtest: crash após despacho sem resultado recupera falha e não repete run_id
+ok 4 - crash após despacho sem resultado recupera falha e não repete run_id
+  ---
+  duration_ms: 200.2916
+  type: 'test'
+  ...
+# Subtest: publicação interrompida é retomada de forma idempotente a partir do journal
+ok 5 - publicação interrompida é retomada de forma idempotente a partir do journal
+  ---
+  duration_ms: 169.8876
+  type: 'test'
+  ...
+# Subtest: Ctrl+C simulado encerra bloco parcial e preserva o cronograma restante
+ok 6 - Ctrl+C simulado encerra bloco parcial e preserva o cronograma restante
+  ---
+  duration_ms: 117.5923
+  type: 'test'
+  ...
+# Subtest: sessões são limitadas a dez tentativas, com pausa e quatro warmups novos
+ok 7 - sessões são limitadas a dez tentativas, com pausa e quatro warmups novos
+  ---
+  duration_ms: 951.7727
+  type: 'test'
+  ...
+# Subtest: três falhas consecutivas exigem revisão e não podem ser contornadas por resume
+ok 8 - três falhas consecutivas exigem revisão e não podem ser contornadas por resume
+  ---
+  duration_ms: 162.5275
+  type: 'test'
+  ...
+# Subtest: journal adulterado ou gravação incompleta bloqueia sem descartar evidência
+ok 9 - journal adulterado ou gravação incompleta bloqueia sem descartar evidência
+  ---
+  duration_ms: 13.2466
+  type: 'test'
+  ...
+# Subtest: identidade diferente e adulteração de evento não podem reiniciar o cronograma
+ok 10 - identidade diferente e adulteração de evento não podem reiniciar o cronograma
+  ---
+  duration_ms: 27.8608
+  type: 'test'
+  ...
+# Subtest: journal preserva contexto original mesmo quando a retomada usa outro baseline
+ok 11 - journal preserva contexto original mesmo quando a retomada usa outro baseline
+  ---
+  duration_ms: 212.6477
+  type: 'test'
+  ...
+# Subtest: teto persistido de warmups e teto de tentativas impedem ultrapassagem
+ok 12 - teto persistido de warmups e teto de tentativas impedem ultrapassagem
+  ---
+  duration_ms: 1160.5341
+  type: 'test'
+  ...
+# Subtest: tabelas append-only não duplicam linhas e rejeitam conflito ou truncamento
+ok 13 - tabelas append-only não duplicam linhas e rejeitam conflito ou truncamento
+  ---
+  duration_ms: 26.3258
+  type: 'test'
+  ...
+# Subtest: lock impede runners simultâneos e libera somente o próprio token
+ok 14 - lock impede runners simultâneos e libera somente o próprio token
+  ---
+  duration_ms: 21.566
+  type: 'test'
+  ...
+# Subtest: commit vazio/falha Git e hashes/environment divergentes bloqueiam antes de navegar
+ok 15 - commit vazio/falha Git e hashes/environment divergentes bloqueiam antes de navegar
+  ---
+  duration_ms: 1.1643
+  type: 'test'
+  ...
+# Subtest: build determinístico e diferenças estruturais permitidas
+ok 16 - build determinístico e diferenças estruturais permitidas
+  ---
+  duration_ms: 1364.9985
+  type: 'test'
+  ...
+# Subtest: servidor usa no-store, gzip pré-gerado e JPEG sem Content-Encoding
+ok 17 - servidor usa no-store, gzip pré-gerado e JPEG sem Content-Encoding
+  ---
+  duration_ms: 87.5912
+  type: 'test'
+  ...
+# Subtest: servidor fixo falha quando a porta 4173 está ocupada
+ok 18 - servidor fixo falha quando a porta 4173 está ocupada
+  ---
+  duration_ms: 19.5411
+  type: 'test'
+  ...
+# Subtest: proteção de fases e bloqueio main
+ok 19 - proteção de fases e bloqueio main
+  ---
+  duration_ms: 2.8415
+  type: 'test'
+  ...
+# Subtest: schema tipado aceita oportunidade sintética e rejeita ausências/tipos errados
+ok 20 - schema tipado aceita oportunidade sintética e rejeita ausências/tipos errados
+  ---
+  duration_ms: 13.1329
+  type: 'test'
+  ...
+# Subtest: parser usa numericValue oficial e preserva diagnósticos ausentes
+ok 21 - parser usa numericValue oficial e preserva diagnósticos ausentes
+  ---
+  duration_ms: 18.3807
+  type: 'test'
+  ...
+# Subtest: baseline exige 600 amostras e produz exatamente 30 janelas
+ok 22 - baseline exige 600 amostras e produz exatamente 30 janelas
+  ---
+  duration_ms: 7.2533
+  type: 'test'
+  ...
+# Subtest: mediana par e P95 nearest-rank usam posições normativas
+ok 23 - mediana par e P95 nearest-rank usam posições normativas
+  ---
+  duration_ms: 0.4985
+  type: 'test'
+  ...
+# Subtest: limiares derivados respeitam tetos de 25 e 40 por cento
+ok 24 - limiares derivados respeitam tetos de 25 e 40 por cento
+  ---
+  duration_ms: 3.3619
+  type: 'test'
+  ...
+# Subtest: comparações do preflight são estritas nos dois limites
+ok 25 - comparações do preflight são estritas nos dois limites
+  ---
+  duration_ms: 0.5838
+  type: 'test'
+  ...
+# Subtest: baseline instável, incompleto e com duração inválida é recusado
+ok 26 - baseline instável, incompleto e com duração inválida é recusado
+  ---
+  duration_ms: 6.4982
+  type: 'test'
+  ...
+# Subtest: preflight passa na primeira janela ou em janela posterior
+ok 27 - preflight passa na primeira janela ou em janela posterior
+  ---
+  duration_ms: 2.3776
+  type: 'test'
+  ...
+# Subtest: timeout ocorre exatamente após 15 janelas, sem 16ª ou recalibração
+ok 28 - timeout ocorre exatamente após 15 janelas, sem 16ª ou recalibração
+  ---
+  duration_ms: 2.5403
+  type: 'test'
+  ...
+# Subtest: baseline invalida por reboot, retomada, energia, plano e expiração
+ok 29 - baseline invalida por reboot, retomada, energia, plano e expiração
+  ---
+  duration_ms: 0.5269
+  type: 'test'
+  ...
+# Subtest: serialização é exclusiva, preserva baseline inválido e hash das amostras
+ok 30 - serialização é exclusiva, preserva baseline inválido e hash das amostras
+  ---
+  duration_ms: 41.76
+  type: 'test'
+  ...
+# Subtest: bypass é rejeitado prospectivamente para qualquer coleta v1.1
+ok 31 - bypass é rejeitado prospectivamente para qualquer coleta v1.1
+  ---
+  duration_ms: 1.0347
+  type: 'test'
+  ...
+# Subtest: módulo de CPU permanece isolado de Lighthouse e métricas de desfecho
+ok 32 - módulo de CPU permanece isolado de Lighthouse e métricas de desfecho
+  ---
+  duration_ms: 2.4089
+  type: 'test'
+  ...
+# Subtest: processos transitórios do Windows podem aparecer ou desaparecer
+ok 33 - processos transitórios do Windows podem aparecer ou desaparecer
+  ---
+  duration_ms: 2.1434
+  type: 'test'
+  ...
+# Subtest: navegador de usuário torna o baseline incompatível
+ok 34 - navegador de usuário torna o baseline incompatível
+  ---
+  duration_ms: 0.4662
+  type: 'test'
+  ...
+# Subtest: Spotify torna o baseline incompatível
+ok 35 - Spotify torna o baseline incompatível
+  ---
+  duration_ms: 0.1887
+  type: 'test'
+  ...
+# Subtest: IDE torna o baseline incompatível
+ok 36 - IDE torna o baseline incompatível
+  ---
+  duration_ms: 0.1433
+  type: 'test'
+  ...
+# Subtest: mudança de contagem de processo relevante invalida o baseline
+ok 37 - mudança de contagem de processo relevante invalida o baseline
+  ---
+  duration_ms: 0.2954
+  type: 'test'
+  ...
+# Subtest: uma instância Node do próprio runner não invalida o baseline
+ok 38 - uma instância Node do próprio runner não invalida o baseline
+  ---
+  duration_ms: 0.3225
+  type: 'test'
+  ...
+# Subtest: prazo monotônico inclui overhead e recusa janela que termina depois de 300 segundos
+ok 39 - prazo monotônico inclui overhead e recusa janela que termina depois de 300 segundos
+  ---
+  duration_ms: 2.7067
+  type: 'test'
+  ...
+# Subtest: janela parcial no timeout nunca libera navegação nem encurta sampler
+ok 40 - janela parcial no timeout nunca libera navegação nem encurta sampler
+  ---
+  duration_ms: 22.1069
+  type: 'test'
+  ...
+# Subtest: testes Python de randomização e estatística sintética
+ok 41 - testes Python de randomização e estatística sintética
+  ---
+  duration_ms: 8280.3273
+  type: 'test'
+  ...
+# Subtest: freeze sintético integrado verifica commit, ambiente e fontes antes de liberar o contexto
+ok 42 - freeze sintético integrado verifica commit, ambiente e fontes antes de liberar o contexto
+  ---
+  duration_ms: 1803.9937
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28118.5467

@@ -56,9 +56,25 @@ test('servidor fixo falha quando a porta 4173 está ocupada', async () => {
   }
 });
 
-test('proteção de fases e bloqueio main', async () => {
+test('proteção de fases e bloqueio main', async (t) => {
+  // Both states are synthetic: approval of the real freeze must not break this test.
+  const fixture = await fs.mkdtemp(path.join(os.tmpdir(), 'sxo-phase-guard-'));
+  const manifestDirectory = path.join(fixture, 'experiment/manifests');
+  await fs.mkdir(manifestDirectory, { recursive: true });
+  t.after(async () => {
+    assert.ok(path.resolve(fixture).startsWith(path.resolve(os.tmpdir()) + path.sep));
+    await fs.rm(fixture, { recursive: true, force: true });
+  });
+  const manifest = path.join(manifestDirectory, 'freeze.json');
+  await fs.writeFile(manifest, JSON.stringify({ complete: false }));
   await assert.doesNotReject(() => assertPhaseAllowed(root, 'smoke'));
-  await assert.rejects(() => assertPhaseAllowed(root, 'main'), /MAIN_BLOCKED/);
+  await assert.rejects(() => assertPhaseAllowed(fixture, 'main'), /MAIN_BLOCKED/);
+  await fs.writeFile(manifest, JSON.stringify({
+    complete: true, sampleSizeFinalized: true, pilotApproved: true,
+    implementationCommit: 'synthetic', assetManifestSha256: 'synthetic',
+    configSha256: 'synthetic', environmentId: 'synthetic'
+  }));
+  await assert.doesNotReject(() => assertPhaseAllowed(fixture, 'main'));
   assert.throws(() => assertPhaseIsolation('qa', path.join(root, 'data/main/runs.jsonl')), /PHASE_ISOLATION/);
   assert.doesNotThrow(() => assertPhaseIsolation('smoke', path.join(root, 'data/smoke/runs.jsonl')));
 });

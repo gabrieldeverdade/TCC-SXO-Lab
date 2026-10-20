@@ -1,0 +1,87 @@
+{
+  "verifiedAtUtc": "2026-10-20T22:42:15.387Z",
+  "status": "PRE_APPLICATION_VERIFIED",
+  "authorization": {
+    "source": "Explicit researcher message AUTORIZAÇÃO DE CONGELAMENTO — SXO Lab / PC3, 2026-10-20",
+    "pilotApproved": true,
+    "sampleSizeFinalized": true,
+    "sampleSizeBlocks": 30,
+    "windowsTransitionAccepted": true,
+    "officialBaselineAndMainAuthorizedForAgent": false
+  },
+  "integrity": [
+    {
+      "file": "experiment/manifests/main-inputs.json",
+      "count": 66,
+      "mismatches": []
+    },
+    {
+      "file": "experiment/manifests/preflight-v1.1-protected-inputs.json",
+      "count": 27,
+      "mismatches": []
+    }
+  ],
+  "references": [
+    {
+      "file": "results/pc3-20261020/pilot-precision-reproduced.json",
+      "expected": "a50271a38269e87f0d29efcd92edb406f877b9a047d64d8f537ec8f883111d1e",
+      "actual": "a50271a38269e87f0d29efcd92edb406f877b9a047d64d8f537ec8f883111d1e"
+    },
+    {
+      "file": "results/pc3-20261020/pilot-audit.json",
+      "expected": "e11ee558e3ef7c751382e7b4f079b72a853078c2ed45d9e91e0e050a1acc9da2",
+      "actual": "e11ee558e3ef7c751382e7b4f079b72a853078c2ed45d9e91e0e050a1acc9da2"
+    },
+    {
+      "file": "experiment/manifests/main-inputs.json",
+      "expected": "06948cb19151e3d332101c6f986652f7fb263ffd23a274aa1e05d267274e6605",
+      "actual": "06948cb19151e3d332101c6f986652f7fb263ffd23a274aa1e05d267274e6605"
+    },
+    {
+      "file": "experiment/manifests/image-assets.json",
+      "expected": "26052348c9c8683c19a8b0e57d8d9fd6df6ac38a957fb03ac872c400afdbd1a7",
+      "actual": "26052348c9c8683c19a8b0e57d8d9fd6df6ac38a957fb03ac872c400afdbd1a7"
+    },
+    {
+      "file": "experiment/config/lighthouse.config.cjs",
+      "expected": "9c369a8567d2e01547dbcdd8e130ae464ac6745c8e63cf23b9dd90896119ea15",
+      "actual": "9c369a8567d2e01547dbcdd8e130ae464ac6745c8e63cf23b9dd90896119ea15"
+    }
+  ],
+  "precisionExistingResult": {
+    "seed": 2026091303,
+    "bootstrapSamples": 10000,
+    "requiredN": [
+      30,
+      30,
+      30
+    ],
+    "finalN": 30,
+    "degeneratePilot": [
+      false,
+      true,
+      false
+    ],
+    "recalculatedThisApproval": false
+  },
+  "mainDirectories": {
+    "data/main": [],
+    "data/raw/main": null,
+    "data/operational/main": null
+  },
+  "baselineFilesAtApprovalStart": [
+    "cpu-v1.1-2026-09-15T05-16-08-358Z-7b2dafba.json",
+    "cpu-v1.1-2026-09-15T13-07-05-064Z-b8d50c99.json",
+    "cpu-v1.1-2026-09-15T17-56-32-908Z-32ba7a67.json",
+    "cpu-v1.1-2026-09-15T18-14-22-466Z-5c2da4d4.json"
+  ],
+  "scientificAndHistoricalInputsUnchangedFromPC2": true,
+  "windowsNormativeReview": {
+    "specification": "F, Windows x64 with edition/build recorded",
+    "amendment": "3.5, Windows update requires new CPU baseline",
+    "interpretation": "Current Windows build is a documented main condition; no pilot performance equivalence claimed; fresh baseline required"
+  },
+  "officialBaselineCollected": false,
+  "mainCollectorStarted": false,
+  "applicationsClosed": []
+}
