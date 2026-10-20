@@ -1,0 +1,20 @@
+{
+  "protocolVersion": "1.0",
+  "operationalAmendmentVersion": "1.1",
+  "recordedAtUtc": "2026-10-20T22:31:15.052Z",
+  "pilotApproved": true,
+  "sampleSizeFinalized": true,
+  "sampleSizeBlocks": 30,
+  "complete": true,
+  "implementationCommit": "5cd8a5a461167173bef365730fa9b8088954c603",
+  "assetManifestSha256": "26052348c9c8683c19a8b0e57d8d9fd6df6ac38a957fb03ac872c400afdbd1a7",
+  "configSha256": "9c369a8567d2e01547dbcdd8e130ae464ac6745c8e63cf23b9dd90896119ea15",
+  "environmentId": "0d2de5009b719e1f",
+  "environmentManifestPath": "experiment/manifests/environment-current.json",
+  "integrityManifestSha256": "06948cb19151e3d332101c6f986652f7fb263ffd23a274aa1e05d267274e6605",
+  "precisionReportPath": "results/pc3-20261020/pilot-precision-reproduced.json",
+  "precisionReportSha256": "a50271a38269e87f0d29efcd92edb406f877b9a047d64d8f537ec8f883111d1e",
+  "pilotAuditPath": "results/pc3-20261020/pilot-audit.json",
+  "pilotAuditSha256": "e11ee558e3ef7c751382e7b4f079b72a853078c2ed45d9e91e0e050a1acc9da2",
+  "note": "N=30 pela regra prospectiva. Dados de piloto preservados; app_commit historico vazio documentado. Ambiente Windows 26300 registrado separadamente do piloto 26200. Esta proposta so pode ser aplicada apos aprovacao explicita do pesquisador."
+}

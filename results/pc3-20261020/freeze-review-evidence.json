@@ -1,0 +1,43 @@
+{
+  "status": "READY_FOR_FREEZE_REVIEW",
+  "observedAtUtc": "2026-10-20T22:33:44.692Z",
+  "implementationCommit": "5cd8a5a461167173bef365730fa9b8088954c603",
+  "proposalVerification": {
+    "status": "PROPOSAL_VERIFIED_NOT_AUTHORIZED",
+    "appCommit": "5cd8a5a461167173bef365730fa9b8088954c603",
+    "implementationCommit": "5cd8a5a461167173bef365730fa9b8088954c603",
+    "environmentId": "0d2de5009b719e1f",
+    "sampleSizeBlocks": 30,
+    "baselineStillRequired": true,
+    "collectorStarted": false
+  },
+  "effectiveFreeze": {
+    "protocolVersion": "1.0",
+    "complete": false,
+    "sampleSizeFinalized": false,
+    "pilotApproved": false,
+    "implementationCommit": null,
+    "assetManifestSha256": null,
+    "configSha256": null,
+    "environmentId": null,
+    "note": "A coleta main permanece tecnicamente bloqueada até o congelamento após o piloto e o planejamento de precisão."
+  },
+  "effectiveFreezeVerification": {
+    "status": "BLOCKED",
+    "reason": "MAIN_BLOCKED: complete não aprovado",
+    "collectorStarted": false
+  },
+  "sealedInputCount": 66,
+  "sealedInputMismatches": [],
+  "mainDataFiles": [],
+  "rawMainExists": false,
+  "operationalMainExists": false,
+  "officialBaselineCollected": false,
+  "lighthouseCollectionExecuted": false,
+  "applicationsClosed": [],
+  "tests": {
+    "fullSuitePassed": 42,
+    "fullSuiteFailed": 0,
+    "finalFreezeCommitGuardTestPassed": true
+  }
+}
