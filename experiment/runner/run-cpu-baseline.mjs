@@ -10,6 +10,7 @@ import {
   summarizeBaseline, evaluateProcessCompatibility
 } from './cpu-preflight.mjs';
 import { captureOperationalState } from './operational-state.mjs';
+import { inspectRuntime, verifiedCommit } from './runtime-integrity.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sha256 = (body) => crypto.createHash('sha256').update(body).digest('hex');
@@ -19,19 +20,19 @@ export async function writeBaselineManifest(target, manifest) {
   await fs.writeFile(target, JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
 }
 
-export async function createBaseline({ config, samples, startState, endState, trigger = 'initial-v1.1', now = new Date() }) {
+export async function createBaseline({ config, samples, startState, endState, runtime = null, trigger = 'initial-v1.1', now = new Date() }) {
   const amendment = await fs.readFile(path.join(root, 'docs/emenda-metodologica-v1.1.md'));
   if (sha256(amendment) !== config.amendmentSha256) throw new Error('AMENDMENT_HASH_MISMATCH');
   const sampler = await fs.readFile(path.join(root, 'experiment/runner/cpu-preflight.mjs'));
   const summary = summarizeBaseline(samples, startState, endState, config);
-  const gitCommit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
+  const gitCommit = runtime?.appCommit ?? verifiedCommit(root);
   const baselineId = `cpu-v1.1-${now.toISOString().replace(/[:.]/g, '-')}-${crypto.randomBytes(4).toString('hex')}`;
   return {
     schemaVersion: '1.0', amendmentVersion: '1.1', amendmentSha256: config.amendmentSha256,
     baselineId, status: summary.status, invalidReasons: summary.invalidReasons,
     startedAtUtc: samples[0]?.startedAtUtc ?? startState.capturedAtUtc,
     endedAtUtc: samples.at(-1)?.endedAtUtc ?? endState.capturedAtUtc,
-    trigger, appCommit: gitCommit,
+    trigger, appCommit: gitCommit, environmentId: runtime?.environmentId ?? null,
     sampler: { version: SAMPLER_VERSION, sha256: sha256(sampler), formula: '100 * (1 - deltaIdle / deltaTotal)', nominalIntervalMs: config.sampleIntervalMs },
     environment: { nodeVersion: process.version, platform: `${os.type()} ${os.release()}`, cpuModel: os.cpus()[0]?.model ?? null,
       logicalProcessors: os.cpus().length, ramGiB: os.totalmem() / 1024 ** 3 },
@@ -63,6 +64,7 @@ async function portIsOpen(port) {
 async function main() {
   const config = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/preflight-v1.1.json'), 'utf8'));
   if (process.version !== config.nodeVersion) throw new Error(`NODE_VERSION_MISMATCH: ${process.version}`);
+  const runtime = await inspectRuntime(root, { requireFreeze: true });
   const startState = captureOperationalState();
   const processEvaluation = evaluateProcessCompatibility(startState, startState, config);
   const preconditionReasons = [];
@@ -74,7 +76,8 @@ async function main() {
     intervalMs: config.sampleIntervalMs, sample: sampleCpu
   });
   const endState = captureOperationalState();
-  const manifest = await createBaseline({ config, samples, startState, endState });
+  const manifest = await createBaseline({ config, samples, startState, endState, runtime,
+    trigger: 'post-environment-or-boot-calibration-v1.1' });
   manifest.invalidReasons = [...new Set([...manifest.invalidReasons, ...preconditionReasons])];
   if (manifest.invalidReasons.length) manifest.status = 'invalid';
   const target = path.join(root, 'experiment/manifests/cpu-baselines', `${manifest.baselineId}.json`);

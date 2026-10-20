@@ -1,0 +1,18 @@
+{
+  "environmentId": "0d2de5009b719e1f",
+  "definition": {
+    "schemaVersion": "1.0",
+    "recordedAtUtc": "2026-10-20T22:18:46.672Z",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "osName": "Windows 11 Home Single Language",
+    "cpuModel": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "logicalProcessors": 12,
+    "ramGiB": 15.870895385742188,
+    "toolchainManifestSha256": "c018ab60ffd711a46a8f289115801b6bbf5d9744b4aa82e8f43a9f3260348537",
+    "powerPlanId": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+    "powerPlanName": "Alto desempenho",
+    "powerConnectedAtPreparation": true
+  },
+  "previousPlatform": "Microsoft Windows NT 10.0.26200.0",
+  "authorization": "User authorization of 2026-10-20 for operational/environment preparation; final freeze approval pending."
+}

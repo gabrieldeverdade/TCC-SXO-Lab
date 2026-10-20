@@ -11,8 +11,11 @@ import { startServer } from '../../app/server/server.mjs';
 import { assertPhaseAllowed, phaseDataDirectory, assertPhaseIsolation, assertPreflightBypassAllowed } from './phase-guard.mjs';
 import { extractArtifacts, validateCentralMetrics } from './extract-artifacts.mjs';
 import { runFunctionalQa, runGeometricQa } from '../validation/browser-qa.mjs';
-import { collectCpuSamples, sampleCpu, runPreflight, assessBaselineApplicability } from './cpu-preflight.mjs';
+import { collectCpuSamples, sampleCpu, runPreflight, assessBaselineApplicability, evaluateProcessCompatibility } from './cpu-preflight.mjs';
 import { captureOperationalState } from './operational-state.mjs';
+import { inspectRuntime } from './runtime-integrity.mjs';
+import { CollectionJournal, collectionState, runPersistentCollection } from './collection-state.mjs';
+import { appendUniqueRecord, appendUniqueCsv, acquireCollectionLock } from './record-store.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const options = Object.fromEntries(process.argv.slice(2).map((arg) => {
@@ -34,6 +37,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
 let preflightConfig = null;
 let activeBaseline = null;
+let executionContext = null;
+let stopRequested = false;
 
 async function freePort() {
   const server = net.createServer();
@@ -62,16 +67,22 @@ async function preflight(previousEndedAt, auditPhase, plan) {
       baseline: activeBaseline.thresholds,
       config: preflightConfig,
       beforeAttempt: async () => {
+        if (stopRequested || (phase === 'main' && fsSync.existsSync(path.join(root, 'data/operational/main/stop.request')))) {
+          throw Object.assign(new Error('COLLECTION_STOPPED'), { code: 'COLLECTION_STOPPED' });
+        }
         lastOperationalState = captureOperationalState();
         const applicability = assessBaselineApplicability(activeBaseline, lastOperationalState, preflightConfig);
+        const processes = evaluateProcessCompatibility(activeBaseline.operationalState.end, lastOperationalState, preflightConfig);
+        if (!processes.compatible) applicability.reasons.push('BASELINE_RELEVANT_PROCESSES_CHANGED');
+        applicability.applicable = applicability.applicable && processes.compatible;
         if (!applicability.applicable) {
           throw Object.assign(new Error(`BASELINE_NOT_APPLICABLE: ${applicability.reasons.join(', ')}`), {
             code: 'BASELINE_NOT_APPLICABLE'
           });
         }
       },
-      collectWindow: () => collectCpuSamples(preflightConfig.windowSampleCount, {
-        intervalMs: preflightConfig.sampleIntervalMs, sample: sampleCpu
+      collectWindow: (_attempt, controls) => collectCpuSamples(preflightConfig.windowSampleCount, {
+        intervalMs: preflightConfig.sampleIntervalMs, sample: sampleCpu, ...controls
       }),
       onAttempt: (entry) => appendOperationalPreflight(eventId, {
         recordedAtUtc: new Date().toISOString(), eventId, phase: auditPhase, runId: plan.run_id,
@@ -86,7 +97,9 @@ async function preflight(previousEndedAt, auditPhase, plan) {
   } catch (error) {
     await appendOperationalPreflight(eventId, {
       recordedAtUtc: new Date().toISOString(), eventId, phase: auditPhase, runId: plan.run_id,
-      baselineId: activeBaseline.baselineId, decision: 'timeout', failureCode: error.code ?? 'PREFLIGHT_ERROR'
+      baselineId: activeBaseline.baselineId,
+      decision: error.code === 'PREFLIGHT_CPU_TIMEOUT' ? 'timeout' : 'blocked',
+      failureCode: error.code ?? 'PREFLIGHT_ERROR'
     });
     throw error;
   }
@@ -105,8 +118,9 @@ async function waitForChrome(port, child) {
   throw new Error('Chrome DevTools endpoint timeout');
 }
 
-async function runProcess(command, args, { timeoutMs, cwd, env = process.env }) {
+async function runProcess(command, args, { timeoutMs, cwd, env = process.env, onSpawn }) {
   const child = spawn(command, args, { cwd, env, windowsHide: true });
+  if (onSpawn) child.once('spawn', onSpawn);
   const stdout = [];
   const stderr = [];
   child.stdout.on('data', (chunk) => stdout.push(chunk));
@@ -215,23 +229,24 @@ async function appendRecord(record) {
   const directory = phaseDataDirectory(root, record.phase);
   assertPhaseIsolation(record.phase, directory + path.sep + 'runs.jsonl');
   await fs.mkdir(directory, { recursive: true });
-  await fs.appendFile(path.join(directory, 'runs.jsonl'), JSON.stringify(record) + '\n');
   const schema = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/run.schema.json'), 'utf8'));
-  const fields = Object.keys(schema.properties);
-  const csvPath = path.join(directory, 'runs.csv');
-  if (fsSync.existsSync(csvPath)) {
-    const currentHeader = (await fs.readFile(csvPath, 'utf8')).split(/\r?\n/, 1)[0];
-    if (currentHeader !== fields.join(',')) {
-      const jsonl = (await fs.readFile(path.join(directory, 'runs.jsonl'), 'utf8')).trim()
-        .split(/\r?\n/).filter(Boolean).map(JSON.parse);
-      await fs.writeFile(csvPath, fields.join(',') + '\n' + jsonl.map((row) => fields.map((field) => csvCell(row[field])).join(',')).join('\n') + (jsonl.length ? '\n' : ''));
-    }
-  } else await fs.writeFile(csvPath, fields.join(',') + '\n');
-  await fs.appendFile(csvPath, fields.map((field) => csvCell(record[field])).join(',') + '\n');
+  appendUniqueRecord(directory, record, schema);
 }
 
-async function runAudit(plan, httpLog, auditPhase = phase) {
+async function runAudit(plan, httpLog, auditPhase = phase, lifecycle = {}) {
+  executionContext = await inspectRuntime(root, { requireFreeze: phase === 'main' });
   const pre = await preflight(runAudit.previousEndedAt, auditPhase, plan);
+  if (stopRequested || (phase === 'main' && fsSync.existsSync(path.join(root, 'data/operational/main/stop.request')))) {
+    throw Object.assign(new Error('COLLECTION_STOPPED'), { code: 'COLLECTION_STOPPED' });
+  }
+  lifecycle.prepared?.({
+    app_commit: executionContext.appCommit, environment_id: executionContext.environmentId,
+    baseline_id: activeBaseline.baselineId, baseline_B_pct: activeBaseline.statistics.B,
+    baseline_P95_pct: activeBaseline.statistics.P95, preflight_T_mean_pct: activeBaseline.thresholds.TMean,
+    preflight_T_peak_pct: activeBaseline.thresholds.TPeak, preflight_window_attempt: pre.attempt,
+    preflight_decision: pre.decision, preflight_cpu_mean_pct: pre.mean, preflight_cpu_max_pct: pre.max,
+    started_at_utc: new Date().toISOString()
+  });
   const started = new Date();
   const safeRunId = plan.run_id.replace(/[^a-zA-Z0-9_-]/g, '_');
   const runDir = path.join(root, 'data/raw', auditPhase, safeRunId);
@@ -285,7 +300,8 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
   let forcedTreeKill = false;
   try {
     await waitForChrome(debugPort, chrome);
-    cli = await runProcess(nodeExe, cliArgs, { timeoutMs: 120_000, cwd: root, env: cliEnvironment });
+    cli = await runProcess(nodeExe, cliArgs, { timeoutMs: 120_000, cwd: root, env: cliEnvironment,
+      onSpawn: () => lifecycle.navigation?.() });
     await fs.writeFile(path.join(runDir, 'lighthouse.stdout.txt'), cli.stdout);
     await fs.writeFile(path.join(runDir, 'lighthouse.stderr.txt'), cli.stderr);
     sidecar = await postCaptureQa(debugPort, plan.variant);
@@ -383,14 +399,11 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
   runAudit.previousEndedAt = ended.getTime();
   await fs.writeFile(path.join(runDir, 'http-requests.jsonl'), httpLog.slice(httpStart).map((row) => JSON.stringify(row)).join('\n') + '\n');
 
-  const toolchain = JSON.parse((await fs.readFile(
-    path.join(root, 'experiment/manifests/toolchain.json'),
-    'utf8'
-  )).replace(/^\uFEFF/, ''));
+  const toolchain = executionContext.toolchain;
   const configBody = await fs.readFile(configPath);
   const imageManifestBody = await fs.readFile(path.join(root, 'experiment/manifests/image-assets.json'));
-  const gitCommit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim();
-  const artifactManifestPath = await manifestArtifacts(runDir);
+  const gitCommit = executionContext.appCommit;
+  const artifactManifestPath = path.join(runDir, 'artifacts-manifest.json');
   const record = {
     schema_version: '1.0', protocol_version: '1.1', study_id: 'sxo-lab-product-page', phase: auditPhase,
     session_id: plan.session_id, planned_block_id: plan.planned_block_id,
@@ -403,11 +416,11 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     origin: 'http://127.0.0.1:4173', document_http_status: extraction?.diagnostics.document_http_status ?? null,
     protocol: extraction?.diagnostics.protocol ?? null, app_commit: gitCommit,
     asset_manifest_sha256: sha256(imageManifestBody), config_sha256: sha256(configBody),
-    environment_id: sha256(Buffer.from(JSON.stringify(toolchain))).slice(0, 16),
+    environment_id: executionContext.environmentId,
     lighthouse_version: toolchain.tools.lighthouse.version, chrome_version: toolchain.tools.chrome.version,
     node_version: toolchain.tools.node.version, python_version: toolchain.tools.python.version,
     numpy_version: toolchain.tools.numpy.version, scipy_version: toolchain.tools.scipy.version,
-    chrome_binary_sha256: toolchain.tools.chrome.sha256, os_build: toolchain.platform,
+    chrome_binary_sha256: toolchain.tools.chrome.sha256, os_build: executionContext.environment.definition.platform,
     cpu_model: os.cpus()[0]?.model ?? null, ram_gib: os.totalmem() / 1024 ** 3,
     form_factor: 'mobile', viewport_width_css: 412, viewport_height_css: 823, dpr: 1.75,
     user_agent: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Mobile Safari/537.36',
@@ -455,7 +468,7 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     gap_before_run_s: pre.gap, cli_exit_code: cli?.exitCode ?? null,
     cli_wall_time_s: (ended.getTime() - chromeStart) / 1000,
     status: failureCode ? 'invalid' : 'valid', block_status: failureCode ? 'invalid' : 'complete',
-    primary_included: auditPhase === 'main' && !failureCode,
+    primary_included: false,
     failure_code: failureCode, failure_detail: failureDetail,
     evidence_path: failureCode ? await relative(runDir) : null,
     warnings: [
@@ -467,6 +480,8 @@ async function runAudit(plan, httpLog, auditPhase = phase) {
     sidecar_path: await relative(path.join(runDir, 'post-capture-sidecar.json')),
     artifacts_manifest_path: await relative(artifactManifestPath)
   };
+  await fs.writeFile(path.join(runDir, 'run-result.json'), JSON.stringify(record, null, 2) + '\n', { flag: 'wx' });
+  await manifestArtifacts(runDir);
   return record;
 }
 runAudit.previousEndedAt = null;
@@ -491,17 +506,16 @@ async function plansForSimplePhase() {
   }));
 }
 
-function notRunRecord(plan, reason) {
+function notRunRecord(plan, reason, recordPhase = phase) {
   return {
     schema_version: '1.0', protocol_version: '1.1', study_id: 'sxo-lab-product-page',
-    phase, session_id: plan.session_id, planned_block_id: plan.planned_block_id,
+    phase: recordPhase, session_id: plan.session_id, planned_block_id: plan.planned_block_id,
     attempt_block_id: plan.attempt_block_id, replacement_of: plan.replacement_of ?? null,
     run_id: plan.run_id, chronological_index: plan.chronological_index,
     position: plan.position, permutation_index: plan.permutation_index,
     variant: plan.variant, randomization_seed: plan.randomization_seed, rng_algorithm: 'PCG64',
-    baseline_id: activeBaseline?.baselineId ?? null,
-    baseline_B_pct: activeBaseline?.statistics?.B ?? null, baseline_P95_pct: activeBaseline?.statistics?.P95 ?? null,
-    preflight_T_mean_pct: activeBaseline?.thresholds?.TMean ?? null, preflight_T_peak_pct: activeBaseline?.thresholds?.TPeak ?? null,
+    baseline_id: null, baseline_B_pct: null, baseline_P95_pct: null,
+    preflight_T_mean_pct: null, preflight_T_peak_pct: null,
     preflight_window_attempt: null, preflight_decision: 'not_run',
     status: 'not_run', block_status: 'interrupted', primary_included: false,
     failure_code: 'BLOCK_INTERRUPTED', failure_detail: reason,
@@ -513,157 +527,88 @@ async function appendBlockRow(values) {
   const directory = phaseDataDirectory(root, phase);
   const target = path.join(directory, 'blocks.csv');
   assertPhaseIsolation(phase, target);
-  const header = 'planned_block_id,attempt_block_id,replacement_of,planned_sequence,executed_sequence,status,failure_code\n';
-  if (!fsSync.existsSync(target)) await fs.writeFile(target, header);
-  await fs.appendFile(target, values.map(csvCell).join(',') + '\n');
-}
-
-async function runWarmups(parentPhase, sessionId, sessionNumber, seed, httpLog) {
-  const plans = ['R', 'L', 'D', 'J'].map((variant, index) => ({
-    session_id: sessionId,
-    planned_block_id: `${parentPhase}-warmup-s${String(sessionNumber).padStart(2, '0')}`,
-    attempt_block_id: `${parentPhase}-warmup-s${String(sessionNumber).padStart(2, '0')}`,
-    replacement_of: null,
-    run_id: `${parentPhase}-warmup-s${String(sessionNumber).padStart(2, '0')}-${variant}`,
-    chronological_index: index + 1,
-    position: index + 1,
-    permutation_index: 0,
-    variant,
-    randomization_seed: seed
-  }));
-  const results = [];
-  for (const plan of plans) {
-    const result = await runAudit(plan, httpLog, 'warmup');
-    results.push(result);
-    console.log(`${result.run_id}: ${result.status}`);
-    if (result.status !== 'valid') break;
-  }
-  const complete = results.length === 4 && results.every((item) => item.status === 'valid');
-  for (const result of results) {
-    result.block_status = complete ? 'complete' : 'invalid';
-    result.primary_included = false;
-    await appendRecord(result);
-  }
-  if (!complete) throw new Error('WARMUP_FAILED: sessão não pode iniciar');
+  appendUniqueCsv(target, ['planned_block_id','attempt_block_id','replacement_of','planned_sequence',
+    'executed_sequence','status','failure_code'], values, 'attempt_block_id');
 }
 
 async function runCollection(httpLog) {
-  const schedule = JSON.parse(await fs.readFile(
-    path.join(root, 'experiment/randomization', `${phase}.json`),
-    'utf8'
-  ));
-  const freeze = JSON.parse(await fs.readFile(path.join(root, 'experiment/manifests/freeze.json'), 'utf8'));
-  const targetBlocks = phase === 'pilot' ? 12 : freeze.sampleSizeBlocks;
-  if (phase === 'pilot' && options.blocks && Number(options.blocks) !== 12) {
-    throw new Error('O piloto oficial exige exatamente 12 blocos completos.');
+  const schedulePath = path.join(root, 'experiment/randomization', `${phase}.json`);
+  const schedule = JSON.parse(await fs.readFile(schedulePath, 'utf8'));
+  const target = phase === 'pilot' ? 12 : executionContext.freeze.sampleSizeBlocks;
+  const directory = path.join(root, 'data/operational', phase);
+  const journalDirectory = path.join(directory, 'journal');
+  const exists = fsSync.existsSync(journalDirectory);
+  const officialRows = path.join(root, 'data', phase, 'runs.jsonl');
+  const rawDirectory = path.join(root, 'data/raw', phase);
+  if (!exists && (fsSync.existsSync(officialRows) ||
+      (fsSync.existsSync(rawDirectory) && fsSync.readdirSync(rawDirectory).length))) {
+    throw new Error('EXISTING_DATA_WITHOUT_JOURNAL: preservar dados; revisão necessária');
   }
-  if (!Number.isInteger(targetBlocks) || targetBlocks < 1 || (phase === 'main' && targetBlocks > 100)) {
-    throw new Error('Tamanho de coleta inválido ou ainda não fixado.');
-  }
-  const perSession = phase === 'pilot' ? 6 : 10;
-  const warmupCeiling = phase === 'pilot' ? 32 : 52;
-  let completed = 0;
-  let attempts = 0;
-  let attemptsInSession = 0;
-  let sessionNumber = 0;
-  let warmups = 0;
-  let consecutiveInvalid = 0;
-  let previousFailedAttempt = null;
-  const sameFailure = new Map();
-
-  for (const scheduledBlock of schedule.blocks) {
-    if (completed >= targetBlocks) break;
-    if (attemptsInSession === 0) {
-      sessionNumber += 1;
-      if (sessionNumber > 1) await sleep(10 * 60_000);
-      if (warmups + 4 > warmupCeiling) throw new Error('WARMUP_CEILING_REACHED');
-      const sessionId = `${phase}-session-${String(sessionNumber).padStart(2, '0')}`;
-      await runWarmups(phase, sessionId, sessionNumber, schedule.randomization_seed, httpLog);
-      warmups += 4;
+  if (exists && options.resume !== 'true') throw new Error('RESUME_REQUIRED: use --resume=true');
+  const release = acquireCollectionLock(directory);
+  try {
+    const stopFile = path.join(directory, 'stop.request');
+    if (options.resume === 'true' && fsSync.existsSync(stopFile)) {
+      await fs.rename(stopFile, path.join(directory, `stop-request-acknowledged-${Date.now()}.txt`));
     }
-    attempts += 1;
-    attemptsInSession += 1;
-    const sessionId = `${phase}-session-${String(sessionNumber).padStart(2, '0')}`;
-    const logicalBlockId = `${phase}-b${String(completed + 1).padStart(3, '0')}`;
-    const blockPlans = scheduledBlock.opportunities.map((opportunity) => ({
-      ...opportunity,
-      session_id: sessionId,
-      planned_block_id: logicalBlockId,
-      attempt_block_id: scheduledBlock.attempt_block_id,
-      replacement_of: previousFailedAttempt,
-      permutation_index: scheduledBlock.permutation_index,
-      randomization_seed: schedule.randomization_seed
-    }));
-    const results = [];
-    let failure = null;
-    for (let index = 0; index < blockPlans.length; index += 1) {
-      let result;
-      try {
-        result = await runAudit(blockPlans[index], httpLog, phase);
-      } catch (error) {
-        if (!['PREFLIGHT_CPU_TIMEOUT', 'BASELINE_NOT_APPLICABLE'].includes(error.code)) throw error;
-        result = notRunRecord(blockPlans[index], error.message);
-        result.failure_code = error.code;
-        failure = { ...result, status: 'invalid' };
-        results.push(result);
-        for (const remaining of blockPlans.slice(index + 1)) {
-          results.push(notRunRecord(remaining, `Interrompido antes da navegação após ${blockPlans[index].run_id}`));
+    const journal = new CollectionJournal(journalDirectory, {
+      phase, target, implementationCommit: executionContext.freeze.implementationCommit,
+      environmentId: executionContext.environmentId, configSha256: executionContext.configSha256,
+      assetManifestSha256: executionContext.assetManifestSha256,
+      scheduleSha256: sha256(await fs.readFile(schedulePath))
+    });
+    const interruptedRecord = async (plan, auditPhase, started, reason = 'PROCESS_INTERRUPTED', context = {}) => {
+      const runDir = path.join(root, 'data/raw', auditPhase, plan.run_id);
+      const saved = path.join(runDir, 'run-result.json');
+      if (fsSync.existsSync(saved) && fsSync.existsSync(path.join(runDir, 'artifacts-manifest.json'))) {
+        const manifest = JSON.parse(await fs.readFile(path.join(runDir, 'artifacts-manifest.json'), 'utf8'));
+        for (const artifact of manifest.files) {
+          const body = await fs.readFile(path.join(root, artifact.path));
+          if (body.length !== artifact.bytes || sha256(body) !== artifact.sha256) throw new Error('RECOVERY_ARTIFACT_INTEGRITY_FAILED');
         }
-        break;
+        return JSON.parse(await fs.readFile(saved, 'utf8'));
       }
-      results.push(result);
-      console.log(`${result.run_id}: ${result.status}`);
-      if (result.status !== 'valid') {
-        failure = result;
-        for (const remaining of blockPlans.slice(index + 1)) {
-          results.push(notRunRecord(remaining, `Interrompido após ${result.run_id}`));
+      return { ...notRunRecord(plan, reason, auditPhase), ...context, status: started ? 'invalid' : 'not_run',
+        failure_code: reason, failure_detail: 'Interrupção operacional; artefatos preservados sem reconstituir métricas.',
+        evidence_path: path.relative(root, runDir).replaceAll('\\', '/') };
+    };
+    const final = await runPersistentCollection({
+      journal, schedule, phase, target,
+      executeAudit: async (plan, auditPhase, lifecycle) => {
+        const result = await runAudit(plan, httpLog, auditPhase, lifecycle);
+        console.log(`${result.run_id}: ${result.status}`);
+        return result;
+      },
+      publishRow: appendRecord, publishBlock: appendBlockRow, notRun: notRunRecord,
+      interruptedRecord, stopRequested: () => stopRequested || fsSync.existsSync(path.join(directory, 'stop.request')),
+      wait: async (ms) => {
+        const deadline = Date.now() + ms;
+        while (Date.now() < deadline) {
+          if (stopRequested || fsSync.existsSync(stopFile)) throw Object.assign(new Error('COLLECTION_STOPPED'), { code: 'COLLECTION_STOPPED' });
+          await sleep(Math.min(1000, deadline - Date.now()));
         }
-        break;
+      },
+      integrityCheck: async () => {
+        executionContext = await inspectRuntime(root, { requireFreeze: phase === 'main' });
       }
-    }
-    const complete = !failure && results.length === 4;
-    for (const result of results) {
-      result.block_status = complete ? 'complete' : (result.status === 'not_run' ? 'interrupted' : 'invalid');
-      result.primary_included = phase === 'main' && complete && result.status === 'valid';
-      await appendRecord(result);
-    }
-    await appendBlockRow([
-      logicalBlockId,
-      scheduledBlock.attempt_block_id,
-      previousFailedAttempt,
-      scheduledBlock.sequence,
-      results.filter((item) => item.status !== 'not_run').map((item) => item.variant),
-      complete ? 'complete' : 'invalid',
-      failure?.failure_code ?? null
-    ]);
-    if (complete) {
-      completed += 1;
-      consecutiveInvalid = 0;
-      previousFailedAttempt = null;
-    } else {
-      consecutiveInvalid += 1;
-      previousFailedAttempt = scheduledBlock.attempt_block_id;
-      const key = `${failure?.variant}:${failure?.failure_code}`;
-      sameFailure.set(key, (sameFailure.get(key) || 0) + 1);
-      const invalidFraction = (attempts - completed) / attempts;
-      if (consecutiveInvalid >= 3 || sameFailure.get(key) >= 3 ||
-          (attempts >= 20 && invalidFraction > 0.10)) {
-        throw new Error('COLLECTION_PAUSED_BY_FAILURE_RULE');
-      }
-    }
-    if (attemptsInSession >= perSession) attemptsInSession = 0;
-  }
-  if (completed < targetBlocks) {
-    throw new Error(`COLLECTION_INCOMPLETE: ${completed}/${targetBlocks} blocos completos`);
-  }
+    });
+    console.log(`COLLECTION_COMPLETE: ${final.completed}/${target} blocos completos`);
+  } finally { release(); }
 }
 
 async function main() {
   await assertPhaseAllowed(root, phase);
   assertPreflightBypassAllowed(options['development-bypass-preflight']);
+  if (['pilot', 'main'].includes(phase)) {
+    const requestStop = () => { stopRequested = true; console.log('STOP_REQUESTED: aguardando término da auditoria atual e preservação do bloco.'); };
+    process.on('SIGINT', requestStop);
+    process.on('SIGTERM', requestStop);
+  }
   if (phase !== 'qa') {
+    executionContext = await inspectRuntime(root, { requireFreeze: phase === 'main' });
     preflightConfig = JSON.parse(await fs.readFile(path.join(root, 'experiment/config/preflight-v1.1.json'), 'utf8'));
     preflightConfig.runtimeSamplerSha256 = sha256(await fs.readFile(path.join(root, 'experiment/runner/cpu-preflight.mjs')));
+    preflightConfig.runtimeEnvironmentId = executionContext.environmentId;
     const baselineId = options['baseline-id'];
     if (!baselineId || !/^[a-zA-Z0-9_.-]+$/.test(baselineId)) throw new Error('BASELINE_ID_REQUIRED');
     activeBaseline = JSON.parse(await fs.readFile(path.join(root, 'experiment/manifests/cpu-baselines', `${baselineId}.json`), 'utf8'));

@@ -160,3 +160,27 @@ test('uma instância Node do próprio runner não invalida o baseline', () => {
   const externalNode = state({ runnerProcessName: 'node', processes: [{ name: 'node', count: 2 }] });
   assert.equal(evaluateProcessCompatibility(externalNode, externalNode, config).compatible, false);
 });
+
+test('prazo monotônico inclui overhead e recusa janela que termina depois de 300 segundos', async () => {
+  let elapsed = 0; let windows = 0;
+  await assert.rejects(() => runPreflight({ config, baseline: { TMean: 20, TPeak: 40 }, clock: () => elapsed,
+    beforeAttempt: async (attempt) => { if (attempt > 1) elapsed += 1000; },
+    collectWindow: async () => { windows += 1; elapsed += 20_000;
+      return Array.from({ length: 20 }, (_, i) => sample(windows === 15 ? 10 : 30, i)); }
+  }), (error) => error.code === 'PREFLIGHT_CPU_TIMEOUT' && error.attempts.at(-1).deadlineReached);
+  assert.equal(windows, 15);
+});
+
+test('janela parcial no timeout nunca libera navegação nem encurta sampler', async () => {
+  const shortTestConfig = { ...config, maximumPreflightSeconds: 0.01 };
+  const reported = [];
+  await assert.rejects(() => runPreflight({ config: shortTestConfig, baseline: { TMean: 20, TPeak: 40 },
+    collectWindow: async (_attempt, controls) => {
+      controls.onSample(sample(1));
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      return Array.from({ length: 20 }, (_, i) => sample(1, i));
+    }, onAttempt: async (entry) => { reported.push(entry); }
+  }), /PREFLIGHT_CPU_TIMEOUT/);
+  assert.equal(reported.length, 1); assert.equal(reported[0].samples.length, 1);
+  assert.equal(reported[0].decision, 'fail');
+});

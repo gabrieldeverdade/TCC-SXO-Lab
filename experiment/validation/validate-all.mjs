@@ -39,12 +39,24 @@ await check('v1.1-protected-inputs', async () => {
   }
   return { files: Object.keys(manifest.files).length, capturedAtCommit: manifest.capturedAtCommit };
 });
-await check('scientific-directories-empty', async () => {
+await check('scientific-phase-isolation', async () => {
+  const counts = {};
   for (const phase of ['pilot', 'main']) {
-    const entries = (await fs.readdir(path.join(root, 'data', phase))).filter((name) => name !== '.gitkeep');
-    if (entries.length) throw new Error(`data/${phase} contém arquivos: ${entries.join(', ')}`);
+    const target = path.join(root, 'data', phase, 'runs.jsonl');
+    let body;
+    try { body = await fs.readFile(target, 'utf8'); } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      counts[phase] = 0;
+      continue;
+    }
+    const rows = body.split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.some((row) => row.phase !== phase)) throw new Error(`Fase divergente em data/${phase}/runs.jsonl`);
+    if (phase === 'pilot' && rows.some((row) => row.primary_included === true)) {
+      throw new Error('Dados de piloto marcados como confirmatórios');
+    }
+    counts[phase] = rows.length;
   }
-  return 'pilot e main vazios';
+  return counts;
 });
 await check('exact-toolchain-manifest', async () => {
   const manifest = JSON.parse((await fs.readFile(
@@ -97,6 +109,10 @@ await check('prepared-image-metadata', async () => {
 
 const report = { generatedAt: new Date().toISOString(), checks };
 await fs.mkdir(path.join(root, 'experiment/manifests'), { recursive: true });
-await fs.writeFile(path.join(root, 'experiment/manifests/validation.json'), JSON.stringify(report, null, 2) + '\n');
+const reportOption = process.argv.find((arg) => arg.startsWith('--report-path='))?.slice('--report-path='.length);
+const reportPath = path.resolve(root, reportOption ?? 'experiment/manifests/validation.json');
+if (!reportPath.startsWith(root + path.sep)) throw new Error('Relatório fora do repositório');
+await fs.mkdir(path.dirname(reportPath), { recursive: true });
+await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', reportOption ? { flag: 'wx' } : {});
 console.log(JSON.stringify(report, null, 2));
 if (checks.some((item) => item.status === 'fail')) process.exitCode = 1;

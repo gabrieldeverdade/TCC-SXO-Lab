@@ -1,7 +1,7 @@
 import os from 'node:os';
 import crypto from 'node:crypto';
 
-export const SAMPLER_VERSION = 'cpu-delta-v1.1.1';
+export const SAMPLER_VERSION = 'cpu-delta-v1.1.2';
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function cpuSnapshot() {
@@ -31,7 +31,11 @@ export async function sampleCpu({ intervalMs = 1000, now = () => Date.now(), wai
 export async function collectCpuSamples(count, options = {}) {
   const samples = [];
   for (let index = 0; index < count; index += 1) {
-    samples.push(await (options.sample ?? sampleCpu)(options));
+    if (options.signal?.aborted) break;
+    const sample = await (options.sample ?? sampleCpu)(options);
+    if (options.signal?.aborted) break;
+    samples.push(sample);
+    options.onSample?.(sample);
   }
   return samples;
 }
@@ -185,6 +189,7 @@ export function assessBaselineApplicability(manifest, state, config, nowMs = Dat
   if (manifest?.amendmentSha256 !== config.amendmentSha256) reasons.push('BASELINE_AMENDMENT_CHANGED');
   if (manifest?.sampler?.version !== SAMPLER_VERSION) reasons.push('BASELINE_SAMPLER_CHANGED');
   if (config.runtimeSamplerSha256 && manifest?.sampler?.sha256 !== config.runtimeSamplerSha256) reasons.push('BASELINE_SAMPLER_CHANGED');
+  if (config.runtimeEnvironmentId && manifest?.environmentId !== config.runtimeEnvironmentId) reasons.push('BASELINE_ENVIRONMENT_CHANGED');
   if (manifest?.environment?.nodeVersion !== config.nodeVersion || runtimeNodeVersion !== config.nodeVersion) reasons.push('BASELINE_NODE_CHANGED');
   if (manifest?.operationalState?.end?.bootId !== state?.bootId) reasons.push('BASELINE_REBOOTED');
   if (manifest?.operationalState?.end?.latestResumeUtc !== state?.latestResumeUtc) reasons.push('BASELINE_SUSPEND_OR_RESUME');
@@ -196,19 +201,39 @@ export function assessBaselineApplicability(manifest, state, config, nowMs = Dat
   return { applicable: reasons.length === 0, reasons };
 }
 
-export async function runPreflight({ baseline, config, collectWindow, beforeAttempt, onAttempt }) {
+export async function runPreflight({ baseline, config, collectWindow, beforeAttempt, onAttempt,
+  clock = () => performance.now() }) {
   const attempts = [];
+  if (beforeAttempt) await beforeAttempt(1);
+  const startedAt = clock();
+  const deadline = startedAt + config.maximumPreflightSeconds * 1000;
   for (let attempt = 1; attempt <= config.maximumPreflightWindows; attempt += 1) {
-    if (beforeAttempt) await beforeAttempt(attempt);
-    const samples = await collectWindow(attempt);
+    if (attempt > 1 && beforeAttempt) await beforeAttempt(attempt);
+    if (clock() >= deadline) break;
+    const partialSamples = [];
+    const controller = new AbortController();
+    let timer;
+    let samples;
+    let deadlineReached = false;
+    try {
+      const outcome = await Promise.race([
+        collectWindow(attempt, { signal: controller.signal, onSample: (sample) => partialSamples.push(sample) }),
+        new Promise((resolve) => { timer = setTimeout(() => resolve(null), Math.max(0, deadline - clock())); })
+      ]);
+      deadlineReached = outcome === null || clock() > deadline;
+      samples = outcome ?? partialSamples;
+    } finally { clearTimeout(timer); controller.abort(); }
     const result = evaluatePreflightWindow(samples, baseline, config);
-    const entry = { attempt, ...result, samples };
+    if (deadlineReached) result.decision = 'fail';
+    const entry = { attempt, ...result, samples, deadlineReached,
+      elapsedSeconds: (clock() - startedAt) / 1000 };
     attempts.push(entry);
     if (onAttempt) await onAttempt(entry);
     if (result.decision === 'pass') return { decision: 'pass', selectedAttempt: attempt, ...result, attempts };
+    if (deadlineReached) break;
   }
-  const error = Object.assign(new Error('PREFLIGHT_CPU_TIMEOUT: nenhuma das 15 janelas passou'), {
-    code: 'PREFLIGHT_CPU_TIMEOUT', attempts
+  const error = Object.assign(new Error('PREFLIGHT_CPU_TIMEOUT: limite de 15 janelas ou 300 segundos atingido'), {
+    code: 'PREFLIGHT_CPU_TIMEOUT', attempts, elapsedSeconds: (clock() - startedAt) / 1000
   });
   throw error;
 }

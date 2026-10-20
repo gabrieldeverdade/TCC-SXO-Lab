@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-10-20T22:27:48.841Z",
+  "checks": [
+    {
+      "name": "variant-equivalence",
+      "status": "pass",
+      "detail": {
+        "variants": {
+          "R": "2fc4b61d5f93c70253ff86109cecfd42ea962399f79d87bbd9adf320a62a2ae4",
+          "L": "ddd405c7c7753f108e963c74c3ebf8a7151c861b9469337c77b01f9f2edc8b38",
+          "D": "900a8b6e8f0e0b795778d1859423c03d09e92c6b267d8f65f8bc0977613835f5",
+          "J": "03327111c78c2a48df7dda043b444863d5f7fd59236d4c9a16e2325f88282e11"
+        },
+        "assets": {
+          "product.css": {
+            "bytes": 2910,
+            "sha256": "6bb49d1c13a6dd0ebbe659d292c21518e7385582bf31064b5849430a58d231ba"
+          },
+          "product.js": {
+            "bytes": 2894,
+            "sha256": "853a74d05c453efa390d049611c910ad414f70fb49fa0a1ac197cd0024928c8e"
+          },
+          "hero-front.jpg": {
+            "bytes": 88200,
+            "sha256": "3337480c108b52b9cabf187355d7ab5afc5222ee3c574e6a0d47a072f56419c0"
+          },
+          "side.jpg": {
+            "bytes": 20795,
+            "sha256": "1ffb473ccb98cbe160588ff88e388b3b6e69f96ab1c084f15b32b99b66255d58"
+          },
+          "back.jpg": {
+            "bytes": 24001,
+            "sha256": "cbefaeda000b95396d3e3f3bda2085f93cf06d525e7688eefdaa5985ca2be219"
+          },
+          "compartments.jpg": {
+            "bytes": 24013,
+            "sha256": "5baa4218d25a6b94d9eeeb7bdf5f4429b3f3dc8ce0df80f5887d699c75f89150"
+          }
+        }
+      }
+    },
+    {
+      "name": "normative-spec-integrity",
+      "status": "pass",
+      "detail": {
+        "sha256": "64518e3a5827fdefbbb0fd1f27f6ce6b1ebbbbdf937573fd153b649abd575518"
+      }
+    },
+    {
+      "name": "amendment-v1.1-integrity",
+      "status": "pass",
+      "detail": {
+        "sha256": "4bba020bb1466aae2842ee68fff7201184442c334feb317534bb703c3d7e22f3"
+      }
+    },
+    {
+      "name": "v1.1-protected-inputs",
+      "status": "pass",
+      "detail": {
+        "files": 27,
+        "capturedAtCommit": "bdcfbee295713f921b5599813b77bd39d690ee08"
+      }
+    },
+    {
+      "name": "scientific-phase-isolation",
+      "status": "pass",
+      "detail": {
+        "pilot": 48,
+        "main": 0
+      }
+    },
+    {
+      "name": "exact-toolchain-manifest",
+      "status": "pass",
+      "detail": {
+        "node": "v22.19.0",
+        "chrome": "Chrome for Testing 153.0.8010.36",
+        "python": "Python 3.13.7",
+        "lighthouse": "13.4.1",
+        "numpy": "2.3.3",
+        "scipy": "1.16.2"
+      }
+    },
+    {
+      "name": "prepared-image-metadata",
+      "status": "pass",
+      "detail": [
+        {
+          "path": "app/assets/prepared/hero-front.jpg",
+          "bytes": 88200,
+          "sha256": "3337480c108b52b9cabf187355d7ab5afc5222ee3c574e6a0d47a072f56419c0"
+        },
+        {
+          "path": "app/assets/prepared/side.jpg",
+          "bytes": 20795,
+          "sha256": "1ffb473ccb98cbe160588ff88e388b3b6e69f96ab1c084f15b32b99b66255d58"
+        },
+        {
+          "path": "app/assets/prepared/back.jpg",
+          "bytes": 24001,
+          "sha256": "cbefaeda000b95396d3e3f3bda2085f93cf06d525e7688eefdaa5985ca2be219"
+        },
+        {
+          "path": "app/assets/prepared/compartments.jpg",
+          "bytes": 24013,
+          "sha256": "5baa4218d25a6b94d9eeeb7bdf5f4429b3f3dc8ce0df80f5887d699c75f89150"
+        }
+      ]
+    }
+  ]
+}

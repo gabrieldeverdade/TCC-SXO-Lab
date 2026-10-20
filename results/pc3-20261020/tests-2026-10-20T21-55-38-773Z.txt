@@ -1,0 +1,186 @@
+TAP version 13
+# Subtest: QA funcional e geométrico automatizado
+not ok 1 - QA funcional e geométrico automatizado
+  ---
+  duration_ms: 1674.9518
+  type: 'test'
+  location: 'C:\\Users\\gabri\\.codex\\.chatgpt-projects\\g-p-6a863f7adff88191b0afd9f846e04372\\sxo-lab\\tmp\\pc3-tests-2026-10-20T21-55-38-773Z\\tests\\browser-qa.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'The browser is already running for C:\\Users\\gabri\\AppData\\Local\\Packages\\sandbox.{e1cf4e6d-d866-4b81-a0ea-fbfe0deec717}\\AC\\Temp\\sxo-qa-functional-R-MNOlsN. Use a different `userDataDir` or stop the running browser first.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChromeLauncher.launch (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/node_modules/puppeteer-core/lib/puppeteer/node/BrowserLauncher.js:157:23)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async ChromeLauncher.launch (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/node_modules/puppeteer-core/lib/puppeteer/node/ChromeLauncher.js:39:16)
+    async PuppeteerNode.launch (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/node_modules/puppeteer-core/lib/puppeteer/node/PuppeteerNode.js:120:16)
+    async withBrowser (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/experiment/validation/browser-qa.mjs:12:19)
+    async runFunctionalQa (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/experiment/validation/browser-qa.mjs:42:20)
+    async TestContext.<anonymous> (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/tests/browser-qa.test.mjs:9:22)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# ERRO: Nome de usu�rio ou senha incorretos.
+# Subtest: build determinístico e diferenças estruturais permitidas
+ok 2 - build determinístico e diferenças estruturais permitidas
+  ---
+  duration_ms: 1598.3523
+  type: 'test'
+  ...
+# Subtest: servidor usa no-store, gzip pré-gerado e JPEG sem Content-Encoding
+not ok 3 - servidor usa no-store, gzip pré-gerado e JPEG sem Content-Encoding
+  ---
+  duration_ms: 51.3161
+  type: 'test'
+  location: 'C:\\Users\\gabri\\.codex\\.chatgpt-projects\\g-p-6a863f7adff88191b0afd9f846e04372\\sxo-lab\\tmp\\pc3-tests-2026-10-20T21-55-38-773Z\\tests\\core.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13510:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///C:/Users/gabri/.codex/.chatgpt-projects/g-p-6a863f7adff88191b0afd9f846e04372/sxo-lab/tmp/pc3-tests-2026-10-20T21-55-38-773Z/tests/core.test.mjs:33:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: servidor fixo falha quando a porta 4173 está ocupada
+ok 4 - servidor fixo falha quando a porta 4173 está ocupada
+  ---
+  duration_ms: 28.238
+  type: 'test'
+  ...
+# Subtest: proteção de fases e bloqueio main
+ok 5 - proteção de fases e bloqueio main
+  ---
+  duration_ms: 2.9341
+  type: 'test'
+  ...
+# Subtest: schema tipado aceita oportunidade sintética e rejeita ausências/tipos errados
+ok 6 - schema tipado aceita oportunidade sintética e rejeita ausências/tipos errados
+  ---
+  duration_ms: 3.3312
+  type: 'test'
+  ...
+# Subtest: parser usa numericValue oficial e preserva diagnósticos ausentes
+ok 7 - parser usa numericValue oficial e preserva diagnósticos ausentes
+  ---
+  duration_ms: 23.3065
+  type: 'test'
+  ...
+# Subtest: baseline exige 600 amostras e produz exatamente 30 janelas
+ok 8 - baseline exige 600 amostras e produz exatamente 30 janelas
+  ---
+  duration_ms: 10.8404
+  type: 'test'
+  ...
+# Subtest: mediana par e P95 nearest-rank usam posições normativas
+ok 9 - mediana par e P95 nearest-rank usam posições normativas
+  ---
+  duration_ms: 0.5123
+  type: 'test'
+  ...
+# Subtest: limiares derivados respeitam tetos de 25 e 40 por cento
+ok 10 - limiares derivados respeitam tetos de 25 e 40 por cento
+  ---
+  duration_ms: 3.4094
+  type: 'test'
+  ...
+# Subtest: comparações do preflight são estritas nos dois limites
+ok 11 - comparações do preflight são estritas nos dois limites
+  ---
+  duration_ms: 0.5507
+  type: 'test'
+  ...
+# Subtest: baseline instável, incompleto e com duração inválida é recusado
+ok 12 - baseline instável, incompleto e com duração inválida é recusado
+  ---
+  duration_ms: 7.7138
+  type: 'test'
+  ...
+# Subtest: preflight passa na primeira janela ou em janela posterior
+ok 13 - preflight passa na primeira janela ou em janela posterior
+  ---
+  duration_ms: 0.584
+  type: 'test'
+  ...
+# Subtest: timeout ocorre exatamente após 15 janelas, sem 16ª ou recalibração
+ok 14 - timeout ocorre exatamente após 15 janelas, sem 16ª ou recalibração
+  ---
+  duration_ms: 1.8365
+  type: 'test'
+  ...
+# Subtest: baseline invalida por reboot, retomada, energia, plano e expiração
+ok 15 - baseline invalida por reboot, retomada, energia, plano e expiração
+  ---
+  duration_ms: 0.4063
+  type: 'test'
+  ...
+# Subtest: serialização é exclusiva, preserva baseline inválido e hash das amostras
+ok 16 - serialização é exclusiva, preserva baseline inválido e hash das amostras
+  ---
+  duration_ms: 40.9694
+  type: 'test'
+  ...
+# Subtest: bypass é rejeitado prospectivamente para qualquer coleta v1.1
+ok 17 - bypass é rejeitado prospectivamente para qualquer coleta v1.1
+  ---
+  duration_ms: 0.804
+  type: 'test'
+  ...
+# Subtest: módulo de CPU permanece isolado de Lighthouse e métricas de desfecho
+ok 18 - módulo de CPU permanece isolado de Lighthouse e métricas de desfecho
+  ---
+  duration_ms: 1.9
+  type: 'test'
+  ...
+# Subtest: processos transitórios do Windows podem aparecer ou desaparecer
+ok 19 - processos transitórios do Windows podem aparecer ou desaparecer
+  ---
+  duration_ms: 2.3768
+  type: 'test'
+  ...
+# Subtest: navegador de usuário torna o baseline incompatível
+ok 20 - navegador de usuário torna o baseline incompatível
+  ---
+  duration_ms: 0.395
+  type: 'test'
+  ...
+# Subtest: Spotify torna o baseline incompatível
+ok 21 - Spotify torna o baseline incompatível
+  ---
+  duration_ms: 0.2116
+  type: 'test'
+  ...
+# Subtest: IDE torna o baseline incompatível
+ok 22 - IDE torna o baseline incompatível
+  ---
+  duration_ms: 0.4243
+  type: 'test'
+  ...
+# Subtest: mudança de contagem de processo relevante invalida o baseline
+ok 23 - mudança de contagem de processo relevante invalida o baseline
+  ---
+  duration_ms: 0.4442
+  type: 'test'
+  ...
+# Subtest: uma instância Node do próprio runner não invalida o baseline
+ok 24 - uma instância Node do próprio runner não invalida o baseline
+  ---
+  duration_ms: 0.2221
+  type: 'test'
+  ...
+# Subtest: testes Python de randomização e estatística sintética
+ok 25 - testes Python de randomização e estatística sintética
+  ---
+  duration_ms: 8544.6119
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 23
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22202.6172
